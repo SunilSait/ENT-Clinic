@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — ENT Clinic</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-page { padding: 36px 24px; }
+        .auth-card { max-width: 480px; }
+        .auth-header-center { text-align: center; }
+        .auth-header-center .section-label { justify-content: center; margin-bottom: 8px; }
+        .auth-logo-svg { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+        .auth-logo .nav-logo-text { text-align: start; }
+        .auth-row { justify-content: flex-start; margin-top: 2px; margin-bottom: 22px; }
+        .auth-remember { align-items: flex-start; gap: 10px; line-height: 1.45; }
+        .auth-remember input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; }
+        .auth-remember a { color: var(--primary); font-weight: 600; }
+        .auth-remember a:hover { text-decoration: underline; }
+        .auth-status {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 14px;
+            margin-bottom: 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-card);
+            background: var(--bg-section-alt);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        .auth-status.visible { display: flex; }
+        .auth-status.is-error { border-color: #DC2626; color: #DC2626; }
+        .auth-status.is-success { border-color: var(--primary); color: var(--primary); }
+        @media (max-width: 768px) { .auth-page { padding: 24px 16px; } }
+        @media (max-width: 360px) { .auth-page { padding: 16px 12px; } .auth-card { padding: 54px 16px 24px; } }
+    </style>
+</head>
+<body class="auth-page">
+    <main class="auth-card scale-in" aria-labelledby="signup-heading">
+        <div class="auth-top-actions">
+            <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle text direction">
+                <span class="dir-icon-wrap"></span>
+            </button>
+            <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
+                <span class="theme-icon-wrap"></span>
+            </button>
+        </div>
+
+        <a href="index.html" class="auth-logo" aria-label="ENT Clinic Home">
+            <span class="auth-logo-svg" id="signup-logo-svg"></span>
+            <div class="nav-logo-text">
+                <span class="brand-top">ENT</span>
+                <span class="brand-bottom">Clinic</span>
+            </div>
+        </a>
+
+        <div class="auth-header-center">
+            <span class="section-label">NEW PATIENT REGISTRATION</span>
+            <h1 class="auth-title" id="signup-heading">Create Account</h1>
+            <p class="auth-subtitle">Register once to request ENT appointments, receive pre-visit guidance, and manage your care preferences.</p>
+        </div>
+
+        <div class="auth-status" id="signup-status" role="status" aria-live="polite"></div>
+
+        <form id="signup-form" novalidate>
+            <div class="form-group">
+                <label for="first-name" class="form-label">First Name</label>
+                <input type="text" id="first-name" name="firstName" class="form-input" placeholder="Enter your first name" autocomplete="given-name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="last-name" class="form-label">Last Name</label>
+                <input type="text" id="last-name" name="lastName" class="form-input" placeholder="Enter your last name" autocomplete="family-name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signup-email" class="form-label">Email Address</label>
+                <input type="email" id="signup-email" name="email" class="form-input" placeholder="patient@example.com" autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signup-phone" class="form-label">Phone Number</label>
+                <input type="tel" id="signup-phone" name="phone" class="form-input" placeholder="+1 (555) 234-5678" autocomplete="tel" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signup-password" class="form-label">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="signup-password" name="password" class="form-input" placeholder="Create password (min. 8 characters)" minlength="8" autocomplete="new-password" required>
+                    <button type="button" class="pw-toggle" onclick="togglePasswordVisibility('signup-password', this)" aria-label="Toggle password visibility">
+                        <span class="pw-icon" id="pw-eye-1"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password" class="form-label">Confirm Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="confirm-password" name="confirmPassword" class="form-input" placeholder="Re-enter your password" minlength="8" autocomplete="new-password" required>
+                    <button type="button" class="pw-toggle" onclick="togglePasswordVisibility('confirm-password', this)" aria-label="Toggle confirm password visibility">
+                        <span class="pw-icon" id="pw-eye-2"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="auth-row">
+                <label class="auth-remember" for="terms-agree">
+                    <input type="checkbox" id="terms-agree" name="terms" required>
+                    <span>I agree to the <a href="coming-soon.html">Patient Privacy &amp; Care Terms</a></span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full">Create Account</button>
+        </form>
+
+        <div class="auth-divider">Or sign up with</div>
+
+        <div class="social-logins">
+            <button type="button" class="social-btn" data-social="Google">
+                <span id="google-signup-icon" style="display:inline-flex;"></span>
+                <span>Continue with Google</span>
+            </button>
+            <button type="button" class="social-btn" data-social="Apple">
+                <span id="apple-signup-icon" style="display:inline-flex;"></span>
+                <span>Continue with Apple</span>
+            </button>
+            <button type="button" class="social-btn" data-social="Facebook">
+                <span id="facebook-signup-icon" style="display:inline-flex;"></span>
+                <span>Continue with Facebook</span>
+            </button>
+        </div>
+
+        <p class="auth-footer">
+            Already registered? <a href="login.html">Sign In</a>
+        </p>
+    </main>
+
+    <script src="components.js"></script>
+    <script>
+        initAuthPage();
+        (function () {
+            const logo = document.getElementById('signup-logo-svg');
+            const e1 = document.getElementById('pw-eye-1');
+            const e2 = document.getElementById('pw-eye-2');
+            const g = document.getElementById('google-signup-icon');
+            const a = document.getElementById('apple-signup-icon');
+            const f = document.getElementById('facebook-signup-icon');
+            if (logo && typeof LOGO_SVG !== 'undefined') logo.innerHTML = LOGO_SVG;
+            if (e1 && typeof ICONS !== 'undefined') e1.innerHTML = ICONS.eye;
+            if (e2 && typeof ICONS !== 'undefined') e2.innerHTML = ICONS.eye;
+            if (g && typeof GOOGLE_SVG !== 'undefined') g.innerHTML = GOOGLE_SVG;
+            if (a && typeof APPLE_SVG !== 'undefined') a.innerHTML = APPLE_SVG;
+            if (f && typeof FACEBOOK_LOGIN_SVG !== 'undefined') f.innerHTML = FACEBOOK_LOGIN_SVG;
+
+            const status = document.getElementById('signup-status');
+            const form = document.getElementById('signup-form');
+            const fnEl = document.getElementById('first-name');
+            const lnEl = document.getElementById('last-name');
+            const emEl = document.getElementById('signup-email');
+            const phEl = document.getElementById('signup-phone');
+            const pwEl = document.getElementById('signup-password');
+            const cpwEl = document.getElementById('confirm-password');
+            const termsEl = document.getElementById('terms-agree');
+
+            function showStatus(msg, cls) {
+                status.className = 'auth-status visible ' + cls;
+                status.textContent = msg;
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!fnEl.value.trim()) { showStatus('Please enter your first name.', 'is-error'); fnEl.focus(); return; }
+                if (!lnEl.value.trim()) { showStatus('Please enter your last name.', 'is-error'); lnEl.focus(); return; }
+                if (!emEl.value.trim() || !emEl.checkValidity()) { showStatus('Please enter a valid email address.', 'is-error'); emEl.focus(); return; }
+                if (phEl.value.replace(/\D/g, '').length < 7) { showStatus('Please enter a valid phone number.', 'is-error'); phEl.focus(); return; }
+                if (pwEl.value.length < 8) { showStatus('Password must be at least 8 characters long.', 'is-error'); pwEl.focus(); return; }
+                if (pwEl.value !== cpwEl.value) { showStatus('Passwords do not match.', 'is-error'); cpwEl.focus(); return; }
+                if (!termsEl.checked) { showStatus('Please accept the Patient Privacy & Care Terms.', 'is-error'); termsEl.focus(); return; }
+                showStatus('Welcome, ' + fnEl.value.trim() + '! Your ENT Clinic patient account is ready.', 'is-success');
+                form.reset();
+            });
+
+            document.querySelectorAll('.social-btn[data-social]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    showStatus('Continuing with ' + btn.getAttribute('data-social') + ' registration...', 'is-success');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

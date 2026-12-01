@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Sign In — ENT Clinic</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-header-center { text-align: center; }
+        .auth-header-center .section-label { justify-content: center; margin-bottom: 8px; }
+        .auth-logo-svg { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+        .auth-logo .nav-logo-text { text-align: start; }
+        .auth-status {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 14px;
+            margin-bottom: 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-card);
+            background: var(--bg-section-alt);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        .auth-status.visible { display: flex; }
+        .auth-status.is-error { border-color: #DC2626; color: #DC2626; }
+        .auth-status.is-success { border-color: var(--primary); color: var(--primary); }
+        @media (max-width: 360px) {
+            .auth-card { padding: 54px 16px 24px; }
+            .auth-row { flex-wrap: wrap; gap: 8px; }
+        }
+    </style>
+</head>
+<body class="auth-page">
+    <main class="auth-card scale-in" aria-labelledby="login-heading">
+        <div class="auth-top-actions">
+            <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle text direction">
+                <span class="dir-icon-wrap"></span>
+            </button>
+            <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
+                <span class="theme-icon-wrap"></span>
+            </button>
+        </div>
+
+        <a href="index.html" class="auth-logo" aria-label="ENT Clinic Home">
+            <span class="auth-logo-svg" id="auth-logo-svg"></span>
+            <div class="nav-logo-text">
+                <span class="brand-top">ENT</span>
+                <span class="brand-bottom">Clinic</span>
+            </div>
+        </a>
+
+        <div class="auth-header-center">
+            <span class="section-label">PATIENT ACCESS</span>
+            <h1 class="auth-title" id="login-heading">Welcome Back</h1>
+            <p class="auth-subtitle">Sign in to view your upcoming ENT appointments, audiograms, and care instructions.</p>
+        </div>
+
+        <div class="auth-status" id="auth-status" role="status" aria-live="polite"></div>
+
+        <form id="login-form" novalidate>
+            <div class="form-group">
+                <label for="login-email" class="form-label">Email Address</label>
+                <input type="email" id="login-email" name="email" class="form-input" placeholder="patient@example.com" autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="login-password" class="form-label">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="login-password" name="password" class="form-input" placeholder="Enter your password" autocomplete="current-password" required>
+                    <button type="button" class="pw-toggle" onclick="togglePasswordVisibility('login-password', this)" aria-label="Toggle password visibility">
+                        <span class="pw-icon" id="login-pw-icon"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="auth-row">
+                <label class="auth-remember" for="remember-me">
+                    <input type="checkbox" id="remember-me" name="remember">
+                    <span>Remember Me</span>
+                </label>
+                <a href="#forgot-password" class="auth-forgot" id="forgot-password-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full">Sign In</button>
+        </form>
+
+        <div class="auth-divider">Or continue with</div>
+
+        <div class="social-logins">
+            <button type="button" class="social-btn" data-social="Google">
+                <span id="google-login-icon" style="display:inline-flex;"></span>
+                <span>Continue with Google</span>
+            </button>
+            <button type="button" class="social-btn" data-social="Apple">
+                <span id="apple-login-icon" style="display:inline-flex;"></span>
+                <span>Continue with Apple</span>
+            </button>
+            <button type="button" class="social-btn" data-social="Facebook">
+                <span id="facebook-login-icon" style="display:inline-flex;"></span>
+                <span>Continue with Facebook</span>
+            </button>
+        </div>
+
+        <p class="auth-footer">
+            New to ENT Clinic? <a href="signup.html">Create an Account</a>
+        </p>
+    </main>
+
+    <script src="components.js"></script>
+    <script>
+        initAuthPage();
+        (function () {
+            const logo = document.getElementById('auth-logo-svg');
+            const pwIcon = document.getElementById('login-pw-icon');
+            const g = document.getElementById('google-login-icon');
+            const a = document.getElementById('apple-login-icon');
+            const f = document.getElementById('facebook-login-icon');
+            if (logo && typeof LOGO_SVG !== 'undefined') logo.innerHTML = LOGO_SVG;
+            if (pwIcon && typeof ICONS !== 'undefined') pwIcon.innerHTML = ICONS.eye;
+            if (g && typeof GOOGLE_SVG !== 'undefined') g.innerHTML = GOOGLE_SVG;
+            if (a && typeof APPLE_SVG !== 'undefined') a.innerHTML = APPLE_SVG;
+            if (f && typeof FACEBOOK_LOGIN_SVG !== 'undefined') f.innerHTML = FACEBOOK_LOGIN_SVG;
+
+            const status = document.getElementById('auth-status');
+            const form = document.getElementById('login-form');
+            const emailEl = document.getElementById('login-email');
+            const passEl = document.getElementById('login-password');
+            const forgotEl = document.getElementById('forgot-password-link');
+
+            function showStatus(msg, cls) {
+                status.className = 'auth-status visible ' + cls;
+                status.textContent = msg;
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const email = emailEl.value.trim();
+                const pass = passEl.value;
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    showStatus('Please enter a valid email address.', 'is-error');
+                    emailEl.focus();
+                    return;
+                }
+                if (!pass || pass.length < 6) {
+                    showStatus('Please enter your password (minimum 6 characters).', 'is-error');
+                    passEl.focus();
+                    return;
+                }
+                showStatus('Signed in! Redirecting you to ENT Clinic home...', 'is-success');
+                setTimeout(() => { window.location.href = 'index.html'; }, 900);
+            });
+
+            forgotEl.addEventListener('click', function (e) {
+                e.preventDefault();
+                const email = emailEl.value.trim();
+                if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    showStatus('Password reset instructions sent to ' + email + '.', 'is-success');
+                } else {
+                    showStatus('Enter your email above first, then click Forgot Password.', 'is-error');
+                    emailEl.focus();
+                }
+            });
+
+            document.querySelectorAll('.social-btn[data-social]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    showStatus('Connecting with ' + btn.getAttribute('data-social') + '...', 'is-success');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

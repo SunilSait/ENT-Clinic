@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-label="Modern ENT Clinic consultation corridor and clean nursing desk">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FBFE"/>
+      <stop offset="55%" stop-color="#EFF6FC"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.1" fill="#0284C7" opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="480" fill="url(#bg)"/>
+  <rect width="720" height="480" fill="url(#dots)"/>
+  <rect x="14" y="14" width="692" height="452" rx="16" fill="none" stroke="#0284C7" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <g transform="translate(360, 192) scale(1.35)">
+    <circle cx="0" cy="0" r="38" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.24" stroke-width="1.5"/>
+    <rect x="-22" y="-18" width="44" height="40" rx="6" stroke="#0284C7" stroke-width="2.4" fill="none"/><path d="M0 -8 V8 M-8 0 H8" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <text x="360" y="260" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="21" fill="#0F172A">Modern ENT Clinic corridor</text>
+  <text x="360" y="288" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="21" fill="#0F172A">consultation and clean desk</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="500" font-size="13" fill="#475569">Placeholder Asset (720x480) &bull; ENT Clinic</text>
+</svg>

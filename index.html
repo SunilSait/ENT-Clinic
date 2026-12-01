@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — ENT Clinic | Ear, Nose &amp; Throat Specialists</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── HOME 1 (CLASSIC CLINICAL EDITION) ─────────────────── */
+        .h1-hero {
+            padding: 64px 0 76px;
+            background: linear-gradient(160deg, var(--bg-main) 0%, var(--bg-section-alt) 100%);
+            border-bottom: 1px solid var(--border-card);
+            overflow: hidden;
+        }
+        .h1-hero-grid {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .h1-hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            background: var(--primary-tint);
+            color: var(--primary);
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        .h1-hero-desc {
+            font-size: 1.08rem;
+            margin: 16px 0 28px;
+            max-width: 540px;
+        }
+        .h1-hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+        .h1-hero-trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border-card);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .h1-hero-trust-item { display: inline-flex; align-items: center; gap: 8px; }
+        .h1-hero-trust-item svg { color: var(--primary); flex-shrink: 0; }
+
+        .h1-hero-media {
+            position: relative;
+        }
+        .h1-hero-photo {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-xl);
+        }
+        .h1-hero-float {
+            position: absolute;
+            bottom: -18px;
+            left: 20px;
+            right: 20px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: var(--shadow-lg);
+        }
+        .h1-hero-float-stat strong {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .h1-hero-float-stat span {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        /* ─── 2. INTERACTIVE ENT CARE FINDER ────────────────────── */
+        .finder-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+        .finder-tab {
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all var(--transition-fast);
+        }
+        .finder-tab.active,
+        .finder-tab:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+        html.dark .finder-tab.active,
+        html.dark .finder-tab:hover { color: #060B14; }
+
+        .finder-panel {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            box-shadow: var(--shadow-card);
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 32px;
+            align-items: center;
+        }
+        .finder-panel.active { display: grid; }
+        .finder-panel-img {
+            width: 100%;
+            aspect-ratio: 16 / 11;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+        }
+        .finder-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 18px;
+            margin: 18px 0 24px;
+        }
+        .finder-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+        }
+        .finder-list svg { color: var(--primary); flex-shrink: 0; }
+
+        /* ─── 3. CORE DEPARTMENTS (4-COL GRID) ──────────────────── */
+        .dept-card { display: flex; flex-direction: column; height: 100%; }
+        .dept-card .card-body { display: flex; flex-direction: column; flex: 1; }
+        .dept-card .card-text { flex: 1; margin-bottom: 18px; }
+        .dept-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        /* ─── 4. CLINICAL PHILOSOPHY & COUNTERS ─────────────────── */
+        .about-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px;
+            align-items: center;
+        }
+        .about-photo {
+            width: 100%;
+            aspect-ratio: 5 / 4;
+            object-fit: cover;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-card);
+        }
+        .stats-grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0 28px;
+        }
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 18px;
+        }
+        .stat-val {
+            font-family: var(--font-heading);
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+        .stat-lbl { font-size: 0.88rem; color: var(--text-secondary); }
+
+        /* ─── 5. DIAGNOSTIC TECHNOLOGY BAND ─────────────────────── */
+        .tech-band {
+            background: var(--secondary);
+            color: #F8FAFC;
+        }
+        html.dark .tech-band {
+            background: #0F172A;
+            border-top: 1px solid var(--border-card);
+            border-bottom: 1px solid var(--border-card);
+        }
+        .tech-band h2,
+        .tech-band h3,
+        .tech-band h4 { color: #F8FAFC; }
+        .tech-band p { color: #CBD5E1; }
+        .tech-band .section-label { color: #38BDF8; }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .tech-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .tech-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            background: rgba(56, 189, 248, 0.14);
+            color: #38BDF8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ─── 6. TREATMENT PATHWAY (4-STEP TIMELINE) ────────────── */
+        .pathway-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+        .pathway-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            text-align: center;
+            position: relative;
+        }
+        .pathway-num {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-full);
+            background: var(--primary-tint);
+            color: var(--primary);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        /* ─── 7. DOCTORS SPOTLIGHT ──────────────────────────────── */
+        .doc-preview-card { text-align: center; display: flex; flex-direction: column; height: 100%; }
+        .doc-preview-card .card-img { height: 260px; object-position: top center; }
+        .doc-preview-card .card-body { display: flex; flex-direction: column; flex: 1; align-items: center; }
+        .doc-preview-card .card-text { flex: 1; margin-bottom: 16px; }
+
+        /* ─── 8. URGENT CARE BANNER ─────────────────────────────── */
+        .urgent-banner {
+            background: linear-gradient(125deg, var(--primary-dark), var(--secondary));
+            color: #FFFFFF;
+            padding: 58px 0;
+            text-align: center;
+        }
+        .urgent-banner h2,
+        .urgent-banner p { color: #FFFFFF; }
+        .urgent-banner p { opacity: 0.9; max-width: 620px; margin: 0 auto 26px; }
+        .urgent-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+        .urgent-btn-light {
+            background: #FFFFFF;
+            color: var(--secondary);
+            border-color: #FFFFFF;
+        }
+        .urgent-btn-light:hover {
+            background: #F1F5F9;
+            color: var(--secondary);
+        }
+
+        /* ─── 10. NEWSLETTER / PRE-VISIT PREP CTA ──────────────── */
+        .prep-cta-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 46px 32px;
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-md);
+        }
+        .prep-form {
+            display: flex;
+            gap: 10px;
+            max-width: 480px;
+            margin: 24px auto 0;
+        }
+
+        @media (max-width: 1024px) {
+            .h1-hero-grid,
+            .finder-panel,
+            .about-split,
+            .tech-grid { grid-template-columns: 1fr; }
+            .pathway-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .h1-hero { padding: 40px 0 54px; text-align: center; }
+            .h1-hero-desc { margin-left: auto; margin-right: auto; }
+            .h1-hero-ctas,
+            .h1-hero-trust { justify-content: center; }
+            .h1-hero-float { position: static; margin-top: 14px; }
+            .finder-panel,
+            .about-split,
+            .tech-grid { text-align: center; }
+            .finder-panel .btn,
+            .about-split .btn { margin: 0 auto; }
+            .tech-item { text-align: start; }
+            .finder-list { grid-template-columns: 1fr; text-align: start; }
+            .pathway-grid { grid-template-columns: 1fr; }
+            .prep-form { flex-direction: column; }
+            .prep-form .btn { width: 100%; }
+        }
+        @media (max-width: 360px) {
+            .stats-grid-2x2 { grid-template-columns: 1fr; }
+            .h1-hero-float { flex-direction: column; text-align: center; }
+            .prep-cta-card { padding: 30px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section class="h1-hero">
+            <div class="container">
+                <div class="h1-hero-grid">
+                    <div class="fade-up">
+                        <div class="h1-hero-pill">
+                            <span class="status-dot"></span>
+                            <span>Board-Certified Otolaryngology &amp; Audiology</span>
+                        </div>
+                        <h1>Precision Care for Ear, Nose &amp; Throat Health</h1>
+                        <p class="h1-hero-desc">
+                            Comprehensive diagnostics and gentle treatments for hearing loss, chronic sinus congestion, tonsil inflammation, and voice disorders—delivered under one roof.
+                        </p>
+                        <div class="h1-hero-ctas">
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-lg">Book Appointment</a>
+                            <a href="services.html" class="btn btn-secondary btn-lg">Explore Services</a>
+                        </div>
+                        <div class="h1-hero-trust">
+                            <span class="h1-hero-trust-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                                Same-Week Hearing Booths
+                            </span>
+                            <span class="h1-hero-trust-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                                Pediatric &amp; Adult ENT
+                            </span>
+                            <span class="h1-hero-trust-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                                Minimally Invasive Sinus Suite
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="h1-hero-media scale-in">
+                        <img src="assets/images/ent-hero-clinic.jpg" alt="Modern ENT Clinic examination suite with diagnostic otoscope stand" class="h1-hero-photo">
+                        <div class="h1-hero-float">
+                            <div class="h1-hero-float-stat">
+                                <strong>4.9 / 5.0</strong>
+                                <span>Patient Care Rating</span>
+                            </div>
+                            <div class="h1-hero-float-stat">
+                                <strong>30 Min</strong>
+                                <span>Full Audiometry Test</span>
+                            </div>
+                            <div class="h1-hero-float-stat">
+                                <strong>Mon–Sat</strong>
+                                <span>Walk-In Triage</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. INTERACTIVE ENT CARE FINDER -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">SYMPTOM &amp; CARE GUIDE</span>
+                    <h2 class="section-title">Targeted Evaluation Across All Three ENT Pillars</h2>
+                    <p class="section-desc">Select an anatomical area below to review common symptoms we evaluate and diagnostic steps available on your first visit.</p>
+                </div>
+
+                <div class="finder-tabs" role="tablist" aria-label="ENT Care Categories">
+                    <button type="button" class="finder-tab active" data-care-tab="ear" role="tab" aria-selected="true">Ear &amp; Hearing</button>
+                    <button type="button" class="finder-tab" data-care-tab="nose" role="tab" aria-selected="false">Nose &amp; Sinuses</button>
+                    <button type="button" class="finder-tab" data-care-tab="throat" role="tab" aria-selected="false">Throat &amp; Tonsils</button>
+                </div>
+
+                <div class="finder-panel active" data-care-panel="ear">
+                    <img src="assets/images/ent-hearing-test.jpg" alt="Soundproof clinical audiometry booth hearing evaluation" class="finder-panel-img">
+                    <div>
+                        <span class="badge">OTOLOGY &amp; AUDIOLOGY</span>
+                        <h3 style="margin:12px 0 10px;">Diagnostic Hearing Booths &amp; Balance Care</h3>
+                        <p>Whether you notice muffled speech, ringing in the ears (tinnitus), recurring ear infections, or sudden dizziness, our otologists and audiologists isolate the exact cause in one visit.</p>
+                        <ul class="finder-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Pure-Tone Audiometry</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Gentle Microsuction</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Tinnitus Management</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Vertigo &amp; BPPV Relief</li>
+                        </ul>
+                        <a href="services.html" class="btn btn-primary">View Ear &amp; Hearing Care</a>
+                    </div>
+                </div>
+
+                <div class="finder-panel" data-care-panel="nose">
+                    <img src="assets/images/placeholders/home1-finder-sinus.svg" alt="Modern nasal endoscopy evaluation" class="finder-panel-img">
+                    <div>
+                        <span class="badge">RHINOLOGY &amp; ALLERGY</span>
+                        <h3 style="margin:12px 0 10px;">Clear Breathing &amp; Endoscopic Sinus Relief</h3>
+                        <p>Chronic sinus pressure, nasal polyps, seasonal congestion, and deviated septums respond best to image-guided diagnostics and office-based balloon sinuplasty.</p>
+                        <ul class="finder-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>HD Nasal Endoscopy</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Balloon Sinuplasty</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Allergy Skin Prick Panel</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Septoplasty Care</li>
+                        </ul>
+                        <a href="services.html" class="btn btn-primary">View Sinus Care</a>
+                    </div>
+                </div>
+
+                <div class="finder-panel" data-care-panel="throat">
+                    <img src="assets/images/placeholders/home1-finder-throat.svg" alt="Clinical throat and tonsil examination" class="finder-panel-img">
+                    <div>
+                        <span class="badge">LARYNGOLOGY &amp; TONSILS</span>
+                        <h3 style="margin:12px 0 10px;">Tonsil Treatment, Voice &amp; Sleep Apnea</h3>
+                        <p>Recurrent tonsillitis, enlarged adenoids in children, persistent hoarseness, or snoring can disrupt sleep and daily comfort. We prioritize medical therapy first and gentle coblation when needed.</p>
+                        <ul class="finder-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Tonsillitis Protocols</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Coblation Reduction</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Vocal Fold Video Check</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Pediatric Adenoid Care</li>
+                        </ul>
+                        <a href="services.html" class="btn btn-primary">View Throat Treatments</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FOUR CORE ENT DEPARTMENTS -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">CLINICAL DEPARTMENTS</span>
+                    <h2 class="section-title">Specialized Units Built Around Sensory Precision</h2>
+                    <p class="section-desc">Each department pairs subspecialty board-certified physicians with dedicated quiet testing rooms.</p>
+                </div>
+
+                <div class="grid-4 stagger">
+                    <article class="card dept-card fade-up">
+                        <img src="assets/images/placeholders/home1-dept-audiology.svg" alt="Soundproof hearing assessment room" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Audiology</span>
+                            <h3 class="card-title">Hearing Tests</h3>
+                            <p class="card-text">Pure-tone audiometry, tympanometry, and personalized digital hearing aid trials.</p>
+                            <a href="services.html" class="dept-link">Explore Hearing Care &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="card dept-card fade-up">
+                        <img src="assets/images/ent-sinus-care.jpg" alt="Sinus endoscopy monitor examination" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Rhinology</span>
+                            <h3 class="card-title">Sinus Care</h3>
+                            <p class="card-text">Endoscopic sinus relief, balloon sinuplasty, allergy testing, and nasal breathing repair.</p>
+                            <a href="services.html" class="dept-link">Explore Sinus Care &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="card dept-card fade-up">
+                        <img src="assets/images/ent-tonsil-care.jpg" alt="Gentle throat and tonsil clinical check" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Laryngology</span>
+                            <h3 class="card-title">Tonsil Treatment</h3>
+                            <p class="card-text">Targeted antibiotic stewardship, sleep airway grading, and gentle coblation tonsil care.</p>
+                            <a href="services.html" class="dept-link">Explore Tonsil Care &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="card dept-card fade-up">
+                        <img src="assets/images/img/ent-pediatric-care.jpg" alt="Pediatric ENT doctor checking child ear calmly" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Pediatrics</span>
+                            <h3 class="card-title">Children's ENT</h3>
+                            <p class="card-text">Calm, child-friendly ear tube care, pediatric hearing checks, and adenoid evaluations.</p>
+                            <a href="services.html" class="dept-link">Explore Pediatric ENT &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ABOUT PREVIEW & METRICS -->
+        <section class="section">
+            <div class="container">
+                <div class="about-split">
+                    <div class="slide-left">
+                        <img src="assets/images/placeholders/home1-about-corridor.svg" alt="Modern ENT Clinic consultation corridor and clean nursing desk" class="about-photo">
+                    </div>
+
+                    <div class="slide-right">
+                        <span class="section-label">OUR CLINICAL STANDARD</span>
+                        <h2 class="section-title">Calm, Evidence-Based Care Since 2014</h2>
+                        <p>
+                            ENT Clinic unites otologists, rhinologists, audiologists, and pediatric throat specialists so patients never bounce between disconnected labs and surgical offices.
+                        </p>
+
+                        <div class="stats-grid-2x2">
+                            <div class="stat-box">
+                                <div class="stat-val" data-count="18" data-suffix="+">18+</div>
+                                <div class="stat-lbl">Years Clinical Experience</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-val" data-count="25000" data-suffix="+">25,000+</div>
+                                <div class="stat-lbl">Patients Treated</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-val" data-count="98" data-suffix="%">98%</div>
+                                <div class="stat-lbl">Same-Day Diagnosis Rate</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-val" data-count="4">4</div>
+                                <div class="stat-lbl">Acoustic Sound Booths</div>
+                            </div>
+                        </div>
+
+                        <a href="about.html" class="btn btn-primary">Read About Our Clinic</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DIAGNOSTIC TECHNOLOGY SHOWCASE -->
+        <section class="section tech-band">
+            <div class="container">
+                <div class="tech-grid">
+                    <div class="fade-up">
+                        <span class="section-label">DIAGNOSTIC PRECISION</span>
+                        <h2 class="section-title">Clear Visual Answers On Your First Appointment</h2>
+                        <p style="margin-bottom:24px;">
+                            High-definition imaging and calibrated acoustic suites let you see what your specialist sees—removing guesswork from sinus, ear, and vocal cord care.
+                        </p>
+
+                        <div class="tech-item">
+                            <div class="tech-icon-box">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom:4px;">4K Flexible Nasal Endoscopy</h4>
+                                <p style="font-size:0.92rem;">Ultra-thin topical-numbed scopes reveal sinus ostia clearly in under five minutes.</p>
+                            </div>
+                        </div>
+
+                        <div class="tech-item">
+                            <div class="tech-icon-box">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom:4px;">ISO-Certified Audiometry Suites</h4>
+                                <p style="font-size:0.92rem;">Double-walled acoustic booths measure air, bone, and speech thresholds down to 250 Hz.</p>
+                            </div>
+                        </div>
+
+                        <div class="tech-item" style="margin-bottom:0;">
+                            <div class="tech-icon-box">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom:4px;">Gentle Coblation Throat Care</h4>
+                                <p style="font-size:0.92rem;">Low-temperature radiofrequency preserves surrounding mucosa for smoother tonsil recovery.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scale-in">
+                        <img src="assets/images/placeholders/home1-tech-endoscopy.svg" alt="High-definition ENT endoscopic imaging display" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-xl);border:1px solid rgba(255,255,255,0.14);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FOUR-STEP PATIENT CARE JOURNEY -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">HOW VISITS WORK</span>
+                    <h2 class="section-title">Streamlined Path From Assessment to Relief</h2>
+                    <p class="section-desc">Every visit follows a transparent four-step clinical workflow designed around patient comfort and clarity.</p>
+                </div>
+
+                <div class="pathway-grid stagger">
+                    <div class="pathway-card fade-up">
+                        <span class="pathway-num">01</span>
+                        <h4 style="margin-bottom:8px;">Symptom Intake</h4>
+                        <p style="font-size:0.92rem;">Review hearing, sinus, allergy, or throat history directly with your attending ENT specialist.</p>
+                    </div>
+                    <div class="pathway-card fade-up">
+                        <span class="pathway-num">02</span>
+                        <h4 style="margin-bottom:8px;">In-Clinic Diagnostics</h4>
+                        <p style="font-size:0.92rem;">Same-day audiometry, tympanometry, or gentle endoscopy without external lab delays.</p>
+                    </div>
+                    <div class="pathway-card fade-up">
+                        <span class="pathway-num">03</span>
+                        <h4 style="margin-bottom:8px;">Conservative Plan</h4>
+                        <p style="font-size:0.92rem;">Medication, microsuction, allergy drops, or office procedures prioritized over surgery.</p>
+                    </div>
+                    <div class="pathway-card fade-up">
+                        <span class="pathway-num">04</span>
+                        <h4 style="margin-bottom:8px;">Guided Recovery</h4>
+                        <p style="font-size:0.92rem;">Written home care instructions and scheduled follow-ups to confirm full sensory recovery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DOCTORS SPOTLIGHT (3 CENTERED CARDS) -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">SPECIALIST TEAM</span>
+                    <h2 class="section-title">Board-Certified ENT Physicians &amp; Audiologists</h2>
+                    <p class="section-desc">Meet three of our clinical leads dedicated to unhurried examinations and clear patient education.</p>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <article class="card doc-preview-card fade-up">
+                        <img src="assets/images/placeholders/home1-doc-otologist.svg" alt="Dr. Samuel Reid, Lead Otologist and Neurotologist" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="margin-bottom:10px;">Otology &amp; Hearing</span>
+                            <h3 class="card-title">Dr. Samuel Reid, MD</h3>
+                            <p class="card-text">Specializes in adult hearing restoration, middle ear microsurgery, and chronic dizziness disorders.</p>
+                            <a href="doctors.html" class="btn btn-secondary btn-sm">View Profile</a>
+                        </div>
+                    </article>
+
+                    <article class="card doc-preview-card fade-up">
+                        <img src="assets/images/placeholders/home1-doc-rhinologist.svg" alt="Dr. Priya Nair, Sinus and Allergy Specialist" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="margin-bottom:10px;">Sinus &amp; Allergy</span>
+                            <h3 class="card-title">Dr. Priya Nair, MD</h3>
+                            <p class="card-text">Focuses on office balloon sinuplasty, nasal polyp care, and targeted allergy desensitization.</p>
+                            <a href="doctors.html" class="btn btn-secondary btn-sm">View Profile</a>
+                        </div>
+                    </article>
+
+                    <article class="card doc-preview-card fade-up">
+                        <img src="assets/images/placeholders/home1-doc-pediatric.svg" alt="Dr. Hannah Brooks, Pediatric ENT and Throat Specialist" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="margin-bottom:10px;">Throat &amp; Pediatric</span>
+                            <h3 class="card-title">Dr. Hannah Brooks, MD</h3>
+                            <p class="card-text">Dedicated to pediatric tonsil &amp; adenoid management, airway evaluations, and voice health.</p>
+                            <a href="doctors.html" class="btn btn-secondary btn-sm">View Profile</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div style="text-align:center;margin-top:36px;">
+                    <a href="doctors.html" class="btn btn-primary btn-lg">Meet All ENT Specialists</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. SAME-DAY CONSULTATION BANNER -->
+        <section class="urgent-banner">
+            <div class="container">
+                <div class="fade-up">
+                    <span class="badge" style="background:rgba(255,255,255,0.16);color:#FFFFFF;margin-bottom:16px;">URGENT ENT SLOTS AVAILABLE</span>
+                    <h2 style="margin-bottom:14px;">Sudden Hearing Drop, Earache, or Acute Sinusitis?</h2>
+                    <p>
+                        We reserve daily triage slots Monday through Saturday for acute ear infections, sudden hearing changes, nosebleeds, and painful tonsillitis.
+                    </p>
+                    <div class="urgent-actions">
+                        <a href="contact.html#appointment-form" class="btn urgent-btn-light btn-lg">Request Same-Day Visit</a>
+                        <a href="tel:+15550194820" class="btn btn-secondary btn-lg" style="color:#FFFFFF;border-color:rgba(255,255,255,0.4);">Call (555) 019-4820</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. PATIENT STORIES SLIDER -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">PATIENT EXPERIENCES</span>
+                    <h2 class="section-title">Restored Comfort &amp; Clearer Hearing</h2>
+                    <p class="section-desc">Real feedback from patients cared for across our audiology, sinus, and pediatric throat units.</p>
+                </div>
+
+                <div class="testimonial-slider-wrap fade-up">
+                    <button type="button" class="slider-prev" aria-label="Previous testimonial">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+
+                    <div class="testimonial-slider">
+                        <article class="testimonial-card active">
+                            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <p class="testimonial-quote">"After years of asking family to repeat themselves, the 30-minute booth test pinpointed my high-frequency loss right away. My new fitting feels invisible and crisp."</p>
+                            <div class="testimonial-author">
+                                <img src="assets/images/placeholders/home1-patient-1.svg" alt="Arthur Jenkins" class="testimonial-avatar">
+                                <div style="text-align:start;">
+                                    <strong style="display:block;font-size:0.96rem;">Arthur Jenkins</strong>
+                                    <span style="font-size:0.84rem;color:var(--text-muted);">Audiology &amp; Hearing Fitting</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <p class="testimonial-quote">"Three winters of recurring sinus headaches ended within days of my office balloon sinuplasty. Dr. Nair explained every endoscopic image before starting."</p>
+                            <div class="testimonial-author">
+                                <img src="assets/images/placeholders/home1-patient-2.svg" alt="Maya Patel" class="testimonial-avatar">
+                                <div style="text-align:start;">
+                                    <strong style="display:block;font-size:0.96rem;">Maya Patel</strong>
+                                    <span style="font-size:0.84rem;color:var(--text-muted);">Sinus Care Patient</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <p class="testimonial-quote">"Our six-year-old was terrified of doctors, yet Dr. Brooks made the throat and ear exam feel gentle and calm. Sleeping through the night again changed everything."</p>
+                            <div class="testimonial-author">
+                                <img src="assets/images/placeholders/home1-patient-3.svg" alt="Daniel &amp; Clara Ortiz" class="testimonial-avatar">
+                                <div style="text-align:start;">
+                                    <strong style="display:block;font-size:0.96rem;">Daniel &amp; Clara Ortiz</strong>
+                                    <span style="font-size:0.84rem;color:var(--text-muted);">Pediatric Tonsil &amp; Adenoid Care</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <button type="button" class="slider-next" aria-label="Next testimonial">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+
+                    <div class="slider-dots">
+                        <button type="button" class="slider-dot active" aria-label="Testimonial 1"></button>
+                        <button type="button" class="slider-dot" aria-label="Testimonial 2"></button>
+                        <button type="button" class="slider-dot" aria-label="Testimonial 3"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. PATIENT CARE GUIDE & NEWSLETTER CTA -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="prep-cta-card fade-up">
+                    <span class="section-label" style="justify-content:center;">STAY INFORMED</span>
+                    <h2 class="section-title">Seasonal ENT Health Alerts &amp; Visit Guides</h2>
+                    <p class="section-desc">
+                        Receive concise physician-reviewed advisories on allergy surges, ear safety, and clinic news—or proceed directly to schedule an in-clinic appointment.
+                    </p>
+                    <form class="prep-form" id="home1-prep-form">
+                        <input type="email" class="form-input" placeholder="Enter your email address" aria-label="Email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                    <p id="home1-prep-status" style="display:none;margin-top:12px;color:var(--primary);font-weight:500;font-size:0.9rem;">
+                        Subscribed! You will receive our monthly ENT clinic health briefing.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+    <script>
+        (function () {
+            const tabs = document.querySelectorAll('[data-care-tab]');
+            const panels = document.querySelectorAll('[data-care-panel]');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const key = tab.getAttribute('data-care-tab');
+                    tabs.forEach(t => {
+                        const active = t === tab;
+                        t.classList.toggle('active', active);
+                        t.setAttribute('aria-selected', active ? 'true' : 'false');
+                    });
+                    panels.forEach(p => {
+                        p.classList.toggle('active', p.getAttribute('data-care-panel') === key);
+                    });
+                });
+            });
+
+            const prepForm = document.getElementById('home1-prep-form');
+            const prepStatus = document.getElementById('home1-prep-status');
+            if (prepForm && prepStatus) {
+                prepForm.addEventListener('submit', e => {
+                    e.preventDefault();
+                    prepStatus.style.display = 'block';
+                    prepForm.reset();
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

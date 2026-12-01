@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon — ENT Clinic</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cs-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-card);
+            background: var(--bg-section-alt);
+        }
+        .cs-logo .nav-logo-text { text-align: start; }
+        .cs-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 24px 0;
+        }
+        .cs-preview-card {
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            text-align: center;
+        }
+        .cs-preview-card img { width: 100%; height: 84px; object-fit: cover; }
+        .cs-preview-card p { font-size: 0.82rem; font-weight: 500; padding: 8px 10px; color: var(--text-primary); }
+        .cs-form { display: flex; gap: 10px; max-width: 440px; margin: 22px auto 0; }
+        .cs-status {
+            display: none;
+            margin-top: 12px;
+            font-size: 0.88rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+        .cs-status.visible { display: block; }
+        @media (max-width: 768px) {
+            .cs-preview-grid { grid-template-columns: 1fr; }
+            .cs-preview-card { display: grid; grid-template-columns: 100px 1fr; align-items: center; text-align: start; }
+            .cs-preview-card img { height: 74px; }
+            .cs-form { flex-direction: column; }
+            .cs-form .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body class="fullscreen-page">
+    <main class="fullscreen-card scale-in">
+        <div class="auth-top-actions">
+            <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle text direction">
+                <span class="dir-icon-wrap"></span>
+            </button>
+            <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
+                <span class="theme-icon-wrap"></span>
+            </button>
+        </div>
+
+        <a href="index.html" class="cs-logo" aria-label="ENT Clinic Home">
+            <span id="cs-logo-svg" style="display:inline-flex;line-height:0;"></span>
+            <div class="nav-logo-text">
+                <span class="brand-top">ENT</span>
+                <span class="brand-bottom">Clinic</span>
+            </div>
+        </a>
+
+        <span class="section-label" style="justify-content:center;">NEW DIGITAL HEALTH MODULE</span>
+        <h1 style="margin-bottom:10px;">Tele-Audiology Portal Launching Soon</h1>
+        <p style="max-width:480px;margin:0 auto;">
+            We are preparing remote hearing check-ins, downloadable care plans, and specialist follow-up tools for our ENT patients.
+        </p>
+
+        <div class="countdown-grid" role="timer" aria-label="Launch countdown">
+            <div class="countdown-item">
+                <div class="countdown-value" id="cd-days">24</div>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-value" id="cd-hours">00</div>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-value" id="cd-mins">00</div>
+                <span class="countdown-label">Mins</span>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-value" id="cd-secs">00</div>
+                <span class="countdown-label">Secs</span>
+            </div>
+        </div>
+
+        <div class="cs-preview-grid">
+            <div class="cs-preview-card">
+                <img src="assets/images/placeholders/cs-remote-audiogram.svg" alt="Remote hearing test calibration preview">
+                <p>Remote Audiograms</p>
+            </div>
+            <div class="cs-preview-card">
+                <img src="assets/images/placeholders/cs-sinus-tracker.svg" alt="Seasonal sinus care guidance preview">
+                <p>Sinus Care Guides</p>
+            </div>
+            <div class="cs-preview-card">
+                <img src="assets/images/placeholders/cs-postop-recovery.svg" alt="Post-procedure tonsil recovery checklist">
+                <p>Recovery Plans</p>
+            </div>
+        </div>
+
+        <form class="cs-form" id="cs-notify-form">
+            <input type="email" class="form-input" placeholder="Enter your email for launch access" aria-label="Email address" required>
+            <button type="submit" class="btn btn-primary">Notify Me</button>
+        </form>
+        <p class="cs-status" id="cs-notify-status" role="status" aria-live="polite">
+            Thank you! We will email you as soon as this clinical feature launches.
+        </p>
+
+        <div style="margin-top:26px;">
+            <a href="index.html" class="btn btn-secondary btn-sm">Return to Home</a>
+        </div>
+    </main>
+
+    <script src="components.js"></script>
+    <script>
+        initAuthPage();
+        (function () {
+            const el = document.getElementById('cs-logo-svg');
+            if (el && typeof LOGO_SVG !== 'undefined') el.innerHTML = LOGO_SVG;
+            const form = document.getElementById('cs-notify-form');
+            const st = document.getElementById('cs-notify-status');
+            if (form && st) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    st.classList.add('visible');
+                    form.reset();
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

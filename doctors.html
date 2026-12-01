@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors — ENT Clinic | Board-Certified ENT Specialists</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── DOCTORS PAGE (7 DISTINCT SECTIONS) ───────────────── */
+        .doc-hero {
+            position: relative;
+            padding: 94px 0 84px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(2, 132, 199, 0.76)),
+                        url('assets/images/banner/ent-banner-doctors.jpg') center/cover no-repeat;
+            color: #F8FAFC;
+            text-align: center;
+        }
+        .doc-hero h1, .doc-hero p { color: #F8FAFC; }
+        .doc-hero .section-label { color: #38BDF8; }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+        .filter-tab {
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all var(--transition-fast);
+        }
+        .filter-tab.active,
+        .filter-tab:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+        html.dark .filter-tab.active,
+        html.dark .filter-tab:hover { color: #060B14; }
+
+        .doc-card { display: flex; flex-direction: column; height: 100%; }
+        .doc-card .card-img { height: 280px; object-position: top center; }
+        .doc-card .card-body { display: flex; flex-direction: column; flex: 1; }
+        .doc-card .card-text { flex: 1; margin-bottom: 14px; }
+        .doc-cred {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            padding-top: 12px;
+            margin-bottom: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .director-split {
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 40px;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+        }
+        .director-split img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: var(--radius-lg);
+        }
+
+        .collab-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .outcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .outcome-grid img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-card);
+        }
+        .outcome-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .outcome-metric-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+        .outcome-metric-val {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        @media (max-width: 1024px) {
+            .director-split,
+            .outcome-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .director-split { padding: 22px 18px; text-align: center; }
+            .outcome-grid { text-align: center; }
+            .director-split .btn,
+            .outcome-grid .btn { margin: 0 auto; }
+        }
+        @media (max-width: 360px) {
+            .outcome-metrics { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- 1. DOCTORS HERO -->
+        <section class="doc-hero">
+            <div class="container">
+                <div class="fade-up" style="max-width:700px;margin:0 auto;">
+                    <span class="section-label" style="justify-content:center;">MEDICAL DIRECTORY</span>
+                    <h1 style="margin-bottom:14px;">Board-Certified ENT Physicians &amp; Audiologists</h1>
+                    <p style="font-size:1.08rem;">
+                        Fellowship-trained specialists collaborating across otology, endoscopic sinus surgery, pediatric airway care, and clinical audiology.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FILTER BAR + 3. SPECIALISTS GRID -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">OUR SPECIALISTS</span>
+                    <h2 class="section-title">Choose Your Attending Specialist</h2>
+                    <p class="section-desc">Filter by clinical specialty to review credentials, hospital training, and consultation days.</p>
+                </div>
+
+                <div class="filter-bar fade-up" data-filter-group="doctors" role="tablist" aria-label="Doctor Specialty Filter">
+                    <button type="button" class="filter-tab active" data-category="all" role="tab" aria-selected="true">All Doctors</button>
+                    <button type="button" class="filter-tab" data-category="otology" role="tab" aria-selected="false">Otology &amp; Hearing</button>
+                    <button type="button" class="filter-tab" data-category="rhinology" role="tab" aria-selected="false">Sinus &amp; Allergy</button>
+                    <button type="button" class="filter-tab" data-category="throat" role="tab" aria-selected="false">Throat &amp; Pediatric</button>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <article class="card doc-card fade-up" data-filter-item="doctors" data-category="otology">
+                        <img src="assets/images/ent-doctor-male.jpg" alt="Dr. Samuel Reid, MD, FACS — Lead Otologist" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Otology &amp; Neurotology</span>
+                            <h3 class="card-title">Dr. Samuel Reid, MD</h3>
+                            <p class="card-text">Specializes in microsurgical eardrum repair, adult hearing loss, and inner-ear vertigo diagnostics.</p>
+                            <div class="doc-cred">Mon, Wed, Fri &bull; 18 Yrs Exp</div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Reid</a>
+                        </div>
+                    </article>
+
+                    <article class="card doc-card fade-up" data-filter-item="doctors" data-category="otology">
+                        <img src="assets/images/ent-doctor-female.jpg" alt="Dr. Elena Vance, AuD — Lead Clinical Audiologist" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Clinical Audiology</span>
+                            <h3 class="card-title">Dr. Elena Vance, AuD</h3>
+                            <p class="card-text">Leads real-ear hearing aid programming, pediatric audiometry, and tinnitus acoustic therapy.</p>
+                            <div class="doc-cred">Tue – Sat &bull; 12 Yrs Exp</div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Vance</a>
+                        </div>
+                    </article>
+
+                    <article class="card doc-card fade-up" data-filter-item="doctors" data-category="rhinology">
+                        <img src="assets/images/placeholders/doc-priya-nair.svg" alt="Dr. Priya Nair, MD — Rhinologist and Sinus Specialist" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Rhinology &amp; Sinus</span>
+                            <h3 class="card-title">Dr. Priya Nair, MD</h3>
+                            <p class="card-text">Fellowship-trained in office balloon sinuplasty, nasal polyp care, and allergy immunotherapy.</p>
+                            <div class="doc-cred">Mon – Thu &bull; 14 Yrs Exp</div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Nair</a>
+                        </div>
+                    </article>
+
+                    <article class="card doc-card fade-up" data-filter-item="doctors" data-category="throat">
+                        <img src="assets/images/placeholders/doc-hannah-brooks.svg" alt="Dr. Hannah Brooks, MD — Pediatric ENT Specialist" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Pediatric ENT</span>
+                            <h3 class="card-title">Dr. Hannah Brooks, MD</h3>
+                            <p class="card-text">Cares for pediatric ear infections, tonsil and adenoid airways, and gentle child ENT visits.</p>
+                            <div class="doc-cred">Mon, Tue, Thu, Sat &bull; 11 Yrs Exp</div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Brooks</a>
+                        </div>
+                    </article>
+
+                    <article class="card doc-card fade-up" data-filter-item="doctors" data-category="rhinology">
+                        <img src="assets/images/placeholders/doc-david-kim.svg" alt="Dr. David Kim, MD — Nasal Airway &amp; Allergy Surgeon" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Nasal Airway</span>
+                            <h3 class="card-title">Dr. David Kim, MD</h3>
+                            <p class="card-text">Focuses on deviated septum correction, turbinate reduction, and chronic snoring relief.</p>
+                            <div class="doc-cred">Wed – Fri &bull; 15 Yrs Exp</div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Kim</a>
+                        </div>
+                    </article>
+
+                    <article class="card doc-card fade-up" data-filter-item="doctors" data-category="throat">
+                        <img src="assets/images/placeholders/doc-amara-okafor.svg" alt="Dr. Amara Okafor, MD — Laryngologist and Voice Specialist" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Laryngology &amp; Voice</span>
+                            <h3 class="card-title">Dr. Amara Okafor, MD</h3>
+                            <p class="card-text">Evaluates vocal cord strain, chronic hoarseness, swallowing disorders, and sleep airways.</p>
+                            <div class="doc-cred">Tue, Thu, Fri &bull; 10 Yrs Exp</div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Okafor</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CLINICAL DIRECTOR FEATURE -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="director-split fade-up">
+                    <img src="assets/images/placeholders/doc-director-consult.svg" alt="Dr. Samuel Reid consulting with patient inside ENT Clinic office">
+                    <div>
+                        <span class="badge" style="margin-bottom:10px;">CHIEF OF OTOLARYNGOLOGY</span>
+                        <h2 style="margin-bottom:12px;">Collaborative Care Between Surgeons &amp; Audiologists</h2>
+                        <p style="margin-bottom:18px;">
+                            Every morning clinical huddle pairs our medical ENT physicians with our audiology and allergy leads—ensuring diagnostic hearing curves, nasal endoscopy clips, and pediatric sleep histories inform one unified care plan.
+                        </p>
+                        <a href="about.html" class="btn btn-secondary">Explore Clinic Standards</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MULTIDISCIPLINARY CARE MODEL -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">TEAM WORKFLOW</span>
+                    <h2 class="section-title">How Our Specialists Work Together</h2>
+                    <p class="section-desc">Three coordinated disciplines inside every complex sensory evaluation.</p>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <div class="collab-card fade-up">
+                        <span class="badge" style="margin-bottom:12px;">01 &bull; Medical ENT</span>
+                        <h3 style="margin-bottom:8px;">Structural Exam</h3>
+                        <p>Otoscopy, sinus endoscopy, and tonsil grading identify anatomical causes accurately.</p>
+                    </div>
+                    <div class="collab-card fade-up">
+                        <span class="badge" style="margin-bottom:12px;">02 &bull; Audiology Lab</span>
+                        <h3 style="margin-bottom:8px;">Acoustic Profiling</h3>
+                        <p>Booth audiometry and tympanometry quantify real-world speech clarity and middle-ear compliance.</p>
+                    </div>
+                    <div class="collab-card fade-up">
+                        <span class="badge" style="margin-bottom:12px;">03 &bull; Voice &amp; Follow-Up</span>
+                        <h3 style="margin-bottom:8px;">Long-Term Relief</h3>
+                        <p>Coordinated voice coaching, allergy drops, and 7-day post-procedure checks maintain results.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CLINICAL OUTCOME METRICS -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="outcome-grid">
+                    <div class="fade-up">
+                        <span class="section-label">CLINICAL BENCHMARKS</span>
+                        <h2 class="section-title">Measured Outcomes Across Every Subspecialty</h2>
+                        <p style="margin-bottom:24px;">Our clinical teams track wait times, non-surgical recovery rates, and post-fitting hearing satisfaction quarterly.</p>
+
+                        <div class="outcome-metrics">
+                            <div class="outcome-metric-box">
+                                <div class="outcome-metric-val">96%</div>
+                                <div style="font-size:0.9rem;color:var(--text-secondary);">Non-Surgical Relief First</div>
+                            </div>
+                            <div class="outcome-metric-box">
+                                <div class="outcome-metric-val">4.9 / 5</div>
+                                <div style="font-size:0.9rem;color:var(--text-secondary);">Doctor Communication</div>
+                            </div>
+                            <div class="outcome-metric-box">
+                                <div class="outcome-metric-val">48 Hrs</div>
+                                <div style="font-size:0.9rem;color:var(--text-secondary);">Typical Sinus Return</div>
+                            </div>
+                            <div class="outcome-metric-box">
+                                <div class="outcome-metric-val">Same Day</div>
+                                <div style="font-size:0.9rem;color:var(--text-secondary);">Audiogram Results</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scale-in">
+                        <img src="assets/images/placeholders/doc-outcomes-team.svg" alt="ENT Clinic medical team reviewing diagnostic results">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FELLOWSHIPS & HOSPITAL CREDENTIALS -->
+        <section class="section">
+            <div class="container">
+                <div class="director-split fade-up">
+                    <div>
+                        <span class="badge" style="margin-bottom:10px;">ACADEMIC TRAINING</span>
+                        <h2 style="margin-bottom:12px;">Fellowship Credentials &amp; Surgical Privileges</h2>
+                        <p style="margin-bottom:18px;">
+                            Every physician at ENT Clinic maintains active board certification in Otolaryngology–Head &amp; Neck Surgery along with hospital surgical privileges for complex pediatric and adult procedures.
+                        </p>
+                        <a href="services.html" class="btn btn-secondary">Review Clinical Services</a>
+                    </div>
+                    <img src="assets/images/placeholders/doc-fellowship-board.svg" alt="Board certifications and clinical training standards display">
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DIRECT BOOKING CTA -->
+        <section class="section section-alt">
+            <div class="container">
+                <div style="text-align:center;max-width:680px;margin:0 auto;" class="fade-up">
+                    <span class="section-label" style="justify-content:center;">READY WHEN YOU ARE</span>
+                    <h2 class="section-title">Schedule Directly With Your Preferred Doctor</h2>
+                    <p class="section-desc" style="margin-bottom:26px;">
+                        Specify Dr. Reid, Dr. Vance, Dr. Nair, Dr. Brooks, Dr. Kim, or Dr. Okafor on our appointment request form.
+                    </p>
+                    <a href="contact.html#appointment-form" class="btn btn-primary btn-lg">Book an Appointment</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+</body>
+</html>

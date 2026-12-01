@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Page Not Found | ENT Clinic</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .err-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-card);
+            background: var(--bg-section-alt);
+        }
+        .err-logo .nav-logo-text { text-align: start; }
+        .err-visual {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto 24px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-card);
+        }
+        .err-visual img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+        .err-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 26px;
+        }
+        .err-note {
+            margin-top: 24px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 1px dashed var(--border-color);
+            background: var(--bg-section-alt);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        @media (max-width: 360px) {
+            .err-actions { flex-direction: column; }
+            .err-actions .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body class="fullscreen-page">
+    <main class="fullscreen-card scale-in">
+        <div class="auth-top-actions">
+            <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle text direction">
+                <span class="dir-icon-wrap"></span>
+            </button>
+            <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
+                <span class="theme-icon-wrap"></span>
+            </button>
+        </div>
+
+        <a href="index.html" class="err-logo" aria-label="ENT Clinic Home">
+            <span id="err-logo-svg" style="display:inline-flex;line-height:0;"></span>
+            <div class="nav-logo-text">
+                <span class="brand-top">ENT</span>
+                <span class="brand-bottom">Clinic</span>
+            </div>
+        </a>
+
+        <div class="error-code" aria-hidden="true">404</div>
+
+        <div class="err-visual">
+            <img src="assets/images/placeholders/404-diagnostic-route.svg" alt="ENT diagnostic otoscope and acoustic frequency illustration">
+        </div>
+
+        <span class="section-label" style="justify-content:center;">SIGNAL NOT FOUND</span>
+        <h1 style="margin-bottom:12px;">Page Not Found</h1>
+        <p style="max-width:460px;margin:0 auto;">
+            The clinical page or care guide you requested appears to have moved or is no longer available. Let us guide you back to our specialists.
+        </p>
+
+        <div class="err-actions">
+            <a href="index.html" class="btn btn-primary">Back to Home</a>
+            <a href="services.html" class="btn btn-secondary">Explore ENT Services</a>
+        </div>
+
+        <div class="err-note">
+            Need same-day ear, sinus, or throat evaluation? Visit <a href="contact.html" style="color:var(--primary);font-weight:600;">Contact &amp; Appointments</a> to book directly.
+        </div>
+    </main>
+
+    <script src="components.js"></script>
+    <script>
+        initAuthPage();
+        (function () {
+            const el = document.getElementById('err-logo-svg');
+            if (el && typeof LOGO_SVG !== 'undefined') el.innerHTML = LOGO_SVG;
+        })();
+    </script>
+</body>
+</html>

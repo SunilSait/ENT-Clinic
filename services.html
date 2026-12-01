@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENT Services — ENT Clinic | Hearing Tests, Sinus Care &amp; Tonsil Treatment</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── SERVICES PAGE (7 DISTINCT SECTIONS) ──────────────── */
+        .svc-hero {
+            position: relative;
+            padding: 94px 0 84px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(2, 132, 199, 0.78)),
+                        url('assets/images/banner/ent-banner-services.jpg') center/cover no-repeat;
+            color: #F8FAFC;
+            text-align: center;
+        }
+        .svc-hero h1, .svc-hero p { color: #F8FAFC; }
+        .svc-hero .section-label { color: #38BDF8; }
+        .svc-hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+        /* 2. Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+        .filter-tab {
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all var(--transition-fast);
+        }
+        .filter-tab.active,
+        .filter-tab:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+        html.dark .filter-tab.active,
+        html.dark .filter-tab:hover { color: #060B14; }
+
+        /* 3. Services Cards */
+        .svc-card { display: flex; flex-direction: column; height: 100%; }
+        .svc-card .card-body { display: flex; flex-direction: column; flex: 1; }
+        .svc-card .card-text { flex: 1; margin-bottom: 16px; }
+        .svc-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            padding-top: 12px;
+            margin-bottom: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* 4. Deep-Dive Featured Audiology Panel */
+        .deep-dive-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.08fr;
+            box-shadow: var(--shadow-md);
+        }
+        .deep-dive-card img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+        .deep-dive-body { padding: 38px 34px; }
+        .check-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 16px;
+            margin: 20px 0 26px;
+        }
+        .check-grid li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+        }
+        .check-grid svg { color: var(--primary); flex-shrink: 0; }
+
+        /* 5. Care Packages (3 Pricing Cards — Guideline #9) */
+        .plan-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+        }
+        .plan-card.is-popular {
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+        .plan-card .card-body { display: flex; flex-direction: column; flex: 1; padding: 30px 24px; }
+        .plan-price {
+            font-family: var(--font-heading);
+            font-size: 2.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 12px 0 6px;
+        }
+        .plan-list {
+            flex: 1;
+            margin: 18px 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .plan-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+        }
+        .plan-list svg { color: var(--primary); margin-top: 3px; flex-shrink: 0; }
+
+        /* 6. Prep Cards */
+        .prep-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+        }
+        .prep-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-full);
+            background: var(--primary-tint);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 1024px) {
+            .deep-dive-card { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .check-grid { grid-template-columns: 1fr; text-align: start; }
+            .deep-dive-body { padding: 26px 20px; text-align: center; }
+            .deep-dive-body .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- 1. SERVICES HERO -->
+        <section class="svc-hero">
+            <div class="container">
+                <div class="fade-up" style="max-width:740px;margin:0 auto;">
+                    <span class="section-label" style="justify-content:center;">SPECIALIST ENT CARE</span>
+                    <h1 style="margin-bottom:14px;">Hearing Tests, Sinus Care &amp; Tonsil Treatment</h1>
+                    <p style="font-size:1.08rem;">
+                        Every evaluation is performed inside calm, dedicated suites equipped with diagnostic audiology booths, 4K endoscopy, and gentle coblation instruments.
+                    </p>
+                    <div class="svc-hero-actions">
+                        <a href="#services-catalog" class="btn btn-primary btn-lg">Browse All Services</a>
+                        <a href="#care-packages" class="btn btn-secondary btn-lg" style="color:#F8FAFC;border-color:rgba(255,255,255,0.35);">View Screening Plans</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CATEGORY FILTER + 3. SERVICES CATALOG GRID -->
+        <section class="section" id="services-catalog">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">CLINICAL PROCEDURES</span>
+                    <h2 class="section-title">Explore Treatments by Subspecialty</h2>
+                    <p class="section-desc">Filter across Ear &amp; Hearing, Sinus &amp; Nasal, Tonsil &amp; Throat, and Pediatric ENT units.</p>
+                </div>
+
+                <div class="filter-bar fade-up" data-filter-group="services" role="tablist" aria-label="Service Category Filter">
+                    <button type="button" class="filter-tab active" data-category="all" role="tab" aria-selected="true">All Services</button>
+                    <button type="button" class="filter-tab" data-category="hearing" role="tab" aria-selected="false">Hearing Tests &amp; Ear</button>
+                    <button type="button" class="filter-tab" data-category="sinus" role="tab" aria-selected="false">Sinus &amp; Nasal</button>
+                    <button type="button" class="filter-tab" data-category="tonsil" role="tab" aria-selected="false">Tonsil &amp; Throat</button>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <!-- Hearing 1 -->
+                    <article class="card svc-card fade-up" data-filter-item="services" data-category="hearing">
+                        <img src="assets/images/placeholders/svc-puretone-audiometry.svg" alt="Pure-tone clinical audiometry hearing booth test" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Hearing Tests</span>
+                            <h3 class="card-title">Comprehensive Audiometry</h3>
+                            <p class="card-text">Double-walled soundproof booth evaluation measuring air conduction, bone conduction, and speech clarity thresholds.</p>
+                            <div class="svc-meta"><span>30 Min &bull; Non-Invasive</span><span>All Ages</span></div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Hearing Test</a>
+                        </div>
+                    </article>
+
+                    <!-- Hearing 2 -->
+                    <article class="card svc-card fade-up" data-filter-item="services" data-category="hearing">
+                        <img src="assets/images/placeholders/svc-microsuction.svg" alt="Binocular ear microsuction cleaning procedure" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Ear Care</span>
+                            <h3 class="card-title">Ear Microsuction &amp; Wax Care</h3>
+                            <p class="card-text">Gentle water-free removal under illuminated binocular magnification—ideal for sensitive ear canals.</p>
+                            <div class="svc-meta"><span>20 Min &bull; Pain-Free</span><span>Same-Day</span></div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Microsuction</a>
+                        </div>
+                    </article>
+
+                    <!-- Hearing 3 -->
+                    <article class="card svc-card fade-up" data-filter-item="services" data-category="hearing">
+                        <img src="assets/images/placeholders/svc-tinnitus-balance.svg" alt="Tinnitus masking and inner-ear vertigo assessment" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Hearing &amp; Balance</span>
+                            <h3 class="card-title">Tinnitus &amp; Vertigo Relief</h3>
+                            <p class="card-text">Targeted acoustic habituation therapy, tympanometry, and BPPV canalith repositioning maneuvers.</p>
+                            <div class="svc-meta"><span>45 Min &bull; Diagnostic</span><span>Adults</span></div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule Assessment</a>
+                        </div>
+                    </article>
+
+                    <!-- Sinus 1 -->
+                    <article class="card svc-card fade-up" data-filter-item="services" data-category="sinus">
+                        <img src="assets/images/placeholders/svc-balloon-sinuplasty.svg" alt="Office balloon sinuplasty sinus dilation" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Sinus Care</span>
+                            <h3 class="card-title">Balloon Sinuplasty</h3>
+                            <p class="card-text">Minimally invasive dilation of blocked sinus pathways under local numbing with quick 48-hour recovery.</p>
+                            <div class="svc-meta"><span>45 Min &bull; Office Care</span><span>Minimal Downtime</span></div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Sinus Consult</a>
+                        </div>
+                    </article>
+
+                    <!-- Sinus 2 -->
+                    <article class="card svc-card fade-up" data-filter-item="services" data-category="sinus">
+                        <img src="assets/images/placeholders/svc-nasal-endoscopy.svg" alt="4K flexible nasal endoscopy screening" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Sinus Diagnostics</span>
+                            <h3 class="card-title">HD Nasal Endoscopy</h3>
+                            <p class="card-text">High-definition camera inspection of nasal passages and sinus drainage ports to detect polyps or inflammation.</p>
+                            <div class="svc-meta"><span>15 Min &bull; Topical Spray</span><span>Immediate View</span></div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule Endoscopy</a>
+                        </div>
+                    </article>
+
+                    <!-- Sinus 3 -->
+                    <article class="card svc-card fade-up" data-filter-item="services" data-category="sinus">
+                        <img src="assets/images/placeholders/svc-allergy-rhinitis.svg" alt="Allergy testing and immunotherapy vials" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Allergy &amp; Breathing</span>
+                            <h3 class="card-title">Allergic Rhinitis Therapy</h3>
+                            <p class="card-text">Targeted seasonal and dust allergen skin panels paired with needle-free sublingual allergy drops.</p>
+                            <div class="svc-meta"><span>35 Min &bull; Panel Test</span><span>Adult &amp; Child</span></div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Allergy Panel</a>
+                        </div>
+                    </article>
+
+                    <!-- Tonsil 1 -->
+                    <article class="card svc-card fade-up" data-filter-item="services" data-category="tonsil">
+                        <img src="assets/images/placeholders/svc-coblation-tonsil.svg" alt="Gentle coblation tonsil reduction care" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Tonsil Treatment</span>
+                            <h3 class="card-title">Coblation Tonsil Care</h3>
+                            <p class="card-text">Low-temperature plasma reduction for recurrent tonsillitis or airway enlargement, easing throat healing.</p>
+                            <div class="svc-meta"><span>Outpatient &bull; Gentle</span><span>Pediatric &amp; Adult</span></div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Tonsil Consult</a>
+                        </div>
+                    </article>
+
+                    <!-- Tonsil 2 -->
+                    <article class="card svc-card fade-up" data-filter-item="services" data-category="tonsil">
+                        <img src="assets/images/placeholders/svc-pediatric-adenoid.svg" alt="Pediatric adenoid and sore throat assessment" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Pediatric Throat</span>
+                            <h3 class="card-title">Tonsillitis &amp; Adenoid Care</h3>
+                            <p class="card-text">Evidence-based medical management, rapid strep evaluation, and airway sleep grading for children.</p>
+                            <div class="svc-meta"><span>25 Min &bull; Gentle Exam</span><span>Ages 2–17</span></div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Pediatric Visit</a>
+                        </div>
+                    </article>
+
+                    <!-- Tonsil 3 -->
+                    <article class="card svc-card fade-up" data-filter-item="services" data-category="tonsil">
+                        <img src="assets/images/placeholders/svc-voice-laryngoscopy.svg" alt="Vocal cord stroboscopy voice clinic" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Voice &amp; Airway</span>
+                            <h3 class="card-title">Voice &amp; Swallowing Clinic</h3>
+                            <p class="card-text">Digital laryngeal stroboscopy for chronic hoarseness, reflux throat irritation, and vocal cord nodules.</p>
+                            <div class="svc-meta"><span>40 Min &bull; HD Video</span><span>All Ages</span></div>
+                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Voice Exam</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FEATURED DIAGNOSTIC DEEP DIVE -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="deep-dive-card fade-up">
+                    <img src="assets/images/placeholders/svc-featured-audiology.svg" alt="Detailed hearing test console and sound calibration chart">
+                    <div class="deep-dive-body">
+                        <span class="badge" style="margin-bottom:12px;">SIGNATURE DIAGNOSTIC SUITE</span>
+                        <h2 style="margin-bottom:12px;">Complete Hearing &amp; Middle-Ear Evaluation</h2>
+                        <p>
+                            Our 30-minute baseline acoustic evaluation gives you a printed frequency map and direct specialist consultation immediately following your booth session.
+                        </p>
+                        <ul class="check-grid">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Video Otoscopy Canal View</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Pure-Tone Air &amp; Bone Check</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Speech-in-Noise Clarity Test</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Eardrum Tympanometry</li>
+                        </ul>
+                        <a href="contact.html#appointment-form" class="btn btn-primary">Schedule Hearing Evaluation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CARE SCREENING PLANS (3 CARDS — GUIDELINE #9) -->
+        <section class="section" id="care-packages">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">TRANSPARENT VISITS</span>
+                    <h2 class="section-title">Self-Pay Diagnostic Screening Packages</h2>
+                    <p class="section-desc">Clear outpatient visit bundles for uninsured or direct-pay patients. Most major medical insurers are also accepted.</p>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <!-- Plan 1: Secondary CTA -->
+                    <article class="card plan-card fade-up">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;">Hearing Focus</span>
+                            <h3 style="margin-top:12px;">Hearing Screening</h3>
+                            <div class="plan-price">$95</div>
+                            <p style="font-size:0.9rem;">Baseline audiology test &amp; earwax visual inspection.</p>
+                            <ul class="plan-list">
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>30-minute pure-tone audiometry</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Video otoscopy ear canal check</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Printed audiogram report</li>
+                            </ul>
+                            <a href="contact.html#appointment-form" class="btn btn-secondary w-full">Select Hearing Plan</a>
+                        </div>
+                    </article>
+
+                    <!-- Plan 2: Popular Plan — Primary CTA -->
+                    <article class="card plan-card is-popular fade-up">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;">Most Popular</span>
+                            <h3 style="margin-top:12px;">Complete ENT Visit</h3>
+                            <div class="plan-price">$165</div>
+                            <p style="font-size:0.9rem;">Full specialist exam for ear, sinus, or tonsil symptoms.</p>
+                            <ul class="plan-list">
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Board-certified ENT consultation</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Tympanometry or gentle microsuction</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Written care &amp; prescription plan</li>
+                            </ul>
+                            <a href="contact.html#appointment-form" class="btn btn-primary w-full">Book Complete ENT Visit</a>
+                        </div>
+                    </article>
+
+                    <!-- Plan 3: Secondary CTA -->
+                    <article class="card plan-card fade-up">
+                        <div class="card-body">
+                            <span class="badge" style="align-self:flex-start;">Sinus &amp; Airway</span>
+                            <h3 style="margin-top:12px;">Sinus Endoscopy Bundle</h3>
+                            <div class="plan-price">$240</div>
+                            <p style="font-size:0.9rem;">In-depth nasal endoscopy with allergy &amp; tonsil review.</p>
+                            <ul class="plan-list">
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>4K flexible nasal endoscopy</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Targeted sinus &amp; tonsil grading</li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Personalized treatment roadmap</li>
+                            </ul>
+                            <a href="contact.html#appointment-form" class="btn btn-secondary w-full">Select Sinus Bundle</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PEDIATRIC & ALLERGY CARE SPOTLIGHT -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="deep-dive-card fade-up">
+                    <div class="deep-dive-body">
+                        <span class="badge" style="margin-bottom:12px;">FAMILY &amp; PEDIATRIC UNIT</span>
+                        <h2 style="margin-bottom:12px;">Gentle Care Designed for Young Ears &amp; Airways</h2>
+                        <p>
+                            Children experience recurrent ear fluid, enlarged adenoids, and tonsillitis differently from adults. Our pediatric specialists use distraction otoscopy, play audiometry, and low-pain protocols so young patients feel safe.
+                        </p>
+                        <ul class="check-grid">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Play-Based Child Hearing Checks</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Ear Tube Monitoring</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Pediatric Sleep &amp; Adenoid Grading</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Needle-Free Allergy Drops</li>
+                        </ul>
+                        <a href="doctors.html" class="btn btn-secondary">Meet Pediatric Specialists</a>
+                    </div>
+                    <img src="assets/images/placeholders/svc-pediatric-spotlight.svg" alt="Calm pediatric ENT suite with play audiometry equipment">
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. PATIENT PREPARATION GUIDES -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">VISIT READINESS</span>
+                    <h2 class="section-title">How to Prepare for Your ENT Appointment</h2>
+                    <p class="section-desc">Four helpful steps to make your diagnostic test fast and accurate.</p>
+                </div>
+
+                <div class="grid-4 stagger">
+                    <div class="prep-card fade-up">
+                        <div class="prep-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                        <h4 style="margin-bottom:6px;">Prior Records</h4>
+                        <p style="font-size:0.9rem;">Bring past audiograms or sinus CT scans if available.</p>
+                    </div>
+                    <div class="prep-card fade-up">
+                        <div class="prep-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg></div>
+                        <h4 style="margin-bottom:6px;">Allergy Notes</h4>
+                        <p style="font-size:0.9rem;">Avoid antihistamines for 48 hours prior to allergy skin tests.</p>
+                    </div>
+                    <div class="prep-card fade-up">
+                        <div class="prep-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                        <h4 style="margin-bottom:6px;">Clean Ear Canals</h4>
+                        <p style="font-size:0.9rem;">Skip cotton swabs so we can examine natural eardrum clarity.</p>
+                    </div>
+                    <div class="prep-card fade-up">
+                        <div class="prep-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                        <h4 style="margin-bottom:6px;">Arrive 10 Min Early</h4>
+                        <p style="font-size:0.9rem;">Allows calm intake check-in before your hearing booth slot.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. SERVICES FAQ -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">COMMON QUESTIONS</span>
+                    <h2 class="section-title">ENT Procedure &amp; Diagnostic FAQs</h2>
+                    <p class="section-desc">Straightforward clinical answers regarding hearing booths, sinus care, and tonsil treatments.</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item active">
+                        <button class="faq-question" type="button" aria-expanded="true">
+                            <span>Is a pure-tone hearing test uncomfortable or loud?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Not at all. Most tones are played at very soft listening thresholds inside a quiet soundproof room, and you simply press a button whenever you detect a gentle beep.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>How fast is recovery after office balloon sinuplasty?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Because balloon dilation gently widens sinus passages without cutting bone or tissue, most adults experience mild congestion for 24–48 hours and return to normal desk work within two days.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>When is tonsil treatment recommended instead of watchful waiting?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We always prioritize targeted medical care first. Procedural reduction or tonsillectomy is generally considered only when documented recurrent infections or sleep-disordered breathing persist.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Do I need a referral before scheduling a sinus or ear check?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Patients can book directly with our clinic without a primary care referral unless required specifically by an HMO insurance plan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+</body>
+</html>

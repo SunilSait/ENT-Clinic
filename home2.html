@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home 2 (Flagship) — ENT Clinic | Advanced Hearing, Sinus &amp; Throat</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── HOME 2 (PREMIUM FLAGSHIP EDITION) ────────────────── */
+        .h2-hero {
+            background: var(--secondary);
+            color: #F8FAFC;
+            padding: 72px 0 84px;
+            position: relative;
+            overflow: hidden;
+        }
+        .h2-hero h1,
+        .h2-hero h3 { color: #F8FAFC; }
+        .h2-hero p { color: #CBD5E1; }
+        .h2-hero .section-label { color: #38BDF8; }
+        .h2-hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 44px;
+            align-items: center;
+        }
+        .h2-hero-collage {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 16px;
+            align-items: stretch;
+        }
+        .h2-hero-collage img {
+            width: 100%;
+            height: 100%;
+            min-height: 290px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .h2-hero-stack { display: flex; flex-direction: column; gap: 16px; }
+        .h2-hero-stack img { min-height: 170px; }
+        .h2-triage-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+        }
+        .h2-triage-card strong { display: block; color: #38BDF8; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; }
+        .h2-triage-card span { font-size: 0.86rem; color: #CBD5E1; }
+
+        /* 2. Editorial Specialty Switcher */
+        .spec-switcher {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+        .spec-nav { display: flex; flex-direction: column; gap: 10px; }
+        .spec-nav-btn {
+            text-align: left;
+            padding: 18px 20px;
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            transition: all var(--transition-fast);
+        }
+        [dir="rtl"] .spec-nav-btn { text-align: right; }
+        .spec-nav-btn strong {
+            display: block;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .spec-nav-btn span { font-size: 0.86rem; color: var(--text-muted); }
+        .spec-nav-btn.active {
+            border-color: var(--primary);
+            background: var(--primary-tint);
+        }
+        .spec-nav-btn.active strong { color: var(--primary); }
+
+        .spec-stage {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            grid-template-columns: 1.15fr 0.85fr;
+        }
+        .spec-stage.active { display: grid; }
+        .spec-stage img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+        .spec-stage-body { padding: 32px; display: flex; flex-direction: column; justify-content: center; }
+
+        /* 3. Clinical Architecture Overlay Story */
+        .arch-story {
+            position: relative;
+            padding: 96px 0;
+            background: var(--secondary);
+            overflow: hidden;
+        }
+        .arch-story-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.28;
+        }
+        .arch-story-card {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 44px 36px;
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* 4. Staggered Advanced Procedures */
+        .proc-stagger-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+        .proc-card { padding: 0; }
+        .proc-card.is-elevated { margin-top: 28px; }
+        .proc-img-wrap { position: relative; height: 240px; overflow: hidden; }
+        .proc-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .proc-num-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            background: var(--bg-glass);
+            color: var(--primary);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        [dir="rtl"] .proc-num-tag { left: auto; right: 14px; }
+
+        /* 5. Diagonal Sensory Lab Split */
+        .lab-split {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 44px;
+            align-items: center;
+        }
+        .lab-clip-img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: var(--radius-xl);
+            clip-path: polygon(0 0, 100% 4%, 96% 100%, 2% 96%);
+        }
+
+        /* 6. Horizontal Telemetry Metrics Ribbon */
+        .telemetry-ribbon {
+            background: var(--primary);
+            color: #FFFFFF;
+            padding: 46px 0;
+        }
+        html.dark .telemetry-ribbon { color: #060B14; }
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+        .telemetry-val {
+            font-family: var(--font-heading);
+            font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+        .telemetry-lbl { font-size: 0.92rem; font-weight: 500; opacity: 0.92; }
+
+        /* 7. Symptom-to-Specialist Index (2-Col Typographic Rows) */
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 36px;
+        }
+        .index-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 18px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+        }
+        .index-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-full);
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--primary-tint);
+        }
+        .index-meta { flex: 1; }
+        .index-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+        .index-top h4 { font-size: 1.02rem; }
+        .index-dur {
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        /* 8. Tele-ENT & Trial Floating Cards */
+        .tele-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 36px;
+            align-items: center;
+        }
+        .tele-img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            border-radius: var(--radius-xl);
+        }
+        .tele-cards { display: flex; flex-direction: column; gap: 16px; }
+        .tele-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+        }
+
+        /* 9. Patient Outcomes Mosaic */
+        .mosaic-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .mosaic-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .mosaic-photo-card { padding: 0; overflow: hidden; }
+        .mosaic-photo-card img { width: 100%; height: 190px; object-fit: cover; }
+        .mosaic-photo-card .mosaic-inner { padding: 20px 24px 24px; }
+
+        /* 10. Instant Slot Booking Bar */
+        .slot-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 0.88fr 1.12fr;
+            box-shadow: var(--shadow-lg);
+        }
+        .slot-box img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+        .slot-form-area { padding: 38px 34px; }
+        .slot-fields {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 22px 0;
+        }
+
+        @media (max-width: 1024px) {
+            .h2-hero-grid,
+            .spec-switcher,
+            .spec-stage.active,
+            .lab-split,
+            .tele-grid,
+            .slot-box { grid-template-columns: 1fr; }
+            .proc-stagger-grid,
+            .mosaic-grid { grid-template-columns: repeat(2, 1fr); }
+            .proc-card.is-elevated { margin-top: 0; }
+            .telemetry-grid { grid-template-columns: repeat(2, 1fr); }
+            .index-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .proc-stagger-grid > *:last-child:nth-child(odd),
+            .mosaic-grid > *:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                max-width: calc(50% - 12px);
+                width: 100%;
+                justify-self: center;
+            }
+        }
+        @media (max-width: 768px) {
+            .h2-hero { padding: 48px 0 56px; text-align: center; }
+            .h2-hero [style*="display:flex"] { justify-content: center; }
+            .h2-hero-collage,
+            .proc-stagger-grid,
+            .mosaic-grid,
+            .telemetry-grid,
+            .slot-fields { grid-template-columns: 1fr; }
+            .spec-stage-body,
+            .lab-split,
+            .slot-form-area { text-align: center; }
+            .spec-stage-body .badge,
+            .spec-stage-body .btn { align-self: center !important; }
+            .lab-split [style*="display:flex"],
+            .slot-form-area [style*="display:flex"] { justify-content: center; }
+            .arch-story-card { padding: 30px 20px; }
+            .slot-form-area { padding: 28px 20px; }
+        }
+        @media (max-width: 360px) {
+            .spec-stage-body { padding: 22px 16px; }
+            .index-row { flex-direction: column; text-align: center; }
+            .index-top { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- 1. HERO 2: CINEMATIC CLINICAL FLAGSHIP -->
+        <section class="h2-hero">
+            <div class="container">
+                <div class="h2-hero-grid">
+                    <div class="fade-up">
+                        <span class="section-label">FLAGSHIP SENSORY MEDICINE</span>
+                        <h1 style="margin-bottom:16px;">Integrated ENT Diagnostics &amp; Micro-Surgical Excellence</h1>
+                        <p style="font-size:1.08rem;margin-bottom:28px;">
+                            From acoustic-isolated hearing aid programming to office-based sinus and tonsil interventions, experience hospital-grade diagnostics in a calm outpatient center.
+                        </p>
+                        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                            <a href="#instant-slot" class="btn btn-primary btn-lg">Reserve Priority Slot</a>
+                            <a href="services.html" class="btn btn-secondary btn-lg" style="color:#F8FAFC;border-color:rgba(255,255,255,0.28);">View Procedures</a>
+                        </div>
+                    </div>
+
+                    <div class="h2-hero-collage scale-in">
+                        <img src="assets/images/img/ent-hearing-aid.jpg" alt="Modern miniature digital hearing aids beside sleek charging case">
+                        <div class="h2-hero-stack">
+                            <img src="assets/images/placeholders/home2-hero-microscope.svg" alt="Clinical ENT surgical microscopy unit">
+                            <div class="h2-triage-card">
+                                <strong>Zero Hospital Delays</strong>
+                                <span>On-site audiometry, allergy labs &amp; 4K endoscopy completed during one appointment.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. EDITORIAL SPECIALTY SWITCHER -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">CLINICAL SPOTLIGHTS</span>
+                    <h2 class="section-title">Deep Subspecialty Pathways</h2>
+                    <p class="section-desc">Explore how our clinical teams handle complex hearing, chronic sinus, and throat conditions.</p>
+                </div>
+
+                <div class="spec-switcher">
+                    <div class="spec-nav" role="tablist" aria-label="Specialty Pathways">
+                        <button type="button" class="spec-nav-btn active" data-spec-tab="tinnitus" role="tab" aria-selected="true">
+                            <strong>Hearing Loss &amp; Tinnitus</strong>
+                            <span>Real-ear measurement &amp; ringing relief</span>
+                        </button>
+                        <button type="button" class="spec-nav-btn" data-spec-tab="sinusitis" role="tab" aria-selected="false">
+                            <strong>Chronic Sinusitis</strong>
+                            <span>Balloon dilation &amp; polyp treatment</span>
+                        </button>
+                        <button type="button" class="spec-nav-btn" data-spec-tab="tonsils" role="tab" aria-selected="false">
+                            <strong>Sleep Apnea &amp; Tonsils</strong>
+                            <span>Airway grading &amp; coblation therapy</span>
+                        </button>
+                    </div>
+
+                    <div>
+                        <div class="spec-stage active" data-spec-panel="tinnitus">
+                            <img src="assets/images/placeholders/home2-spec-hearing.svg" alt="Audiologist calibrating digital hearing aid frequencies">
+                            <div class="spec-stage-body">
+                                <span class="badge" style="align-self:flex-start;margin-bottom:12px;">Auditory Rehab</span>
+                                <h3 style="margin-bottom:12px;">Real-Ear Acoustic Verification</h3>
+                                <p style="margin-bottom:20px;">
+                                    Every ear canal resonates differently. We use probe-microphone real-ear measurements to match speech clarity precisely to your personal audiogram.
+                                </p>
+                                <a href="services.html" class="btn btn-primary" style="align-self:flex-start;">Schedule Hearing Evaluation</a>
+                            </div>
+                        </div>
+
+                        <div class="spec-stage" data-spec-panel="sinusitis">
+                            <img src="assets/images/placeholders/home2-spec-sinus.svg" alt="Endoscopic sinus pathway assessment">
+                            <div class="spec-stage-body">
+                                <span class="badge" style="align-self:flex-start;margin-bottom:12px;">Outpatient Rhinology</span>
+                                <h3 style="margin-bottom:12px;">Office Balloon Sinuplasty</h3>
+                                <p style="margin-bottom:20px;">
+                                    Gently widens blocked sinus drainage channels under local comfort anesthesia—allowing most patients to return to desk work within 48 hours.
+                                </p>
+                                <a href="services.html" class="btn btn-primary" style="align-self:flex-start;">Explore Sinus Procedures</a>
+                            </div>
+                        </div>
+
+                        <div class="spec-stage" data-spec-panel="tonsils">
+                            <img src="assets/images/placeholders/home2-spec-throat.svg" alt="Pediatric and adult tonsil evaluation suite">
+                            <div class="spec-stage-body">
+                                <span class="badge" style="align-self:flex-start;margin-bottom:12px;">Airway &amp; Throat</span>
+                                <h3 style="margin-bottom:12px;">Gentle Coblation Tonsil Relief</h3>
+                                <p style="margin-bottom:20px;">
+                                    When recurrent infections or airway obstruction persist despite medication, thermal-free plasma coblation minimizes post-visit throat discomfort.
+                                </p>
+                                <a href="services.html" class="btn btn-primary" style="align-self:flex-start;">View Tonsil Options</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CLINICAL ARCHITECTURE OVERLAY STORY -->
+        <section class="arch-story">
+            <img src="assets/images/placeholders/home2-clinic-architecture.svg" alt="Modern daylight glass medical center corridor" class="arch-story-bg">
+            <div class="container">
+                <div class="arch-story-card fade-up">
+                    <span class="section-label" style="justify-content:center;">DESIGNED FOR SENSORY CALM</span>
+                    <h2 class="section-title">Acoustically Quiet Suites. Zero Rushed Visits.</h2>
+                    <p style="margin-bottom:24px;">
+                        Hearing loss, vertigo, and chronic sinus pressure make noisy hospital lobbies exhausting. Every corridor and exam room at ENT Clinic is engineered with sound-absorbing materials, gentle daylighting, and direct diagnostic access.
+                    </p>
+                    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
+                        <a href="about.html" class="btn btn-primary">Tour Our Standards</a>
+                        <a href="doctors.html" class="btn btn-secondary">Meet The Physicians</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. STAGGERED ADVANCED PROCEDURES -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">MINIMALLY INVASIVE</span>
+                    <h2 class="section-title">Three Signature Outpatient Interventions</h2>
+                    <p class="section-desc">Evidence-driven office procedures that maximize relief while keeping recovery gentle and predictable.</p>
+                </div>
+
+                <div class="proc-stagger-grid stagger">
+                    <article class="card proc-card fade-up">
+                        <div class="proc-img-wrap">
+                            <img src="assets/images/placeholders/home2-proc-balloon.svg" alt="Endoscopic balloon sinus dilation procedure">
+                            <span class="proc-num-tag">01 &bull; Sinus</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Balloon Sinuplasty</h3>
+                            <p class="card-text">Tissue-sparing dilation of obstructed maxillary and frontal sinuses without bone cutting or nasal packing.</p>
+                        </div>
+                    </article>
+
+                    <article class="card proc-card is-elevated fade-up">
+                        <div class="proc-img-wrap">
+                            <img src="assets/images/placeholders/home2-proc-otology.svg" alt="Microsurgical ear canal and eardrum restoration">
+                            <span class="proc-num-tag">02 &bull; Otology</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Micro-Otology &amp; Tympanoplasty</h3>
+                            <p class="card-text">High-magnification eardrum repair and gentle microsuction restoring clear sound conduction.</p>
+                        </div>
+                    </article>
+
+                    <article class="card proc-card fade-up">
+                        <div class="proc-img-wrap">
+                            <img src="assets/images/placeholders/home2-proc-voice.svg" alt="Laryngeal videostroboscopy voice assessment">
+                            <span class="proc-num-tag">03 &bull; Voice</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Voice &amp; Swallowing Therapy</h3>
+                            <p class="card-text">Videostroboscopy paired with customized laryngeal rehabilitation for speakers, teachers, and vocalists.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DIAGONAL SENSORY LAB SPLIT -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="lab-split">
+                    <div class="slide-left">
+                        <img src="assets/images/img/ent-sleep-voice.jpg" alt="Dedicated clinical voice and sleep assessment consultation suite" class="lab-clip-img">
+                    </div>
+
+                    <div class="slide-right">
+                        <span class="section-label">VOICE &amp; SLEEP LAB</span>
+                        <h2 class="section-title">Precision Acoustic &amp; Airway Calibration</h2>
+                        <p style="margin-bottom:20px;">
+                            Persistent hoarseness, sleep snoring, and morning fatigue frequently share subtle upper-airway triggers. Our acoustic lab evaluates vocal fold vibration and palate tone together so treatment targets the root mechanism.
+                        </p>
+                        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                            <a href="services.html" class="btn btn-primary">Explore Voice &amp; Sleep Care</a>
+                            <a href="contact.html#appointment-form" class="btn btn-secondary">Book Lab Evaluation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TELEMETRY METRICS RIBBON -->
+        <section class="telemetry-ribbon" aria-label="Clinic Performance Metrics">
+            <div class="container">
+                <div class="telemetry-grid">
+                    <div>
+                        <div class="telemetry-val" data-count="14" data-suffix=" min">14 min</div>
+                        <div class="telemetry-lbl">Median Check-In Wait</div>
+                    </div>
+                    <div>
+                        <div class="telemetry-val" data-count="40" data-suffix=" dB">40 dB</div>
+                        <div class="telemetry-lbl">Soundproof Booth Isolation</div>
+                    </div>
+                    <div>
+                        <div class="telemetry-val" data-count="99.1" data-decimals="1" data-suffix="%">99.1%</div>
+                        <div class="telemetry-lbl">Patient Comfort Score</div>
+                    </div>
+                    <div>
+                        <div class="telemetry-val" data-count="7" data-suffix=" Days">7 Days</div>
+                        <div class="telemetry-lbl">Post-Care Nurse Check-In</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. SYMPTOM-TO-SPECIALIST TYPOGRAPHIC INDEX -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">CONDITION DIRECTORY</span>
+                    <h2 class="section-title">Quick Guide: Symptoms &amp; Typical Visit Length</h2>
+                    <p class="section-desc">Reference common ear, nose, and throat conditions to see which evaluation window matches your symptoms.</p>
+                </div>
+
+                <div class="index-grid stagger">
+                    <div class="index-row fade-up">
+                        <img src="assets/images/placeholders/home2-idx-vertigo.svg" alt="Vertigo and balance care" class="index-thumb">
+                        <div class="index-meta">
+                            <div class="index-top">
+                                <h4>Vertigo &amp; Inner Ear Balance</h4>
+                                <span class="index-dur">45 Min Visit</span>
+                            </div>
+                            <p style="font-size:0.9rem;">Dix-Hallpike testing, canalith repositioning, and vestibular screening.</p>
+                        </div>
+                    </div>
+
+                    <div class="index-row fade-up">
+                        <img src="assets/images/placeholders/home2-idx-septum.svg" alt="Deviated septum nasal evaluation" class="index-thumb">
+                        <div class="index-meta">
+                            <div class="index-top">
+                                <h4>Deviated Septum &amp; Obstruction</h4>
+                                <span class="index-dur">30 Min Visit</span>
+                            </div>
+                            <p style="font-size:0.9rem;">Nasal airflow mapping and minimally invasive structural options.</p>
+                        </div>
+                    </div>
+
+                    <div class="index-row fade-up">
+                        <img src="assets/images/placeholders/home2-idx-nodules.svg" alt="Vocal cord nodules assessment" class="index-thumb">
+                        <div class="index-meta">
+                            <div class="index-top">
+                                <h4>Vocal Strain &amp; Hoarseness</h4>
+                                <span class="index-dur">40 Min Visit</span>
+                            </div>
+                            <p style="font-size:0.9rem;">Digital laryngoscopy and coordinated speech-pathologist therapy.</p>
+                        </div>
+                    </div>
+
+                    <div class="index-row fade-up">
+                        <img src="assets/images/placeholders/home2-idx-allergy.svg" alt="Allergic rhinitis testing" class="index-thumb">
+                        <div class="index-meta">
+                            <div class="index-top">
+                                <h4>Allergic Rhinitis &amp; Pollen</h4>
+                                <span class="index-dur">35 Min Visit</span>
+                            </div>
+                            <p style="font-size:0.9rem;">Targeted allergen panels and sublingual drop desensitization.</p>
+                        </div>
+                    </div>
+
+                    <div class="index-row fade-up">
+                        <img src="assets/images/placeholders/home2-idx-wax.svg" alt="Microsuction earwax removal" class="index-thumb">
+                        <div class="index-meta">
+                            <div class="index-top">
+                                <h4>Impacted Earwax Microsuction</h4>
+                                <span class="index-dur">20 Min Visit</span>
+                            </div>
+                            <p style="font-size:0.9rem;">Water-free binocular microscope removal safe for perforated eardrums.</p>
+                        </div>
+                    </div>
+
+                    <div class="index-row fade-up">
+                        <img src="assets/images/placeholders/home2-idx-adenoids.svg" alt="Pediatric adenoid evaluation" class="index-thumb">
+                        <div class="index-meta">
+                            <div class="index-top">
+                                <h4>Pediatric Tonsil &amp; Adenoid Care</h4>
+                                <span class="index-dur">30 Min Visit</span>
+                            </div>
+                            <p style="font-size:0.9rem;">Gentle airway sleep assessment and evidence-based tonsil options.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. TELE-ENT & HEARING AID TRIAL CALLOUT -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="tele-grid">
+                    <div class="scale-in">
+                        <img src="assets/images/placeholders/home2-tele-hearing.svg" alt="Patient reviewing digital audiogram results with ENT specialist" class="tele-img">
+                    </div>
+
+                    <div class="tele-cards">
+                        <div class="tele-card fade-up">
+                            <span class="badge" style="margin-bottom:8px;">Risk-Free Program</span>
+                            <h3 style="margin-bottom:8px;">30-Day Real-World Hearing Aid Trial</h3>
+                            <p style="font-size:0.94rem;">Test discrete rechargeable devices in noisy restaurants, family dinners, and phone calls before committing.</p>
+                        </div>
+
+                        <div class="tele-card fade-up">
+                            <span class="badge" style="margin-bottom:8px;">Follow-Up Convenience</span>
+                            <h3 style="margin-bottom:8px;">Video Check-Ins &amp; Fine Tuning</h3>
+                            <p style="font-size:0.94rem;">Post-sinus procedure checks and remote hearing adjustments help reduce extra clinic trips.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. VERIFIED OUTCOMES MOSAIC -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">OUTCOME STORIES</span>
+                    <h2 class="section-title">What Clear Breathing &amp; Hearing Mean to Patients</h2>
+                    <p class="section-desc">Snapshots from adult audiology, allergy relief, and pediatric recovery milestones.</p>
+                </div>
+
+                <div class="mosaic-grid stagger">
+                    <article class="mosaic-card mosaic-photo-card fade-up">
+                        <img src="assets/images/placeholders/home2-mosaic-1.svg" alt="Senior patient enjoying clear conversation after audiology fitting">
+                        <div class="mosaic-inner">
+                            <div class="stars" style="margin-bottom:8px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <p style="font-size:0.94rem;margin-bottom:12px;">"Hearing my grandchildren over dinner without background echo felt transformative. The booth tuning took thirty minutes."</p>
+                            <strong style="font-size:0.9rem;">Eleanor Vance &bull; Hearing Care</strong>
+                        </div>
+                    </article>
+
+                    <article class="mosaic-card fade-up">
+                        <div>
+                            <div class="stars" style="margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <p style="font-size:1.02rem;color:var(--text-primary);line-height:1.7;">"No nasal packing, minimal soreness, and I finally breathe effortlessly through both sides on morning runs."</p>
+                        </div>
+                        <div style="padding-top:14px;border-top:1px solid var(--border-card);">
+                            <strong style="display:block;font-size:0.94rem;">Marcus Chen</strong>
+                            <span style="font-size:0.84rem;color:var(--text-muted);">Balloon Sinuplasty Patient</span>
+                        </div>
+                    </article>
+
+                    <article class="mosaic-card mosaic-photo-card fade-up">
+                        <img src="assets/images/placeholders/home2-mosaic-2.svg" alt="Teacher recovered from chronic vocal cord strain">
+                        <div class="mosaic-inner">
+                            <div class="stars" style="margin-bottom:8px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <p style="font-size:0.94rem;margin-bottom:12px;">"Teaching six classes daily was straining my throat. Video voice therapy completely restored my stamina."</p>
+                            <strong style="font-size:0.9rem;">Rachel Morales &bull; Voice Clinic</strong>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. INSTANT SLOT RESERVATION CTA -->
+        <section class="section section-alt" id="instant-slot">
+            <div class="container">
+                <div class="slot-box fade-up">
+                    <img src="assets/images/placeholders/home2-slot-reception.svg" alt="Welcoming ENT Clinic front reception check-in counter">
+                    <div class="slot-form-area">
+                        <span class="section-label">PRIORITY SCHEDULING</span>
+                        <h2 class="section-title">Request Your Preferred Clinic Window</h2>
+                        <p>Choose your department and target date below to hold a tentative outpatient consultation slot with our scheduling desk.</p>
+
+                        <form id="home2-slot-form">
+                            <div class="slot-fields">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="slot-dept">Department</label>
+                                    <select id="slot-dept" class="form-input">
+                                        <option value="Hearing &amp; Audiology">Hearing &amp; Audiology</option>
+                                        <option value="Sinus &amp; Nasal Care">Sinus &amp; Nasal Care</option>
+                                        <option value="Tonsil &amp; Throat Care">Tonsil &amp; Throat Care</option>
+                                        <option value="Pediatric ENT">Pediatric ENT</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="slot-date">Preferred Date</label>
+                                    <input type="date" id="slot-date" class="form-input" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="slot-window">Window</label>
+                                    <select id="slot-window" class="form-input">
+                                        <option value="Morning (9:00 AM)">Morning (9:00 AM)</option>
+                                        <option value="Midday (12:30 PM)">Midday (12:30 PM)</option>
+                                        <option value="Afternoon (3:30 PM)">Afternoon (3:30 PM)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                                <button type="submit" class="btn btn-primary btn-lg">Hold Slot</button>
+                                <a href="contact.html#appointment-form" class="btn btn-secondary btn-lg">Full Intake Form</a>
+                            </div>
+                        </form>
+
+                        <p id="slot-status" style="display:none;margin-top:16px;padding:12px 16px;border-radius:var(--radius-md);background:var(--primary-tint);color:var(--primary);font-weight:500;font-size:0.92rem;" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+    <script>
+        (function () {
+            const specTabs = document.querySelectorAll('[data-spec-tab]');
+            const specPanels = document.querySelectorAll('[data-spec-panel]');
+            specTabs.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-spec-tab');
+                    specTabs.forEach(b => {
+                        const match = b === btn;
+                        b.classList.toggle('active', match);
+                        b.setAttribute('aria-selected', match ? 'true' : 'false');
+                    });
+                    specPanels.forEach(p => {
+                        p.classList.toggle('active', p.getAttribute('data-spec-panel') === target);
+                    });
+                });
+            });
+
+            const dateEl = document.getElementById('slot-date');
+            if (dateEl) {
+                const today = new Date().toISOString().split('T')[0];
+                dateEl.min = today;
+                dateEl.value = today;
+            }
+
+            const form = document.getElementById('home2-slot-form');
+            const status = document.getElementById('slot-status');
+            if (form && status) {
+                form.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const d = document.getElementById('slot-dept').value;
+                    const dt = document.getElementById('slot-date').value;
+                    const w = document.getElementById('slot-window').value;
+                    const ref = 'ENT-' + Math.floor(1000 + Math.random() * 9000);
+                    status.textContent = `Hold confirmed (${ref}): ${d} on ${dt} (${w}). Visit Contact to finalize patient intake.`;
+                    status.style.display = 'block';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

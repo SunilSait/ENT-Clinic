@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact &amp; Appointments — ENT Clinic</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── CONTACT & APPOINTMENTS PAGE (7 SECTIONS) ────────── */
+        .cnt-hero {
+            position: relative;
+            padding: 94px 0 84px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(2, 132, 199, 0.78)),
+                        url('assets/images/ent-clinic-lounge.jpg') center/cover no-repeat;
+            color: #F8FAFC;
+            text-align: center;
+        }
+        .cnt-hero h1, .cnt-hero p { color: #F8FAFC; }
+        .cnt-hero .section-label { color: #38BDF8; }
+
+        .cnt-card { text-align: center; padding: 30px 24px; }
+        .cnt-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: var(--radius-full);
+            background: var(--primary-tint);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        /* Appointment Form Split */
+        .appt-split {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 36px;
+            align-items: start;
+        }
+        .appt-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 36px 32px;
+            box-shadow: var(--shadow-md);
+        }
+        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .appt-aside img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-card);
+        }
+        .appt-status {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            background: var(--primary-tint);
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.94rem;
+        }
+        .appt-status.visible { display: block; }
+
+        /* Map Section */
+        .map-container {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-md);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 410px;
+            border: 0;
+            display: block;
+        }
+        .map-info-bar {
+            background: var(--bg-card);
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            border-top: 1px solid var(--border-card);
+        }
+
+        /* Operating Hours */
+        .hours-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            overflow-x: auto;
+            box-shadow: var(--shadow-sm);
+        }
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px;
+        }
+        .hours-table th,
+        .hours-table td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.94rem;
+        }
+        [dir="rtl"] .hours-table th,
+        [dir="rtl"] .hours-table td { text-align: right; }
+        .hours-table th {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            background: var(--bg-section-alt);
+            color: var(--text-primary);
+        }
+        .hours-table tr.is-today {
+            background: var(--primary-tint);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .appt-split { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .form-row-2 { grid-template-columns: 1fr; }
+            .appt-card { padding: 26px 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- 1. CONTACT HERO -->
+        <section class="cnt-hero">
+            <div class="container">
+                <div class="fade-up" style="max-width:700px;margin:0 auto;">
+                    <span class="section-label" style="justify-content:center;">APPOINTMENTS &amp; RECEPTION</span>
+                    <h1 style="margin-bottom:14px;">Schedule Your ENT Consultation</h1>
+                    <p style="font-size:1.08rem;">
+                        Book ear, hearing, sinus, or tonsil evaluations online, call our triage desk for urgent care, or view our clinic parking and hours.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CONTACT INFO CHANNELS (3 CARDS) -->
+        <section class="section">
+            <div class="container">
+                <div class="grid-3 stagger">
+                    <article class="card cnt-card fade-up">
+                        <div class="cnt-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <h3 class="card-title">Main Medical Plaza</h3>
+                        <p class="card-text">420 Harborview Medical Way, Suite 310<br>Ground-floor accessible entry &amp; valet.</p>
+                    </article>
+
+                    <article class="card cnt-card fade-up">
+                        <div class="cnt-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <h3 class="card-title">Appointments &amp; Triage</h3>
+                        <p class="card-text">(555) 019-4820<br>Mon–Fri 8:00 AM – 6:00 PM &bull; Sat 9:00 AM – 2:00 PM</p>
+                    </article>
+
+                    <article class="card cnt-card fade-up">
+                        <div class="cnt-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        </div>
+                        <h3 class="card-title">Patient Care Desk</h3>
+                        <p class="card-text">care@entclinic-health.com<br>Audiograms &amp; referrals responded same day.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. APPOINTMENT REQUEST FORM -->
+        <section class="section section-alt" id="appointment-form">
+            <div class="container">
+                <div class="appt-split">
+                    <div class="appt-card fade-up">
+                        <span class="section-label">ONLINE APPOINTMENT FORM</span>
+                        <h2 class="section-title">Request an ENT Consultation</h2>
+                        <p style="margin-bottom:24px;">Submit your preferred service, specialist, and date. Our intake coordinators confirm exact slot availability promptly.</p>
+
+                        <form id="ent-appointment-form">
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="pt-name">Patient Full Name</label>
+                                    <input type="text" id="pt-name" class="form-input" placeholder="Full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="pt-phone">Phone Number</label>
+                                    <input type="tel" id="pt-phone" class="form-input" placeholder="+1 (555) 000-0000" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="pt-email">Email Address</label>
+                                    <input type="email" id="pt-email" class="form-input" placeholder="patient@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="pt-service">Reason / Service</label>
+                                    <select id="pt-service" class="form-input" required>
+                                        <option value="Hearing Test &amp; Audiometry">Hearing Test &amp; Audiometry</option>
+                                        <option value="Sinus Care &amp; Nasal Endoscopy">Sinus Care &amp; Nasal Endoscopy</option>
+                                        <option value="Tonsil &amp; Throat Evaluation">Tonsil &amp; Throat Evaluation</option>
+                                        <option value="Pediatric ENT Visit">Pediatric ENT Visit</option>
+                                        <option value="Earwax Microsuction">Earwax Microsuction</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="pt-doctor">Preferred Doctor</label>
+                                    <select id="pt-doctor" class="form-input">
+                                        <option value="First Available Specialist">First Available Specialist</option>
+                                        <option value="Dr. Samuel Reid (Otology)">Dr. Samuel Reid (Otology)</option>
+                                        <option value="Dr. Elena Vance (Audiology)">Dr. Elena Vance (Audiology)</option>
+                                        <option value="Dr. Priya Nair (Sinus Care)">Dr. Priya Nair (Sinus Care)</option>
+                                        <option value="Dr. Hannah Brooks (Pediatric ENT)">Dr. Hannah Brooks (Pediatric ENT)</option>
+                                        <option value="Dr. David Kim (Nasal Airway)">Dr. David Kim (Nasal Airway)</option>
+                                        <option value="Dr. Amara Okafor (Voice)">Dr. Amara Okafor (Voice)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="pt-date">Preferred Date</label>
+                                    <input type="date" id="pt-date" class="form-input" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="pt-notes">Symptom Notes (Optional)</label>
+                                <textarea id="pt-notes" class="form-input form-textarea" placeholder="Briefly describe ear, sinus, or throat symptoms or preferred time of day..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-full">Submit Appointment Request</button>
+                        </form>
+
+                        <div class="appt-status" id="appt-status" role="status" aria-live="polite"></div>
+                    </div>
+
+                    <div class="appt-aside slide-right">
+                        <img src="assets/images/placeholders/contact-triage-nurse.svg" alt="ENT Clinic care coordinator assisting patient at intake desk">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LOCATION MAP -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">CLINIC LOCATION</span>
+                    <h2 class="section-title">Directions &amp; Parking Access</h2>
+                    <p class="section-desc">Convenient medical campus parking directly adjacent to the East Wing outpatient entrance.</p>
+                </div>
+
+                <div class="map-container scale-in">
+                    <iframe
+                        title="ENT Clinic Campus Map"
+                        src="https://maps.google.com/maps?q=51.5074,-0.1278&z=14&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+                    <div class="map-info-bar">
+                        <div>
+                            <strong style="display:block;font-family:var(--font-heading);font-weight:600;">ENT Clinic — Harborview Medical Plaza</strong>
+                            <span style="font-size:0.9rem;color:var(--text-secondary);">420 Harborview Medical Way, Suite 310 &bull; Validated Ground-Level Parking</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=51.5074,-0.1278" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Directions</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. OPERATING HOURS TABLE -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">CLINIC SCHEDULE</span>
+                    <h2 class="section-title">Weekly Consultation &amp; Audiology Hours</h2>
+                    <p class="section-desc">Extended Saturday morning hours support school-age children and weekday commuters.</p>
+                </div>
+
+                <div class="hours-box fade-up">
+                    <table class="hours-table" aria-label="ENT Clinic Weekly Hours">
+                        <thead>
+                            <tr>
+                                <th scope="col">Day</th>
+                                <th scope="col">ENT Consultations</th>
+                                <th scope="col">Hearing Booths</th>
+                                <th scope="col">Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ent-hours-body">
+                            <tr data-day="1"><td>Monday</td><td>8:00 AM – 6:00 PM</td><td>8:30 AM – 5:30 PM</td><td>Full Diagnostics &amp; Triage</td></tr>
+                            <tr data-day="2"><td>Tuesday</td><td>8:00 AM – 6:00 PM</td><td>8:30 AM – 5:30 PM</td><td>Pediatric &amp; Sinus Clinics</td></tr>
+                            <tr data-day="3"><td>Wednesday</td><td>8:00 AM – 6:00 PM</td><td>8:30 AM – 5:30 PM</td><td>Balloon &amp; Allergy Clinic</td></tr>
+                            <tr data-day="4"><td>Thursday</td><td>8:00 AM – 6:30 PM</td><td>8:30 AM – 6:00 PM</td><td>Extended Evening Hearing</td></tr>
+                            <tr data-day="5"><td>Friday</td><td>8:00 AM – 5:00 PM</td><td>8:30 AM – 4:30 PM</td><td>Pre-Weekend Triage</td></tr>
+                            <tr data-day="6"><td>Saturday</td><td>9:00 AM – 2:00 PM</td><td>9:00 AM – 1:30 PM</td><td>Pediatric &amp; Walk-In Slots</td></tr>
+                            <tr data-day="0"><td>Sunday</td><td>Closed</td><td>Closed</td><td>On-Call Surgical Coverage</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CLINIC SUITES / CAMPUS WINGS -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">THREE CLINICAL WINGS</span>
+                    <h2 class="section-title">Dedicated Spaces for Every Age &amp; Condition</h2>
+                    <p class="section-desc">Each wing inside our facility is acoustically tailored to its patient group.</p>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <article class="card fade-up">
+                        <img src="assets/images/placeholders/contact-wing-audiology.svg" alt="Soundproof Audiology Wing inside ENT Clinic" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="margin-bottom:8px;">Wing A</span>
+                            <h3 class="card-title">Audiology &amp; Balance Suite</h3>
+                            <p class="card-text">Four soundproof testing chambers, real-ear verification, and quiet hearing-aid trial lounge.</p>
+                        </div>
+                    </article>
+
+                    <article class="card fade-up">
+                        <img src="assets/images/placeholders/contact-wing-sinus.svg" alt="Outpatient Sinus and Endoscopy Wing" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="margin-bottom:8px;">Wing B</span>
+                            <h3 class="card-title">Sinus &amp; Allergy Center</h3>
+                            <p class="card-text">4K endoscopic exam rooms, outpatient balloon sinuplasty bay, and allergy prep lab.</p>
+                        </div>
+                    </article>
+
+                    <article class="card fade-up">
+                        <img src="assets/images/placeholders/contact-wing-pediatric.svg" alt="Child-friendly Pediatric ENT Annex" class="card-img">
+                        <div class="card-body">
+                            <span class="badge" style="margin-bottom:8px;">Wing C</span>
+                            <h3 class="card-title">Pediatric &amp; Throat Annex</h3>
+                            <p class="card-text">Calm sensory waiting nook for young families, tonsil evaluations, and gentle ear exams.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. APPOINTMENT FAQ -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">SCHEDULING HELP</span>
+                    <h2 class="section-title">Frequently Asked Appointment Questions</h2>
+                    <p class="section-desc">Quick answers about insurance acceptance, referrals, and parking validation.</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item active">
+                        <button class="faq-question" type="button" aria-expanded="true">
+                            <span>What should I bring to my first ENT Clinic visit?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Please bring a valid photo ID, insurance card, a current medication list, and any previous audiograms or sinus CT imaging reports from the last two years.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>How soon are appointment requests confirmed?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Requests submitted during clinic hours are typically confirmed within two business hours by phone or email, including urgent same-day triage availability.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Is wheelchair access and ground-level parking available?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes. All consultation rooms and hearing booths are step-free with extra-wide doorways, and patient parking validation is provided at reception.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+    <script>
+        (function () {
+            const dateInput = document.getElementById('pt-date');
+            if (dateInput) {
+                const iso = new Date().toISOString().split('T')[0];
+                dateInput.min = iso;
+                dateInput.value = iso;
+            }
+
+            const dayNum = String(new Date().getDay());
+            document.querySelectorAll('#ent-hours-body tr').forEach(tr => {
+                if (tr.getAttribute('data-day') === dayNum) {
+                    tr.classList.add('is-today');
+                }
+            });
+
+            const form = document.getElementById('ent-appointment-form');
+            const status = document.getElementById('appt-status');
+            if (form && status) {
+                form.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const name = document.getElementById('pt-name').value.trim();
+                    const svc = document.getElementById('pt-service').value;
+                    const dt = document.getElementById('pt-date').value;
+                    const ref = 'CLINIC-' + Math.floor(1000 + Math.random() * 9000);
+                    status.textContent = `Appointment request received (${ref}) for ${name} — ${svc} on ${dt}. Our triage desk will confirm shortly.`;
+                    status.classList.add('visible');
+                    form.reset();
+                    if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
