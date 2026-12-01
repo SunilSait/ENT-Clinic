@@ -7,119 +7,151 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
     <style>
-        .cs-logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 22px;
-            padding: 8px 16px;
+        .cs-eyebrow {
+            justify-content: center;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+        }
+        .coming-title {
+            color: var(--text-primary);
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 12px;
+        }
+        .coming-desc {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+        .subscribe-form {
+            display: flex;
+            gap: 8px;
+            max-width: 440px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .subscribe-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-color);
             border-radius: var(--radius-md);
-            border: 1px solid var(--border-card);
-            background: var(--bg-section-alt);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.94rem;
+            outline: none;
+            transition: border-color var(--transition-fast);
         }
-        .cs-logo .nav-logo-text { text-align: start; }
-        .cs-preview-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin: 24px 0;
-        }
-        .cs-preview-card {
-            background: var(--bg-section-alt);
-            border: 1px solid var(--border-card);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            text-align: center;
-        }
-        .cs-preview-card img { width: 100%; height: 84px; object-fit: cover; }
-        .cs-preview-card p { font-size: 0.82rem; font-weight: 500; padding: 8px 10px; color: var(--text-primary); }
-        .cs-form { display: flex; gap: 10px; max-width: 440px; margin: 22px auto 0; }
+        .subscribe-form input:focus { border-color: var(--primary); }
+        .subscribe-form input::placeholder { color: var(--text-muted); }
         .cs-status {
             display: none;
-            margin-top: 12px;
-            font-size: 0.88rem;
+            margin-top: 14px;
+            font-size: 0.9rem;
             color: var(--primary);
             font-weight: 500;
         }
         .cs-status.visible { display: block; }
-        @media (max-width: 768px) {
-            .cs-preview-grid { grid-template-columns: 1fr; }
-            .cs-preview-card { display: grid; grid-template-columns: 100px 1fr; align-items: center; text-align: start; }
-            .cs-preview-card img { height: 74px; }
-            .cs-form { flex-direction: column; }
-            .cs-form .btn { width: 100%; }
+        .coming-socials {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 34px;
+        }
+        .coming-social-link {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            background: var(--bg-card);
+            transition: all var(--transition-fast);
+        }
+        .coming-social-link:hover {
+            border-color: var(--primary);
+            background: var(--primary-tint);
+        }
+        @media (max-width: 480px) {
+            .subscribe-form { flex-direction: column; }
+            .subscribe-form .btn { width: 100%; }
         }
     </style>
 </head>
 <body class="fullscreen-page">
-    <main class="fullscreen-card scale-in">
-        <div class="auth-top-actions">
-            <button type="button" onclick="toggleDir(event)" class="nav-icon-btn" title="Switch to RTL" aria-label="Toggle text direction">
-                <span class="dir-icon-wrap"></span>
-            </button>
-            <button type="button" onclick="toggleTheme(event)" class="nav-icon-btn" title="Toggle Theme" aria-label="Toggle dark mode">
-                <span class="theme-icon-wrap"></span>
-            </button>
-        </div>
-
-        <a href="index.html" class="cs-logo" aria-label="ENT Clinic Home">
+    <div class="fullscreen-topbar">
+        <a href="index.html" class="nav-logo" aria-label="ENT Clinic Home">
             <span id="cs-logo-svg" style="display:inline-flex;line-height:0;"></span>
-            <div class="nav-logo-text">
+            <div class="nav-logo-text" style="text-align:start;">
                 <span class="brand-top">ENT</span>
                 <span class="brand-bottom">Clinic</span>
             </div>
         </a>
-
-        <span class="section-label" style="justify-content:center;">NEW DIGITAL HEALTH MODULE</span>
-        <h1 style="margin-bottom:10px;">Tele-Audiology Portal Launching Soon</h1>
-        <p style="max-width:480px;margin:0 auto;">
-            We are preparing remote hearing check-ins, downloadable care plans, and specialist follow-up tools for our ENT patients.
-        </p>
-
-        <div class="countdown-grid" role="timer" aria-label="Launch countdown">
-            <div class="countdown-item">
-                <div class="countdown-value" id="cd-days">24</div>
-                <span class="countdown-label">Days</span>
-            </div>
-            <div class="countdown-item">
-                <div class="countdown-value" id="cd-hours">00</div>
-                <span class="countdown-label">Hours</span>
-            </div>
-            <div class="countdown-item">
-                <div class="countdown-value" id="cd-mins">00</div>
-                <span class="countdown-label">Mins</span>
-            </div>
-            <div class="countdown-item">
-                <div class="countdown-value" id="cd-secs">00</div>
-                <span class="countdown-label">Secs</span>
-            </div>
+        <div style="display:flex;gap:8px;">
+            <button type="button" onclick="toggleDir(event)" class="auth-toggle-btn" title="Switch to RTL" aria-label="Toggle text direction">
+                <span class="dir-icon-wrap"></span>
+            </button>
+            <button type="button" onclick="toggleTheme(event)" class="auth-toggle-btn" title="Toggle Theme" aria-label="Toggle dark mode">
+                <span class="theme-icon-wrap"></span>
+            </button>
         </div>
+    </div>
 
-        <div class="cs-preview-grid">
-            <div class="cs-preview-card">
-                <img src="assets/images/placeholders/cs-remote-audiogram.svg" alt="Remote hearing test calibration preview">
-                <p>Remote Audiograms</p>
-            </div>
-            <div class="cs-preview-card">
-                <img src="assets/images/placeholders/cs-sinus-tracker.svg" alt="Seasonal sinus care guidance preview">
-                <p>Sinus Care Guides</p>
-            </div>
-            <div class="cs-preview-card">
-                <img src="assets/images/placeholders/cs-postop-recovery.svg" alt="Post-procedure tonsil recovery checklist">
-                <p>Recovery Plans</p>
-            </div>
-        </div>
+    <main class="fullscreen-content">
+        <div style="position:relative;max-width:540px;width:100%;margin:0 auto;">
+            <div style="position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);width:min(450px,90vw);height:min(450px,90vw);background:radial-gradient(circle,rgba(2,132,199,0.10),transparent 65%);border-radius:50%;pointer-events:none;"></div>
 
-        <form class="cs-form" id="cs-notify-form">
-            <input type="email" class="form-input" placeholder="Enter your email for launch access" aria-label="Email address" required>
-            <button type="submit" class="btn btn-primary">Notify Me</button>
-        </form>
-        <p class="cs-status" id="cs-notify-status" role="status" aria-live="polite">
-            Thank you! We will email you as soon as this clinical feature launches.
-        </p>
+            <div style="position:relative;z-index:2;" class="scale-in">
+                <div class="section-label cs-eyebrow">
+                    <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+                    <span>Tele-Audiology Portal</span>
+                </div>
+                <h1 class="coming-title">Coming Soon</h1>
+                <p class="coming-desc">
+                    We are preparing remote hearing check-ins, downloadable care plans, and specialist follow-up tools for our ENT patients.
+                </p>
 
-        <div style="margin-top:26px;">
-            <a href="index.html" class="btn btn-secondary btn-sm">Return to Home</a>
+                <div class="countdown-grid" role="timer" aria-label="Launch countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="cd-days">24</div>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="cd-hours">00</div>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="cd-mins">00</div>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="cd-secs">00</div>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+
+                <form class="subscribe-form" id="cs-notify-form">
+                    <input type="email" placeholder="patient@example.com" aria-label="Email address" required>
+                    <button type="submit" class="btn btn-primary">Notify Me</button>
+                </form>
+                <p class="cs-status" id="cs-notify-status" role="status" aria-live="polite">
+                    Thank you! We will email you as soon as this clinical feature launches.
+                </p>
+
+                <div class="coming-socials">
+                    <a href="#" class="coming-social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="#" class="coming-social-link" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" class="coming-social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="#" class="coming-social-link" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                </div>
+
+                <div style="margin-top:26px;">
+                    <a href="index.html" class="btn btn-secondary btn-sm">Return to Home</a>
+                </div>
+            </div>
         </div>
     </main>
 

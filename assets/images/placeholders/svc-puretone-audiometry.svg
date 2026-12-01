@@ -6,17 +6,31 @@
       <stop offset="100%" stop-color="#E0F2FE"/>
     </linearGradient>
     <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
-      <circle cx="16" cy="16" r="1.1" fill="#0284C7" opacity="0.14"/>
+      <circle cx="16" cy="16" r="1.15" fill="#0284C7" opacity="0.14"/>
     </pattern>
   </defs>
   <rect width="720" height="480" fill="url(#bg)"/>
   <rect width="720" height="480" fill="url(#dots)"/>
-  <rect x="14" y="14" width="692" height="452" rx="16" fill="none" stroke="#0284C7" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <g transform="translate(360, 192) scale(1.35)">
-    <circle cx="0" cy="0" r="38" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.24" stroke-width="1.5"/>
-    <path d="M-22 0 L-14 0 L-9 -14 L-3 16 L4 -20 L10 14 L15 -6 L22 0" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="0" cy="0" r="28" stroke="#0284C7" stroke-opacity="0.25" stroke-width="1.5" fill="none"/>
+  <rect x="14" y="14" width="692" height="452" rx="16" fill="none" stroke="#0284C7" stroke-opacity="0.20" stroke-width="1.5" stroke-dasharray="6 5"/>
+<g transform="translate(360,185)">
+  <g transform="translate(0,-12)">
+    <rect x="-112" y="-70" width="224" height="140" rx="16" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.25" stroke-width="2"/>
+    <line x1="-88" y1="-34" x2="88" y2="-34" stroke="#E2E8F0" stroke-width="1.2"/>
+    <line x1="-88" y1="0" x2="88" y2="0" stroke="#E2E8F0" stroke-width="1.2"/>
+    <line x1="-88" y1="34" x2="88" y2="34" stroke="#E2E8F0" stroke-width="1.2"/>
+    <line x1="-44" y1="-50" x2="-44" y2="48" stroke="#E2E8F0" stroke-width="1.2"/>
+    <line x1="0" y1="-50" x2="0" y2="48" stroke="#E2E8F0" stroke-width="1.2"/>
+    <line x1="44" y1="-50" x2="44" y2="48" stroke="#E2E8F0" stroke-width="1.2"/>
+    <path d="M-84 -24 L-44 -14 L0 -26 L44 -4 L84 18" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-84 -10 L-44 4 L0 -6 L44 16 L84 30" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+    <circle cx="-84" cy="-24" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+    <circle cx="-44" cy="-14" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+    <circle cx="0" cy="-26" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+    <circle cx="44" cy="-4" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+    <circle cx="84" cy="18" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
   </g>
-  <text x="360" y="260" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="21" fill="#0F172A">Pure-tone clinical hearing</text>
-  <text x="360" y="288" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="21" fill="#0F172A">audiometry booth test</text>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="500" font-size="13" fill="#475569">Placeholder Asset (720x480) &bull; ENT Clinic</text>
+  </g>
+  <text x="360" y="335" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="600" font-size="22" fill="#0F172A">Pure-Tone Audiometry</text>
+  <rect x="232.0" y="351" width="256" height="28" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="360" y="370" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="13" fill="#0369A1">Soundproof Booth Evaluation</text>
 </svg>

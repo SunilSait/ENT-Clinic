@@ -1,26 +1,25 @@
 /* ===== ENT CLINIC — SHARED COMPONENTS ===== */
 'use strict';
 
-/* ─── Lucide-Style Monochrome SVG Icons ────────────────────── */
-const lucide = (paths, size = 18) =>
-    `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+/* ─── FontAwesome Monochrome Icons ──────────────────────────── */
+const fa = (cls) => `<i class="${cls}" aria-hidden="true"></i>`;
 
 const ICONS = {
-    sun: lucide('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
-    moon: lucide('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
-    rtl: lucide('<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>'),
-    menu: lucide('<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>', 20),
-    x: lucide('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', 20),
-    arrowRight: lucide('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 16),
-    arrowUp: lucide('<path d="m18 15-6-6-6 6"/>', 18),
-    calendar: lucide('<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>', 16),
-    eye: lucide('<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>', 18),
-    eyeOff: lucide('<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>', 18),
-    checkCircle: lucide('<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>', 16),
-    facebook: lucide('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>', 16),
-    instagram: lucide('<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>', 16),
-    linkedin: lucide('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>', 16),
-    youtube: lucide('<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6Z"/>', 16),
+    sun: fa('fa-regular fa-sun'),
+    moon: fa('fa-regular fa-moon'),
+    rtl: fa('fa-solid fa-right-left'),
+    menu: fa('fa-solid fa-bars'),
+    x: fa('fa-solid fa-xmark'),
+    arrowRight: fa('fa-solid fa-arrow-right'),
+    arrowUp: fa('fa-solid fa-chevron-up'),
+    calendar: fa('fa-regular fa-calendar'),
+    eye: fa('fa-regular fa-eye'),
+    eyeOff: fa('fa-regular fa-eye-slash'),
+    checkCircle: fa('fa-regular fa-circle-check'),
+    facebook: fa('fa-brands fa-facebook-f'),
+    instagram: fa('fa-brands fa-instagram'),
+    linkedin: fa('fa-brands fa-linkedin-in'),
+    youtube: fa('fa-brands fa-youtube'),
 };
 
 /* ─── Geometric Brand Logo SVG (No Text Inside Graphic) ───── */
@@ -165,7 +164,7 @@ function buildNavbar() {
                     ${ICONS.calendar}
                     <span>Book Visit</span>
                 </a>
-                <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu(event)" aria-label="Open navigation menu">
+                <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu(event)" aria-label="Open navigation menu" aria-expanded="false">
                     <span class="mobile-menu-icon">${ICONS.menu}</span>
                 </button>
             </div>
@@ -203,9 +202,10 @@ function buildNavbar() {
 function closeMobileMenu() {
     const menu = document.getElementById('mobile-menu');
     const backdrop = document.getElementById('mobile-backdrop');
+    const btn = document.querySelector('.mobile-menu-btn');
     if (menu) menu.classList.remove('open');
     if (backdrop) backdrop.classList.remove('open');
-    document.body.classList.remove('nav-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
     document.querySelectorAll('.mobile-menu-icon').forEach(icon => icon.innerHTML = ICONS.menu);
 }
 
@@ -213,6 +213,7 @@ function toggleMobileMenu(e) {
     if (e && e.stopPropagation) e.stopPropagation();
     const menu = document.getElementById('mobile-menu');
     const backdrop = document.getElementById('mobile-backdrop');
+    const btn = document.querySelector('.mobile-menu-btn');
     if (!menu) return;
 
     const isOpen = menu.classList.contains('open');
@@ -221,8 +222,8 @@ function toggleMobileMenu(e) {
     } else {
         menu.classList.add('open');
         if (backdrop) backdrop.classList.add('open');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
         document.querySelectorAll('.mobile-menu-icon').forEach(icon => icon.innerHTML = ICONS.x);
-        document.body.classList.add('nav-open');
     }
 }
 
@@ -286,7 +287,7 @@ function buildFooter() {
                     </ul>
                 </div>
 
-                <div class="footer-col">
+                <div class="footer-col footer-col-newsletter">
                     <div class="footer-newsletter-card">
                         <h4 class="footer-newsletter-title">Seasonal ENT Care Bulletin</h4>
                         <p class="footer-newsletter-desc">Receive pollen allergy alerts, hearing preservation guides, and clinic opening updates.</p>
@@ -294,7 +295,7 @@ function buildFooter() {
                             <input type="email" placeholder="patient@email.com" class="footer-newsletter-input" aria-label="Email address" required>
                             <button type="submit" class="footer-newsletter-btn">Subscribe</button>
                         </form>
-                        <p class="footer-newsletter-status" style="display:none;align-items:center;gap:6px;margin-top:10px;font-size:0.82rem;color:#38BDF8;">
+                        <p class="footer-newsletter-status" style="display:none;align-items:center;gap:6px;margin-top:10px;font-size:0.82rem;color:#E2E8F0;">
                             ${ICONS.checkCircle}<span>Subscribed! Seasonal ENT care notes are on the way.</span>
                         </p>
                     </div>

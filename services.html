@@ -10,7 +10,6 @@
         /* ─── SERVICES PAGE (7 DISTINCT SECTIONS) ──────────────── */
         .svc-hero {
             position: relative;
-            padding: 94px 0 84px;
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(2, 132, 199, 0.78)),
                         url('assets/images/banner/ent-banner-services.jpg') center/cover no-repeat;
             color: #F8FAFC;
@@ -88,7 +87,7 @@
             font-size: 0.94rem;
             color: var(--text-secondary);
         }
-        .check-grid svg { color: var(--primary); flex-shrink: 0; }
+        .check-grid i { color: var(--text-primary); flex-shrink: 0; font-size: 0.9rem; }
 
         /* 5. Care Packages (3 Pricing Cards — Guideline #9) */
         .plan-card {
@@ -123,7 +122,7 @@
             font-size: 0.93rem;
             color: var(--text-secondary);
         }
-        .plan-list svg { color: var(--primary); margin-top: 3px; flex-shrink: 0; }
+        .plan-list i { color: var(--text-primary); margin-top: 4px; flex-shrink: 0; font-size: 0.9rem; }
 
         /* 6. Prep Cards */
         .prep-card {
@@ -137,8 +136,10 @@
             width: 48px;
             height: 48px;
             border-radius: var(--radius-full);
-            background: var(--primary-tint);
-            color: var(--primary);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            font-size: 1.1rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -151,7 +152,14 @@
         @media (max-width: 768px) {
             .check-grid { grid-template-columns: 1fr; text-align: start; }
             .deep-dive-body { padding: 26px 20px; text-align: center; }
+            .plan-card .card-body { padding: 24px 20px; }
+            .prep-card { padding: 20px; }
             .deep-dive-body .btn { width: 100%; }
+        }
+        @media (max-width: 360px) {
+            .deep-dive-body { padding: 22px 16px; }
+            .plan-card .card-body { padding: 20px 16px; }
+            .prep-card { padding: 16px; }
         }
     </style>
 </head>
@@ -316,10 +324,10 @@
                             Our 30-minute baseline acoustic evaluation gives you a printed frequency map and direct specialist consultation immediately following your booth session.
                         </p>
                         <ul class="check-grid">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Video Otoscopy Canal View</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Pure-Tone Air &amp; Bone Check</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Speech-in-Noise Clarity Test</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Eardrum Tympanometry</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Video Otoscopy Canal View</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Pure-Tone Air &amp; Bone Check</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Speech-in-Noise Clarity Test</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Eardrum Tympanometry</li>
                         </ul>
                         <a href="contact.html#appointment-form" class="btn btn-primary">Schedule Hearing Evaluation</a>
                     </div>
@@ -345,9 +353,9 @@
                             <div class="plan-price">$95</div>
                             <p style="font-size:0.9rem;">Baseline audiology test &amp; earwax visual inspection.</p>
                             <ul class="plan-list">
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>30-minute pure-tone audiometry</li>
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Video otoscopy ear canal check</li>
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Printed audiogram report</li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i>30-minute pure-tone audiometry</li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i>Video otoscopy ear canal check</li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i>Printed audiogram report</li>
                             </ul>
                             <a href="contact.html#appointment-form" class="btn btn-secondary w-full">Select Hearing Plan</a>
                         </div>
@@ -361,9 +369,9 @@
                             <div class="plan-price">$165</div>
                             <p style="font-size:0.9rem;">Full specialist exam for ear, sinus, or tonsil symptoms.</p>
                             <ul class="plan-list">
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Board-certified ENT consultation</li>
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Tympanometry or gentle microsuction</li>
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Written care &amp; prescription plan</li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i>Board-certified ENT consultation</li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i>Tympanometry or gentle microsuction</li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i>Written care &amp; prescription plan</li>
                             </ul>
                             <a href="contact.html#appointment-form" class="btn btn-primary w-full">Book Complete ENT Visit</a>
                         </div>
@@ -377,9 +385,9 @@
                             <div class="plan-price">$240</div>
                             <p style="font-size:0.9rem;">In-depth nasal endoscopy with allergy &amp; tonsil review.</p>
                             <ul class="plan-list">
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>4K flexible nasal endoscopy</li>
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Targeted sinus &amp; tonsil grading</li>
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Personalized treatment roadmap</li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i>4K flexible nasal endoscopy</li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i>Targeted sinus &amp; tonsil grading</li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i>Personalized treatment roadmap</li>
                             </ul>
                             <a href="contact.html#appointment-form" class="btn btn-secondary w-full">Select Sinus Bundle</a>
                         </div>
@@ -399,10 +407,10 @@
                             Children experience recurrent ear fluid, enlarged adenoids, and tonsillitis differently from adults. Our pediatric specialists use distraction otoscopy, play audiometry, and low-pain protocols so young patients feel safe.
                         </p>
                         <ul class="check-grid">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Play-Based Child Hearing Checks</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Ear Tube Monitoring</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Pediatric Sleep &amp; Adenoid Grading</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Needle-Free Allergy Drops</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Play-Based Child Hearing Checks</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Ear Tube Monitoring</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Pediatric Sleep &amp; Adenoid Grading</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Needle-Free Allergy Drops</li>
                         </ul>
                         <a href="doctors.html" class="btn btn-secondary">Meet Pediatric Specialists</a>
                     </div>
@@ -422,22 +430,22 @@
 
                 <div class="grid-4 stagger">
                     <div class="prep-card fade-up">
-                        <div class="prep-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                        <div class="prep-icon"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></div>
                         <h4 style="margin-bottom:6px;">Prior Records</h4>
                         <p style="font-size:0.9rem;">Bring past audiograms or sinus CT scans if available.</p>
                     </div>
                     <div class="prep-card fade-up">
-                        <div class="prep-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg></div>
+                        <div class="prep-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></div>
                         <h4 style="margin-bottom:6px;">Allergy Notes</h4>
                         <p style="font-size:0.9rem;">Avoid antihistamines for 48 hours prior to allergy skin tests.</p>
                     </div>
                     <div class="prep-card fade-up">
-                        <div class="prep-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                        <div class="prep-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
                         <h4 style="margin-bottom:6px;">Clean Ear Canals</h4>
                         <p style="font-size:0.9rem;">Skip cotton swabs so we can examine natural eardrum clarity.</p>
                     </div>
                     <div class="prep-card fade-up">
-                        <div class="prep-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                        <div class="prep-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></div>
                         <h4 style="margin-bottom:6px;">Arrive 10 Min Early</h4>
                         <p style="font-size:0.9rem;">Allows calm intake check-in before your hearing booth slot.</p>
                     </div>
@@ -458,7 +466,7 @@
                     <div class="faq-item active">
                         <button class="faq-question" type="button" aria-expanded="true">
                             <span>Is a pure-tone hearing test uncomfortable or loud?</span>
-                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                            <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
                         </button>
                         <div class="faq-answer">
                             <p>Not at all. Most tones are played at very soft listening thresholds inside a quiet soundproof room, and you simply press a button whenever you detect a gentle beep.</p>
@@ -468,7 +476,7 @@
                     <div class="faq-item">
                         <button class="faq-question" type="button" aria-expanded="false">
                             <span>How fast is recovery after office balloon sinuplasty?</span>
-                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                            <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
                         </button>
                         <div class="faq-answer">
                             <p>Because balloon dilation gently widens sinus passages without cutting bone or tissue, most adults experience mild congestion for 24–48 hours and return to normal desk work within two days.</p>
@@ -478,7 +486,7 @@
                     <div class="faq-item">
                         <button class="faq-question" type="button" aria-expanded="false">
                             <span>When is tonsil treatment recommended instead of watchful waiting?</span>
-                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                            <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
                         </button>
                         <div class="faq-answer">
                             <p>We always prioritize targeted medical care first. Procedural reduction or tonsillectomy is generally considered only when documented recurrent infections or sleep-disordered breathing persist.</p>
@@ -488,7 +496,7 @@
                     <div class="faq-item">
                         <button class="faq-question" type="button" aria-expanded="false">
                             <span>Do I need a referral before scheduling a sinus or ear check?</span>
-                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                            <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
                         </button>
                         <div class="faq-answer">
                             <p>Patients can book directly with our clinic without a primary care referral unless required specifically by an HMO insurance plan.</p>

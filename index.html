@@ -56,7 +56,7 @@
             color: var(--text-secondary);
         }
         .h1-hero-trust-item { display: inline-flex; align-items: center; gap: 8px; }
-        .h1-hero-trust-item svg { color: var(--primary); flex-shrink: 0; }
+        .h1-hero-trust-item i { color: var(--text-primary); font-size: 0.92rem; flex-shrink: 0; }
 
         .h1-hero-media {
             position: relative;
@@ -157,7 +157,7 @@
             font-size: 0.94rem;
             color: var(--text-secondary);
         }
-        .finder-list svg { color: var(--primary); flex-shrink: 0; }
+        .finder-list i { color: var(--text-primary); font-size: 0.9rem; flex-shrink: 0; }
 
         /* ─── 3. CORE DEPARTMENTS (4-COL GRID) ──────────────────── */
         .dept-card { display: flex; flex-direction: column; height: 100%; }
@@ -244,8 +244,10 @@
             width: 42px;
             height: 42px;
             border-radius: var(--radius-sm);
-            background: rgba(56, 189, 248, 0.14);
-            color: #38BDF8;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #F8FAFC;
+            font-size: 1.05rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -337,7 +339,9 @@
             .h1-hero-desc { margin-left: auto; margin-right: auto; }
             .h1-hero-ctas,
             .h1-hero-trust { justify-content: center; }
-            .h1-hero-float { position: static; margin-top: 14px; }
+            .h1-hero-float { position: static; margin-top: 14px; padding: 14px 20px; }
+            .finder-panel { padding: 24px 20px; }
+            .prep-cta-card { padding: 34px 20px; }
             .finder-panel,
             .about-split,
             .tech-grid { text-align: center; }
@@ -351,8 +355,11 @@
         }
         @media (max-width: 360px) {
             .stats-grid-2x2 { grid-template-columns: 1fr; }
-            .h1-hero-float { flex-direction: column; text-align: center; }
-            .prep-cta-card { padding: 30px 16px; }
+            .h1-hero-float { flex-direction: column; text-align: center; padding: 14px 16px; }
+            .finder-panel { padding: 20px 16px; }
+            .pathway-card { padding: 20px 16px; }
+            .tech-item { padding: 16px; }
+            .prep-cta-card { padding: 28px 16px; }
         }
     </style>
 </head>
@@ -379,15 +386,15 @@
                         </div>
                         <div class="h1-hero-trust">
                             <span class="h1-hero-trust-item">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                                <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
                                 Same-Week Hearing Booths
                             </span>
                             <span class="h1-hero-trust-item">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                                <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
                                 Pediatric &amp; Adult ENT
                             </span>
                             <span class="h1-hero-trust-item">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                                <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
                                 Minimally Invasive Sinus Suite
                             </span>
                         </div>
@@ -436,10 +443,10 @@
                         <h3 style="margin:12px 0 10px;">Diagnostic Hearing Booths &amp; Balance Care</h3>
                         <p>Whether you notice muffled speech, ringing in the ears (tinnitus), recurring ear infections, or sudden dizziness, our otologists and audiologists isolate the exact cause in one visit.</p>
                         <ul class="finder-list">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Pure-Tone Audiometry</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Gentle Microsuction</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Tinnitus Management</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Vertigo &amp; BPPV Relief</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Pure-Tone Audiometry</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Gentle Microsuction</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Tinnitus Management</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Vertigo &amp; BPPV Relief</li>
                         </ul>
                         <a href="services.html" class="btn btn-primary">View Ear &amp; Hearing Care</a>
                     </div>
@@ -452,10 +459,10 @@
                         <h3 style="margin:12px 0 10px;">Clear Breathing &amp; Endoscopic Sinus Relief</h3>
                         <p>Chronic sinus pressure, nasal polyps, seasonal congestion, and deviated septums respond best to image-guided diagnostics and office-based balloon sinuplasty.</p>
                         <ul class="finder-list">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>HD Nasal Endoscopy</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Balloon Sinuplasty</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Allergy Skin Prick Panel</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Septoplasty Care</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>HD Nasal Endoscopy</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Balloon Sinuplasty</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Allergy Skin Prick Panel</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Septoplasty Care</li>
                         </ul>
                         <a href="services.html" class="btn btn-primary">View Sinus Care</a>
                     </div>
@@ -468,10 +475,10 @@
                         <h3 style="margin:12px 0 10px;">Tonsil Treatment, Voice &amp; Sleep Apnea</h3>
                         <p>Recurrent tonsillitis, enlarged adenoids in children, persistent hoarseness, or snoring can disrupt sleep and daily comfort. We prioritize medical therapy first and gentle coblation when needed.</p>
                         <ul class="finder-list">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Tonsillitis Protocols</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Coblation Reduction</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Vocal Fold Video Check</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Pediatric Adenoid Care</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Tonsillitis Protocols</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Coblation Reduction</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Vocal Fold Video Check</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Pediatric Adenoid Care</li>
                         </ul>
                         <a href="services.html" class="btn btn-primary">View Throat Treatments</a>
                     </div>
@@ -585,7 +592,7 @@
 
                         <div class="tech-item">
                             <div class="tech-icon-box">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
                             </div>
                             <div>
                                 <h4 style="margin-bottom:4px;">4K Flexible Nasal Endoscopy</h4>
@@ -595,7 +602,7 @@
 
                         <div class="tech-item">
                             <div class="tech-icon-box">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+                                <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
                             </div>
                             <div>
                                 <h4 style="margin-bottom:4px;">ISO-Certified Audiometry Suites</h4>
@@ -605,7 +612,7 @@
 
                         <div class="tech-item" style="margin-bottom:0;">
                             <div class="tech-icon-box">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
                             </div>
                             <div>
                                 <h4 style="margin-bottom:4px;">Gentle Coblation Throat Care</h4>
@@ -730,12 +737,12 @@
 
                 <div class="testimonial-slider-wrap fade-up">
                     <button type="button" class="slider-prev" aria-label="Previous testimonial">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                     </button>
 
                     <div class="testimonial-slider">
                         <article class="testimonial-card active">
-                            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <div class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div>
                             <p class="testimonial-quote">"After years of asking family to repeat themselves, the 30-minute booth test pinpointed my high-frequency loss right away. My new fitting feels invisible and crisp."</p>
                             <div class="testimonial-author">
                                 <img src="assets/images/placeholders/home1-patient-1.svg" alt="Arthur Jenkins" class="testimonial-avatar">
@@ -747,7 +754,7 @@
                         </article>
 
                         <article class="testimonial-card">
-                            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <div class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div>
                             <p class="testimonial-quote">"Three winters of recurring sinus headaches ended within days of my office balloon sinuplasty. Dr. Nair explained every endoscopic image before starting."</p>
                             <div class="testimonial-author">
                                 <img src="assets/images/placeholders/home1-patient-2.svg" alt="Maya Patel" class="testimonial-avatar">
@@ -759,7 +766,7 @@
                         </article>
 
                         <article class="testimonial-card">
-                            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <div class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div>
                             <p class="testimonial-quote">"Our six-year-old was terrified of doctors, yet Dr. Brooks made the throat and ear exam feel gentle and calm. Sleeping through the night again changed everything."</p>
                             <div class="testimonial-author">
                                 <img src="assets/images/placeholders/home1-patient-3.svg" alt="Daniel &amp; Clara Ortiz" class="testimonial-avatar">
@@ -772,7 +779,7 @@
                     </div>
 
                     <button type="button" class="slider-next" aria-label="Next testimonial">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                     </button>
 
                     <div class="slider-dots">

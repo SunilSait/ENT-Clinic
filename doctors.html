@@ -10,7 +10,6 @@
         /* ─── DOCTORS PAGE (7 DISTINCT SECTIONS) ───────────────── */
         .doc-hero {
             position: relative;
-            padding: 94px 0 84px;
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(2, 132, 199, 0.76)),
                         url('assets/images/banner/ent-banner-doctors.jpg') center/cover no-repeat;
             color: #F8FAFC;
@@ -121,12 +120,16 @@
             .outcome-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
-            .director-split { padding: 22px 18px; text-align: center; }
+            .director-split { padding: 22px 20px; text-align: center; }
+            .collab-card { padding: 24px 20px; }
             .outcome-grid { text-align: center; }
             .director-split .btn,
             .outcome-grid .btn { margin: 0 auto; }
         }
         @media (max-width: 360px) {
+            .director-split { padding: 18px 16px; }
+            .collab-card { padding: 20px 16px; }
+            .outcome-metric-box { padding: 16px; }
             .outcome-metrics { grid-template-columns: 1fr; }
         }
     </style>
