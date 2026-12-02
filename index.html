@@ -392,24 +392,30 @@
 
         /* ─── 5. DIAGNOSTIC TECHNOLOGY BAND ─────────────────────── */
         .tech-band {
-            background: var(--secondary);
-            color: #F8FAFC;
-        }
-        html.dark .tech-band {
-            background: #0F172A;
+            background: var(--bg-section-alt);
+            color: var(--text-primary);
             border-top: 1px solid var(--border-card);
             border-bottom: 1px solid var(--border-card);
         }
+        html.dark .tech-band {
+            background: #0F172A;
+            color: #F8FAFC;
+        }
         .tech-band h2,
         .tech-band h3,
-        .tech-band h4 { color: #F8FAFC; }
-        .tech-band p { color: #CBD5E1; }
-        .tech-band .section-label { color: #38BDF8; }
+        .tech-band h4 { color: var(--text-primary); }
+        .tech-band p { color: var(--text-secondary); }
+        .tech-band .section-label { color: var(--primary); }
         .tech-grid {
             display: grid;
             grid-template-columns: 1fr 1.05fr;
             gap: 40px;
             align-items: stretch;
+        }
+        .tech-grid > div:first-child {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         .tech-grid > .scale-in {
             display: flex;
@@ -420,21 +426,31 @@
             min-height: 430px;
             object-fit: cover;
             border-radius: var(--radius-xl);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border: 1px solid var(--border-card);
+            box-shadow: var(--shadow-md);
         }
+        html.dark .tech-photo { border-color: rgba(255, 255, 255, 0.14); }
         .tech-item {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
             border-radius: var(--radius-md);
             padding: 18px 20px;
             margin-bottom: 14px;
             display: flex;
             gap: 14px;
             align-items: flex-start;
-            transition: transform var(--transition-base), background var(--transition-base), border-color var(--transition-base);
+            transition: transform var(--transition-base), background var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+        }
+        html.dark .tech-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.12);
         }
         .tech-item:hover {
             transform: translateY(-3px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
+        }
+        html.dark .tech-item:hover {
             background: rgba(255, 255, 255, 0.09);
             border-color: rgba(56, 189, 248, 0.45);
         }
@@ -442,21 +458,28 @@
             width: 42px;
             height: 42px;
             border-radius: var(--radius-sm);
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            color: #F8FAFC;
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
             font-size: 1.05rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: transform var(--transition-base), background var(--transition-base), border-color var(--transition-base);
+            transition: transform var(--transition-base), background var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+        }
+        html.dark .tech-icon-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.16);
+            color: #F8FAFC;
         }
         .tech-item:hover .tech-icon-box {
             background: var(--primary);
             border-color: var(--primary);
+            color: #FFFFFF;
             transform: scale(1.08);
         }
+        html.dark .tech-item:hover .tech-icon-box { color: #060B14; }
 
         /* ─── 6. TREATMENT PATHWAY (4-STEP TIMELINE) ────────────── */
         .pathway-grid {
@@ -510,11 +533,19 @@
             position: relative;
             overflow: hidden;
             background:
-                radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.16) 0%, transparent 55%),
-                linear-gradient(135deg, #071121 0%, #0F172A 100%);
-            border: 1px solid rgba(56, 189, 248, 0.28);
+                radial-gradient(circle at 90% 10%, rgba(2, 132, 199, 0.10) 0%, transparent 55%),
+                linear-gradient(135deg, #FFFFFF 0%, #EFF6FC 100%);
+            border: 1.5px solid rgba(2, 132, 199, 0.28);
             border-radius: var(--radius-xl);
             padding: 44px 42px;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-lg);
+        }
+        html.dark .urgent-shell {
+            background:
+                radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.16) 0%, transparent 55%),
+                linear-gradient(135deg, #071121 0%, #0F172A 100%);
+            border-color: rgba(56, 189, 248, 0.28);
             color: #F8FAFC;
             box-shadow: var(--shadow-xl);
         }
@@ -523,10 +554,15 @@
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+                linear-gradient(rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
             background-size: 40px 40px;
             pointer-events: none;
+        }
+        html.dark .urgent-shell::before {
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
         }
         .urgent-shell-grid {
             position: relative;
@@ -542,9 +578,9 @@
             gap: 8px;
             padding: 6px 14px;
             border-radius: var(--radius-full);
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: #38BDF8;
+            background: var(--primary-tint);
+            border: 1px solid rgba(2, 132, 199, 0.24);
+            color: var(--primary);
             font-family: var(--font-heading);
             font-size: 0.76rem;
             font-weight: 600;
@@ -552,14 +588,20 @@
             text-transform: uppercase;
             margin-bottom: 16px;
         }
-        .urgent-kicker i { color: #F8FAFC; }
+        .urgent-kicker i { color: var(--primary); }
+        html.dark .urgent-kicker {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.18);
+            color: #38BDF8;
+        }
+        html.dark .urgent-kicker i { color: #F8FAFC; }
         .urgent-shell h2 {
-            color: #F8FAFC;
+            color: var(--text-primary);
             font-size: clamp(1.55rem, 2.8vw, 2.05rem);
             margin-bottom: 12px;
         }
         .urgent-shell p {
-            color: #CBD5E1;
+            color: var(--text-secondary);
             max-width: 540px;
             margin-bottom: 24px;
         }
@@ -569,11 +611,21 @@
             gap: 12px;
         }
         .urgent-call-btn {
+            color: var(--text-primary);
+            border-color: var(--border-color);
+            background: var(--bg-card);
+        }
+        html.dark .urgent-call-btn {
             color: #F8FAFC;
             border-color: rgba(255, 255, 255, 0.24);
             background: rgba(255, 255, 255, 0.05);
         }
         .urgent-call-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-tint);
+            color: var(--primary);
+        }
+        html.dark .urgent-call-btn:hover {
             border-color: #38BDF8;
             background: rgba(56, 189, 248, 0.14);
             color: #FFFFFF;
@@ -589,12 +641,20 @@
             gap: 14px;
             padding: 15px 18px;
             border-radius: var(--radius-md);
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
             transition: transform var(--transition-base), border-color var(--transition-base), background var(--transition-base);
+        }
+        html.dark .urgent-stat-row {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.12);
         }
         .urgent-stat-row:hover {
             transform: translateX(4px);
+            border-color: var(--primary);
+            background: var(--bg-section-alt);
+        }
+        html.dark .urgent-stat-row:hover {
             border-color: rgba(56, 189, 248, 0.45);
             background: rgba(255, 255, 255, 0.08);
         }
@@ -603,26 +663,31 @@
             width: 38px;
             height: 38px;
             border-radius: var(--radius-sm);
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: #F8FAFC;
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            color: var(--primary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 0.95rem;
             flex-shrink: 0;
         }
+        html.dark .urgent-row-icon {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.18);
+            color: #F8FAFC;
+        }
         .urgent-stat-row strong {
             display: block;
             font-family: var(--font-heading);
             font-size: 0.95rem;
             font-weight: 600;
-            color: #F8FAFC;
+            color: var(--text-primary);
         }
         .urgent-stat-row > div span {
             display: block;
             font-size: 0.85rem;
-            color: #CBD5E1;
+            color: var(--text-secondary);
         }
 
         /* ─── 7B. ROUTINE VS PRIORITY ENT TRIAGE GUIDE ──────────── */
@@ -640,12 +705,19 @@
             display: flex;
             flex-direction: column;
             height: 100%;
+            text-align: center;
         }
         .triage-head {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 14px;
+            gap: 10px;
             margin-bottom: 14px;
+        }
+        .triage-card p {
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
         }
         .triage-icon {
             width: 46px;
@@ -672,9 +744,13 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin: 16px 0 24px;
+            width: fit-content;
+            max-width: 100%;
+            margin: 16px auto 24px;
+            text-align: left;
             flex: 1;
         }
+        [dir="rtl"] .triage-list { text-align: right; }
         .triage-list li {
             display: flex;
             align-items: flex-start;
@@ -778,24 +854,7 @@
                 max-width: 600px;
                 width: 100%;
                 margin: 0 auto;
-                text-align: center;
             }
-            .triage-head {
-                flex-direction: column;
-                gap: 10px;
-            }
-            .triage-card p {
-                max-width: 500px;
-                margin-left: auto;
-                margin-right: auto;
-            }
-            .triage-list {
-                width: fit-content;
-                max-width: 100%;
-                margin: 16px auto 24px;
-                text-align: left;
-            }
-            [dir="rtl"] .triage-list { text-align: right; }
             .finder-panel { padding: 24px; gap: 24px; grid-template-columns: 0.9fr 1.1fr; }
             .finder-list { gap: 8px 12px; }
             .about-split { gap: 28px; grid-template-columns: 0.92fr 1.08fr; }
