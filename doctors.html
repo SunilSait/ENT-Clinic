@@ -10,13 +10,12 @@
         /* ─── DOCTORS PAGE (7 DISTINCT SECTIONS) ───────────────── */
         .doc-hero {
             position: relative;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(2, 132, 199, 0.76)),
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.64), rgba(2, 132, 199, 0.38)),
                         url('assets/images/banner/ent-banner-doctors.jpg') center/cover no-repeat;
             color: #F8FAFC;
             text-align: center;
         }
         .doc-hero h1, .doc-hero p { color: #F8FAFC; }
-        .doc-hero .section-label { color: #38BDF8; }
 
         .filter-bar {
             display: flex;
@@ -41,15 +40,21 @@
             background: var(--primary);
             border-color: var(--primary);
             color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
         }
         html.dark .filter-tab.active,
         html.dark .filter-tab:hover { color: #060B14; }
 
-        .doc-card { display: flex; flex-direction: column; height: 100%; }
-        .doc-card .card-img { height: 280px; object-position: top center; }
-        .doc-card .card-body { display: flex; flex-direction: column; flex: 1; }
+        .doc-card { display: flex; flex-direction: column; height: 100%; text-align: center; }
+        .doc-card .card-img { height: 280px; object-position: center center; }
+        .doc-card img[src*="ent-doctor-male"] { object-position: 50% 10%; }
+        .doc-card img[src*="ent-doctor-female"] { object-position: 50% 24%; }
+        .doc-card .card-body { display: flex; flex-direction: column; flex: 1; align-items: center; }
+        .doc-card .badge { align-self: center; margin-bottom: 10px; }
         .doc-card .card-text { flex: 1; margin-bottom: 14px; }
         .doc-cred {
+            width: 100%;
             font-size: 0.86rem;
             color: var(--text-muted);
             padding-top: 12px;
@@ -67,6 +72,11 @@
             border-radius: var(--radius-xl);
             padding: 32px;
             box-shadow: var(--shadow-md);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base);
+        }
+        .director-split:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
         }
         .director-split img {
             width: 100%;
@@ -74,6 +84,27 @@
             object-fit: cover;
             object-position: top center;
             border-radius: var(--radius-lg);
+            transition: transform 0.55s var(--ease);
+        }
+        .director-split:hover img { transform: scale(1.025); }
+        .cred-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 16px;
+            margin: 0 0 22px;
+        }
+        .cred-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+        .cred-list i {
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            flex-shrink: 0;
         }
 
         .collab-card {
@@ -82,21 +113,34 @@
             border-radius: var(--radius-lg);
             padding: 28px 24px;
             text-align: center;
+            height: 100%;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+        .collab-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
         }
 
         .outcome-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 40px;
-            align-items: center;
+            align-items: stretch;
+        }
+        .outcome-grid > .scale-in {
+            display: flex;
         }
         .outcome-grid img {
             width: 100%;
-            aspect-ratio: 16 / 10;
+            height: 100%;
+            min-height: 440px;
             object-fit: cover;
             border-radius: var(--radius-xl);
             border: 1px solid var(--border-card);
+            transition: transform 0.55s var(--ease), box-shadow var(--transition-base);
         }
+        .outcome-grid img:hover { transform: scale(1.025); box-shadow: var(--shadow-lg); }
         .outcome-metrics {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -107,6 +151,12 @@
             border: 1px solid var(--border-card);
             border-radius: var(--radius-md);
             padding: 20px;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+        .outcome-metric-box:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
         }
         .outcome-metric-val {
             font-family: var(--font-heading);
@@ -115,22 +165,131 @@
             color: var(--primary);
         }
 
-        @media (max-width: 1024px) {
-            .director-split,
-            .outcome-grid { grid-template-columns: 1fr; }
+        /* 7. Redesigned Physician Direct Booking CTA */
+        .doc-booking-cta {
+            position: relative;
+            overflow: hidden;
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1.5px solid rgba(2, 132, 199, 0.28);
+            border-radius: var(--radius-xl);
+            padding: 46px 38px 36px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base);
         }
-        @media (max-width: 768px) {
-            .director-split { padding: 22px 20px; text-align: center; }
-            .collab-card { padding: 24px 20px; }
-            .outcome-grid { text-align: center; }
+        html.dark .doc-booking-cta {
+            border-color: rgba(56, 189, 248, 0.32);
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.96) 0%, #0F172A 100%);
+        }
+        .doc-booking-cta::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 520px;
+            height: 240px;
+            background: radial-gradient(ellipse at center, rgba(2, 132, 199, 0.14) 0%, transparent 72%);
+            pointer-events: none;
+        }
+        html.dark .doc-booking-cta::before {
+            background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.18) 0%, transparent 72%);
+        }
+        .doc-booking-cta > * { position: relative; z-index: 1; }
+        .doc-pill-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 720px;
+            margin: 0 auto 28px;
+        }
+        .doc-select-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-card);
+            background: var(--bg-section-alt);
+            color: var(--text-secondary);
+            font-family: var(--font-heading);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+        }
+        .doc-select-pill i { font-size: 0.82rem; color: var(--text-primary); }
+        .doc-select-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .doc-select-pill.active {
+            border-color: var(--primary);
+            background: var(--primary-tint);
+            color: var(--primary);
+        }
+        .doc-cta-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+        .doc-cta-meta {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 26px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+        }
+        .doc-cta-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+        .doc-cta-meta i { color: var(--text-primary); font-size: 0.9rem; }
+
+        @media (max-width: 1024px) {
+            .doc-card .card-img { height: 350px; }
+            .director-split,
+            .outcome-grid { grid-template-columns: 1fr; text-align: center; }
+            .cred-list {
+                width: fit-content;
+                max-width: 100%;
+                margin: 0 auto 20px;
+                text-align: left;
+            }
+            [dir="rtl"] .cred-list { text-align: right; }
             .director-split .btn,
             .outcome-grid .btn { margin: 0 auto; }
+            .outcome-grid img { height: auto; min-height: 0; max-width: 480px; margin: 0 auto; aspect-ratio: 600 / 540; }
+        }
+        @media (max-width: 768px) {
+            .doc-card { max-width: 400px; width: 100%; margin: 0 auto; }
+            .doc-card .card-img { height: 320px; }
+            .director-split { padding: 22px 20px; }
+            .collab-card { padding: 24px 20px; }
+            .doc-booking-cta { padding: 34px 22px 28px; }
+        }
+        @media (max-width: 480px) {
+            .doc-card .card-img { height: 295px; }
+            .cred-list { grid-template-columns: 1fr; }
+            .outcome-metrics { grid-template-columns: 1fr; }
+            .doc-cta-actions .btn { width: 100%; }
         }
         @media (max-width: 360px) {
+            .doc-card .card-img { height: 285px; }
             .director-split { padding: 18px 16px; }
             .collab-card { padding: 20px 16px; }
             .outcome-metric-box { padding: 16px; }
-            .outcome-metrics { grid-template-columns: 1fr; }
+            .doc-booking-cta { padding: 28px 16px 24px; }
         }
     </style>
 </head>
@@ -141,10 +300,10 @@
         <!-- 1. DOCTORS HERO -->
         <section class="doc-hero">
             <div class="container">
-                <div class="fade-up" style="max-width:700px;margin:0 auto;">
+                <div class="inner-hero-content fade-up">
                     <span class="section-label" style="justify-content:center;">MEDICAL DIRECTORY</span>
-                    <h1 style="margin-bottom:14px;">Board-Certified ENT Physicians &amp; Audiologists</h1>
-                    <p style="font-size:1.08rem;">
+                    <h1>Board-Certified ENT Physicians &amp; Audiologists</h1>
+                    <p class="inner-hero-desc">
                         Fellowship-trained specialists collaborating across otology, endoscopic sinus surgery, pediatric airway care, and clinical audiology.
                     </p>
                 </div>
@@ -171,66 +330,66 @@
                     <article class="card doc-card fade-up" data-filter-item="doctors" data-category="otology">
                         <img src="assets/images/ent-doctor-male.jpg" alt="Dr. Samuel Reid, MD, FACS — Lead Otologist" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Otology &amp; Neurotology</span>
+                            <span class="badge">Otology &amp; Neurotology</span>
                             <h3 class="card-title">Dr. Samuel Reid, MD</h3>
                             <p class="card-text">Specializes in microsurgical eardrum repair, adult hearing loss, and inner-ear vertigo diagnostics.</p>
                             <div class="doc-cred">Mon, Wed, Fri &bull; 18 Yrs Exp</div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Reid</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Schedule with Dr. Reid</a>
                         </div>
                     </article>
 
                     <article class="card doc-card fade-up" data-filter-item="doctors" data-category="otology">
                         <img src="assets/images/ent-doctor-female.jpg" alt="Dr. Elena Vance, AuD — Lead Clinical Audiologist" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Clinical Audiology</span>
+                            <span class="badge">Clinical Audiology</span>
                             <h3 class="card-title">Dr. Elena Vance, AuD</h3>
                             <p class="card-text">Leads real-ear hearing aid programming, pediatric audiometry, and tinnitus acoustic therapy.</p>
                             <div class="doc-cred">Tue – Sat &bull; 12 Yrs Exp</div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Vance</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Schedule with Dr. Vance</a>
                         </div>
                     </article>
 
                     <article class="card doc-card fade-up" data-filter-item="doctors" data-category="rhinology">
                         <img src="assets/images/placeholders/doc-priya-nair.svg" alt="Dr. Priya Nair, MD — Rhinologist and Sinus Specialist" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Rhinology &amp; Sinus</span>
+                            <span class="badge">Rhinology &amp; Sinus</span>
                             <h3 class="card-title">Dr. Priya Nair, MD</h3>
                             <p class="card-text">Fellowship-trained in office balloon sinuplasty, nasal polyp care, and allergy immunotherapy.</p>
                             <div class="doc-cred">Mon – Thu &bull; 14 Yrs Exp</div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Nair</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Schedule with Dr. Nair</a>
                         </div>
                     </article>
 
                     <article class="card doc-card fade-up" data-filter-item="doctors" data-category="throat">
                         <img src="assets/images/placeholders/doc-hannah-brooks.svg" alt="Dr. Hannah Brooks, MD — Pediatric ENT Specialist" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Pediatric ENT</span>
+                            <span class="badge">Pediatric ENT</span>
                             <h3 class="card-title">Dr. Hannah Brooks, MD</h3>
                             <p class="card-text">Cares for pediatric ear infections, tonsil and adenoid airways, and gentle child ENT visits.</p>
                             <div class="doc-cred">Mon, Tue, Thu, Sat &bull; 11 Yrs Exp</div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Brooks</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Schedule with Dr. Brooks</a>
                         </div>
                     </article>
 
                     <article class="card doc-card fade-up" data-filter-item="doctors" data-category="rhinology">
                         <img src="assets/images/placeholders/doc-david-kim.svg" alt="Dr. David Kim, MD — Nasal Airway &amp; Allergy Surgeon" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Nasal Airway</span>
+                            <span class="badge">Nasal Airway</span>
                             <h3 class="card-title">Dr. David Kim, MD</h3>
                             <p class="card-text">Focuses on deviated septum correction, turbinate reduction, and chronic snoring relief.</p>
                             <div class="doc-cred">Wed – Fri &bull; 15 Yrs Exp</div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Kim</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Schedule with Dr. Kim</a>
                         </div>
                     </article>
 
                     <article class="card doc-card fade-up" data-filter-item="doctors" data-category="throat">
                         <img src="assets/images/placeholders/doc-amara-okafor.svg" alt="Dr. Amara Okafor, MD — Laryngologist and Voice Specialist" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Laryngology &amp; Voice</span>
+                            <span class="badge">Laryngology &amp; Voice</span>
                             <h3 class="card-title">Dr. Amara Okafor, MD</h3>
                             <p class="card-text">Evaluates vocal cord strain, chronic hoarseness, swallowing disorders, and sleep airways.</p>
                             <div class="doc-cred">Tue, Thu, Fri &bull; 10 Yrs Exp</div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule with Dr. Okafor</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Schedule with Dr. Okafor</a>
                         </div>
                     </article>
                 </div>
@@ -267,17 +426,17 @@
                     <div class="collab-card fade-up">
                         <span class="badge" style="margin-bottom:12px;">01 &bull; Medical ENT</span>
                         <h3 style="margin-bottom:8px;">Structural Exam</h3>
-                        <p>Otoscopy, sinus endoscopy, and tonsil grading identify anatomical causes accurately.</p>
+                        <p>Otoscopy, sinus endoscopy, and tonsil grading identify anatomical causes clearly.</p>
                     </div>
                     <div class="collab-card fade-up">
                         <span class="badge" style="margin-bottom:12px;">02 &bull; Audiology Lab</span>
                         <h3 style="margin-bottom:8px;">Acoustic Profiling</h3>
-                        <p>Booth audiometry and tympanometry quantify real-world speech clarity and middle-ear compliance.</p>
+                        <p>Booth audiometry tests quantify speech clarity and eardrum health.</p>
                     </div>
                     <div class="collab-card fade-up">
                         <span class="badge" style="margin-bottom:12px;">03 &bull; Voice &amp; Follow-Up</span>
                         <h3 style="margin-bottom:8px;">Long-Term Relief</h3>
-                        <p>Coordinated voice coaching, allergy drops, and 7-day post-procedure checks maintain results.</p>
+                        <p>Coordinated voice coaching, allergy drops, and 7-day checkups preserve outcomes.</p>
                     </div>
                 </div>
             </div>
@@ -292,20 +451,20 @@
                         <h2 class="section-title">Measured Outcomes Across Every Subspecialty</h2>
                         <p style="margin-bottom:24px;">Our clinical teams track wait times, non-surgical recovery rates, and post-fitting hearing satisfaction quarterly.</p>
 
-                        <div class="outcome-metrics">
-                            <div class="outcome-metric-box">
-                                <div class="outcome-metric-val">96%</div>
+                        <div class="outcome-metrics stagger">
+                            <div class="outcome-metric-box fade-up">
+                                <div class="outcome-metric-val" data-count="96" data-suffix="%">96%</div>
                                 <div style="font-size:0.9rem;color:var(--text-secondary);">Non-Surgical Relief First</div>
                             </div>
-                            <div class="outcome-metric-box">
-                                <div class="outcome-metric-val">4.9 / 5</div>
+                            <div class="outcome-metric-box fade-up">
+                                <div class="outcome-metric-val" data-count="4.9" data-decimals="1" data-suffix=" / 5">4.9 / 5</div>
                                 <div style="font-size:0.9rem;color:var(--text-secondary);">Doctor Communication</div>
                             </div>
-                            <div class="outcome-metric-box">
-                                <div class="outcome-metric-val">48 Hrs</div>
+                            <div class="outcome-metric-box fade-up">
+                                <div class="outcome-metric-val" data-count="48" data-suffix=" Hrs">48 Hrs</div>
                                 <div style="font-size:0.9rem;color:var(--text-secondary);">Typical Sinus Return</div>
                             </div>
-                            <div class="outcome-metric-box">
+                            <div class="outcome-metric-box fade-up">
                                 <div class="outcome-metric-val">Same Day</div>
                                 <div style="font-size:0.9rem;color:var(--text-secondary);">Audiogram Results</div>
                             </div>
@@ -326,9 +485,15 @@
                     <div>
                         <span class="badge" style="margin-bottom:10px;">ACADEMIC TRAINING</span>
                         <h2 style="margin-bottom:12px;">Fellowship Credentials &amp; Surgical Privileges</h2>
-                        <p style="margin-bottom:18px;">
-                            Every physician at ENT Clinic maintains active board certification in Otolaryngology–Head &amp; Neck Surgery along with hospital surgical privileges for complex pediatric and adult procedures.
+                        <p style="margin-bottom:16px;">
+                            Every physician at ENT Clinic maintains active board certification in Otolaryngology–Head &amp; Neck Surgery along with hospital surgical privileges for complex pediatric and adult procedures. Subspecialty fellowships across neurotology, sinus surgery, and airway care ensure seamless continuity from office evaluation to inpatient operating rooms.
                         </p>
+                        <ul class="cred-list">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>ABOto Board Certified MDs</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Subspecialty Fellowships</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Hospital Surgical Access</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Annual CME &amp; Peer Audits</li>
+                        </ul>
                         <a href="services.html" class="btn btn-secondary">Review Clinical Services</a>
                     </div>
                     <img src="assets/images/placeholders/doc-fellowship-board.svg" alt="Board certifications and clinical training standards display">
@@ -339,13 +504,50 @@
         <!-- 7. DIRECT BOOKING CTA -->
         <section class="section section-alt">
             <div class="container">
-                <div style="text-align:center;max-width:680px;margin:0 auto;" class="fade-up">
+                <div class="doc-booking-cta fade-up">
                     <span class="section-label" style="justify-content:center;">READY WHEN YOU ARE</span>
                     <h2 class="section-title">Schedule Directly With Your Preferred Doctor</h2>
-                    <p class="section-desc" style="margin-bottom:26px;">
-                        Specify Dr. Reid, Dr. Vance, Dr. Nair, Dr. Brooks, Dr. Kim, or Dr. Okafor on our appointment request form.
+                    <p class="section-desc" style="margin-bottom:24px;">
+                        Select a specialist below or proceed directly to choose your preferred ENT consultation window.
                     </p>
-                    <a href="contact.html#appointment-form" class="btn btn-primary btn-lg">Book an Appointment</a>
+
+                    <div class="doc-pill-strip" role="group" aria-label="Select clinic specialist">
+                        <button type="button" class="doc-select-pill" data-doc-name="Dr. Samuel Reid" aria-pressed="false">
+                            <i class="fa-solid fa-user-doctor" aria-hidden="true"></i> Dr. Reid &middot; Otology
+                        </button>
+                        <button type="button" class="doc-select-pill" data-doc-name="Dr. Elena Vance" aria-pressed="false">
+                            <i class="fa-solid fa-ear-listen" aria-hidden="true"></i> Dr. Vance &middot; Audiology
+                        </button>
+                        <button type="button" class="doc-select-pill" data-doc-name="Dr. Priya Nair" aria-pressed="false">
+                            <i class="fa-solid fa-head-side-mask" aria-hidden="true"></i> Dr. Nair &middot; Sinus
+                        </button>
+                        <button type="button" class="doc-select-pill" data-doc-name="Dr. Hannah Brooks" aria-pressed="false">
+                            <i class="fa-solid fa-child" aria-hidden="true"></i> Dr. Brooks &middot; Pediatric
+                        </button>
+                        <button type="button" class="doc-select-pill" data-doc-name="Dr. David Kim" aria-pressed="false">
+                            <i class="fa-solid fa-lungs" aria-hidden="true"></i> Dr. Kim &middot; Allergy
+                        </button>
+                        <button type="button" class="doc-select-pill" data-doc-name="Dr. Amara Okafor" aria-pressed="false">
+                            <i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> Dr. Okafor &middot; Voice
+                        </button>
+                    </div>
+
+                    <div class="doc-cta-actions">
+                        <a href="book-visit.html" class="btn btn-primary btn-lg" id="doc-cta-book">
+                            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                            <span id="doc-cta-label">Book an Appointment</span>
+                        </a>
+                        <a href="tel:+15550194820" class="btn btn-secondary btn-lg">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <span>Call (555) 019-4820</span>
+                        </a>
+                    </div>
+
+                    <div class="doc-cta-meta">
+                        <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 40–50 Min First Consultation</span>
+                        <span><i class="fa-solid fa-wave-square" aria-hidden="true"></i> On-Site Soundproof Booths</span>
+                        <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> No Outside Referral Required</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -353,5 +555,27 @@
 
     <div id="footer-placeholder"></div>
     <script src="components.js"></script>
+    <script>
+        (function () {
+            const pills = document.querySelectorAll('.doc-select-pill[data-doc-name]');
+            const ctaLbl = document.getElementById('doc-cta-label');
+            pills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const wasActive = pill.classList.contains('active');
+                    pills.forEach(p => {
+                        p.classList.remove('active');
+                        p.setAttribute('aria-pressed', 'false');
+                    });
+                    if (!wasActive) {
+                        pill.classList.add('active');
+                        pill.setAttribute('aria-pressed', 'true');
+                        if (ctaLbl) ctaLbl.textContent = 'Book with ' + pill.getAttribute('data-doc-name');
+                    } else if (ctaLbl) {
+                        ctaLbl.textContent = 'Book an Appointment';
+                    }
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

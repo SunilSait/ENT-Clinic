@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-label="Patient breathing effortlessly after gentle balloon sinuplasty">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FBFE"/>
+      <stop offset="55%" stop-color="#EFF6FC"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.15" fill="#0284C7" opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="480" fill="url(#bg)"/>
+  <rect width="720" height="480" fill="url(#dots)"/>
+  <rect x="14" y="14" width="692" height="452" rx="16" fill="none" stroke="#0284C7" stroke-opacity="0.20" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <g transform="translate(360,185)">
+    <g transform="translate(0,-12)">
+      <circle cx="0" cy="0" r="72" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.22" stroke-width="2"/>
+      <circle cx="0" cy="0" r="56" fill="#EFF6FC"/>
+      <path d="M-34 -10 C-14 -10 -12 -28 8 -28 C18 -28 24 -20 20 -12 C16 -4 6 -6 6 -12" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-34 10 C-14 10 -12 28 8 28 C18 28 24 20 20 12 C16 4 6 6 6 12" fill="none" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M-40 0 H24" stroke="#0369A1" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M16 -7 L25 0 L16 7" fill="none" stroke="#0369A1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="38" cy="-38" r="13" fill="#10B981"/>
+      <path d="M32 -38 L36 -34 L44 -43" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <text x="360" y="335" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="600" font-size="22" fill="#0F172A">Clear Nasal Breathing</text>
+  <rect x="220.0" y="351" width="280" height="28" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="360" y="370" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="13" fill="#0369A1">No-Packing Sinus Recovery</text>
+</svg>

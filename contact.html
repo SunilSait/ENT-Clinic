@@ -10,13 +10,12 @@
         /* ─── CONTACT & APPOINTMENTS PAGE (7 SECTIONS) ────────── */
         .cnt-hero {
             position: relative;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(2, 132, 199, 0.78)),
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.64), rgba(2, 132, 199, 0.38)),
                         url('assets/images/ent-clinic-lounge.jpg') center/cover no-repeat;
             color: #F8FAFC;
             text-align: center;
         }
         .cnt-hero h1, .cnt-hero p { color: #F8FAFC; }
-        .cnt-hero .section-label { color: #38BDF8; }
 
         .cnt-card { text-align: center; padding: 30px 24px; }
         .cnt-icon {
@@ -31,7 +30,15 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 14px;
+            transition: transform var(--transition-base), background var(--transition-base), color var(--transition-base), border-color var(--transition-base);
         }
+        .cnt-card:hover .cnt-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.08);
+        }
+        html.dark .cnt-card:hover .cnt-icon { color: #060B14; }
 
         /* Appointment Form Split */
         .appt-split {
@@ -46,14 +53,71 @@
             border-radius: var(--radius-xl);
             padding: 36px 32px;
             box-shadow: var(--shadow-md);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base);
         }
+        .appt-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); }
         .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .appt-aside {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
         .appt-aside img {
             width: 100%;
-            aspect-ratio: 4 / 5;
+            aspect-ratio: 5 / 4;
             object-fit: cover;
             border-radius: var(--radius-xl);
             border: 1px solid var(--border-card);
+            transition: transform 0.55s var(--ease), box-shadow var(--transition-base);
+        }
+        .appt-aside img:hover { transform: scale(1.02); box-shadow: var(--shadow-lg); }
+        .appt-info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 24px 24px;
+            box-shadow: var(--shadow-md);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base);
+        }
+        .appt-info-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); }
+        .appt-info-card h3 {
+            font-size: 1.08rem;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+        }
+        .appt-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .appt-info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .appt-info-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .appt-info-list strong {
+            display: block;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            margin-bottom: 2px;
         }
         .appt-status {
             display: none;
@@ -74,7 +138,9 @@
             overflow: hidden;
             border: 1px solid var(--border-card);
             box-shadow: var(--shadow-md);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base);
         }
+        .map-container:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); }
         .map-container iframe {
             width: 100%;
             height: 410px;
@@ -112,6 +178,8 @@
             border-bottom: 1px solid var(--border-light);
             font-size: 0.94rem;
         }
+        .hours-table tbody tr { transition: background var(--transition-fast); }
+        .hours-table tbody tr:hover:not(.is-today) { background: var(--bg-section-alt); }
         [dir="rtl"] .hours-table th,
         [dir="rtl"] .hours-table td { text-align: right; }
         .hours-table th {
@@ -128,17 +196,82 @@
 
         @media (max-width: 1024px) {
             .appt-split { grid-template-columns: 1fr; }
+            .wing-card .card-img { height: 270px; }
         }
         @media (max-width: 768px) {
+            .wing-card .card-img { height: 360px; }
             .form-row-2 { grid-template-columns: 1fr; }
             .cnt-card { padding: 24px 20px; }
             .appt-card { padding: 26px 20px; }
+            .appt-info-card { padding: 22px 20px; }
             .map-info-bar { padding: 18px 20px; }
+            .map-container iframe { height: 280px; }
+            .hours-box { border-radius: var(--radius-lg); }
+        }
+        @media (max-width: 640px) {
+            .hours-box { overflow-x: visible; }
+            .hours-table,
+            .hours-table tbody,
+            .hours-table tr,
+            .hours-table td {
+                display: block;
+                width: 100%;
+                min-width: 0;
+            }
+            .hours-table thead { display: none; }
+            .hours-table tbody tr {
+                padding: 14px 16px;
+                border-bottom: 1px solid var(--border-light);
+            }
+            .hours-table tbody tr:last-child { border-bottom: none; }
+            .hours-table td {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 4px 0;
+                border-bottom: none;
+                text-align: right;
+                font-size: 0.88rem;
+            }
+            .hours-table td:first-child {
+                display: block;
+                font-family: var(--font-heading);
+                font-weight: 600;
+                font-size: 0.98rem;
+                color: var(--text-primary);
+                text-align: left;
+                padding-bottom: 6px;
+                margin-bottom: 4px;
+                border-bottom: 1px solid var(--border-light);
+            }
+            .hours-table tr.is-today td:first-child { color: var(--primary); }
+            .hours-table td::before {
+                content: attr(data-label);
+                font-family: var(--font-heading);
+                font-weight: 600;
+                font-size: 0.78rem;
+                color: var(--text-muted);
+                text-align: left;
+                flex-shrink: 0;
+            }
+            .hours-table td:first-child::before { display: none; }
+            [dir="rtl"] .hours-table td { text-align: left; }
+            [dir="rtl"] .hours-table td:first-child,
+            [dir="rtl"] .hours-table td::before { text-align: right; }
+        }
+        @media (max-width: 480px) {
+            .wing-card .card-img { height: 240px; }
+            .map-container iframe { height: 240px; }
+            .map-info-bar .btn { width: 100%; }
         }
         @media (max-width: 360px) {
+            .wing-card .card-img { height: 220px; }
             .cnt-card { padding: 20px 16px; }
             .appt-card { padding: 22px 16px; }
+            .appt-info-card { padding: 18px 16px; }
             .map-info-bar { padding: 16px; }
+            .hours-table tbody tr { padding: 12px 14px; }
         }
     </style>
 </head>
@@ -149,10 +282,10 @@
         <!-- 1. CONTACT HERO -->
         <section class="cnt-hero">
             <div class="container">
-                <div class="fade-up" style="max-width:700px;margin:0 auto;">
+                <div class="inner-hero-content fade-up">
                     <span class="section-label" style="justify-content:center;">APPOINTMENTS &amp; RECEPTION</span>
-                    <h1 style="margin-bottom:14px;">Schedule Your ENT Consultation</h1>
-                    <p style="font-size:1.08rem;">
+                    <h1>Schedule Your ENT Consultation</h1>
+                    <p class="inner-hero-desc">
                         Book ear, hearing, sinus, or tonsil evaluations online, call our triage desk for urgent care, or view our clinic parking and hours.
                     </p>
                 </div>
@@ -260,6 +393,34 @@
 
                     <div class="appt-aside slide-right">
                         <img src="assets/images/placeholders/contact-triage-nurse.svg" alt="ENT Clinic care coordinator assisting patient at intake desk">
+
+                        <div class="appt-info-card">
+                            <span class="badge" style="margin-bottom:10px;">Coordinator Assurance</span>
+                            <h3>Same-Day Intake &amp; Visit Preparation</h3>
+                            <ul class="appt-info-list">
+                                <li>
+                                    <span class="appt-info-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+                                    <div>
+                                        <strong>15-Minute Callback Window</strong>
+                                        Coordinators confirm exact exam and soundproof booth times promptly during clinic hours.
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="appt-info-icon"><i class="fa-solid fa-ear-listen" aria-hidden="true"></i></span>
+                                    <div>
+                                        <strong>Diagnostic Readiness</strong>
+                                        Bring prior hearing charts or list recent nasal/throat medications so testing starts smoothly.
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="appt-info-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                                    <div>
+                                        <strong>Transparent Insurance Check</strong>
+                                        We verify PPO/Medicare coverage or share direct self-pay bundle pricing before arrival.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -313,13 +474,13 @@
                             </tr>
                         </thead>
                         <tbody id="ent-hours-body">
-                            <tr data-day="1"><td>Monday</td><td>8:00 AM – 6:00 PM</td><td>8:30 AM – 5:30 PM</td><td>Full Diagnostics &amp; Triage</td></tr>
-                            <tr data-day="2"><td>Tuesday</td><td>8:00 AM – 6:00 PM</td><td>8:30 AM – 5:30 PM</td><td>Pediatric &amp; Sinus Clinics</td></tr>
-                            <tr data-day="3"><td>Wednesday</td><td>8:00 AM – 6:00 PM</td><td>8:30 AM – 5:30 PM</td><td>Balloon &amp; Allergy Clinic</td></tr>
-                            <tr data-day="4"><td>Thursday</td><td>8:00 AM – 6:30 PM</td><td>8:30 AM – 6:00 PM</td><td>Extended Evening Hearing</td></tr>
-                            <tr data-day="5"><td>Friday</td><td>8:00 AM – 5:00 PM</td><td>8:30 AM – 4:30 PM</td><td>Pre-Weekend Triage</td></tr>
-                            <tr data-day="6"><td>Saturday</td><td>9:00 AM – 2:00 PM</td><td>9:00 AM – 1:30 PM</td><td>Pediatric &amp; Walk-In Slots</td></tr>
-                            <tr data-day="0"><td>Sunday</td><td>Closed</td><td>Closed</td><td>On-Call Surgical Coverage</td></tr>
+                            <tr data-day="1"><td>Monday</td><td data-label="ENT Consultations"><span dir="ltr">8:00 AM – 6:00 PM</span></td><td data-label="Hearing Booths"><span dir="ltr">8:30 AM – 5:30 PM</span></td><td data-label="Notes">Full Diagnostics &amp; Triage</td></tr>
+                            <tr data-day="2"><td>Tuesday</td><td data-label="ENT Consultations"><span dir="ltr">8:00 AM – 6:00 PM</span></td><td data-label="Hearing Booths"><span dir="ltr">8:30 AM – 5:30 PM</span></td><td data-label="Notes">Pediatric &amp; Sinus Clinics</td></tr>
+                            <tr data-day="3"><td>Wednesday</td><td data-label="ENT Consultations"><span dir="ltr">8:00 AM – 6:00 PM</span></td><td data-label="Hearing Booths"><span dir="ltr">8:30 AM – 5:30 PM</span></td><td data-label="Notes">Balloon &amp; Allergy Clinic</td></tr>
+                            <tr data-day="4"><td>Thursday</td><td data-label="ENT Consultations"><span dir="ltr">8:00 AM – 6:30 PM</span></td><td data-label="Hearing Booths"><span dir="ltr">8:30 AM – 6:00 PM</span></td><td data-label="Notes">Extended Evening Hearing</td></tr>
+                            <tr data-day="5"><td>Friday</td><td data-label="ENT Consultations"><span dir="ltr">8:00 AM – 5:00 PM</span></td><td data-label="Hearing Booths"><span dir="ltr">8:30 AM – 4:30 PM</span></td><td data-label="Notes">Pre-Weekend Triage</td></tr>
+                            <tr data-day="6"><td>Saturday</td><td data-label="ENT Consultations"><span dir="ltr">9:00 AM – 2:00 PM</span></td><td data-label="Hearing Booths"><span dir="ltr">9:00 AM – 1:30 PM</span></td><td data-label="Notes">Pediatric &amp; Walk-In Slots</td></tr>
+                            <tr data-day="0"><td>Sunday</td><td data-label="ENT Consultations">Closed</td><td data-label="Hearing Booths">Closed</td><td data-label="Notes">On-Call Surgical Coverage</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -336,7 +497,7 @@
                 </div>
 
                 <div class="grid-3 stagger">
-                    <article class="card fade-up">
+                    <article class="card wing-card fade-up">
                         <img src="assets/images/placeholders/contact-wing-audiology.svg" alt="Soundproof Audiology Wing inside ENT Clinic" class="card-img">
                         <div class="card-body">
                             <span class="badge" style="margin-bottom:8px;">Wing A</span>
@@ -345,7 +506,7 @@
                         </div>
                     </article>
 
-                    <article class="card fade-up">
+                    <article class="card wing-card fade-up">
                         <img src="assets/images/placeholders/contact-wing-sinus.svg" alt="Outpatient Sinus and Endoscopy Wing" class="card-img">
                         <div class="card-body">
                             <span class="badge" style="margin-bottom:8px;">Wing B</span>
@@ -354,7 +515,7 @@
                         </div>
                     </article>
 
-                    <article class="card fade-up">
+                    <article class="card wing-card fade-up">
                         <img src="assets/images/placeholders/contact-wing-pediatric.svg" alt="Child-friendly Pediatric ENT Annex" class="card-img">
                         <div class="card-body">
                             <span class="badge" style="margin-bottom:8px;">Wing C</span>
@@ -375,8 +536,8 @@
                     <p class="section-desc">Quick answers about insurance acceptance, referrals, and parking validation.</p>
                 </div>
 
-                <div class="faq-list">
-                    <div class="faq-item active">
+                <div class="faq-list stagger">
+                    <div class="faq-item active fade-up">
                         <button class="faq-question" type="button" aria-expanded="true">
                             <span>What should I bring to my first ENT Clinic visit?</span>
                             <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
@@ -386,7 +547,7 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item fade-up">
                         <button class="faq-question" type="button" aria-expanded="false">
                             <span>How soon are appointment requests confirmed?</span>
                             <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
@@ -396,7 +557,7 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item fade-up">
                         <button class="faq-question" type="button" aria-expanded="false">
                             <span>Is wheelchair access and ground-level parking available?</span>
                             <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>

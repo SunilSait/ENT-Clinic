@@ -9,11 +9,21 @@
     <style>
         /* ─── HOME 1 (CLASSIC CLINICAL EDITION) ─────────────────── */
         .h1-hero {
+            position: relative;
             padding: 64px 0 76px;
             background: linear-gradient(160deg, var(--bg-main) 0%, var(--bg-section-alt) 100%);
             border-bottom: 1px solid var(--border-card);
             overflow: hidden;
         }
+        .h1-hero .container { position: relative; z-index: 1; }
+        .h1-hero-photo {
+            transition: transform 0.6s var(--ease), box-shadow var(--transition-base);
+        }
+        .h1-hero-media:hover .h1-hero-photo { transform: scale(1.02); }
+        .h1-hero-float {
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+        }
+        .h1-hero-media:hover .h1-hero-float { transform: translateY(-3px); }
         .h1-hero-grid {
             display: grid;
             grid-template-columns: 1.08fr 0.92fr;
@@ -61,19 +71,151 @@
         .h1-hero-media {
             position: relative;
         }
-        .h1-hero-photo {
-            width: 100%;
+        .hero-deck {
+            position: relative;
             aspect-ratio: 4 / 3;
-            object-fit: cover;
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--border-card);
-            box-shadow: var(--shadow-xl);
+            margin: 18px 24px 0 0;
+            perspective: 1100px;
+            cursor: pointer;
+            user-select: none;
         }
+        [dir="rtl"] .hero-deck { margin: 18px 0 0 24px; }
+
+        .deck-card {
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--border-card);
+            background: var(--secondary);
+            box-shadow: var(--shadow-xl);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s var(--ease), filter 0.45s var(--ease), border-color var(--transition-fast);
+            transform-origin: center bottom;
+            will-change: transform, opacity;
+        }
+        .deck-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+        .deck-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.32) 0%, rgba(15, 23, 42, 0) 35%, rgba(15, 23, 42, 0.38) 100%);
+            pointer-events: none;
+        }
+
+        .deck-card.is-front {
+            z-index: 3;
+            opacity: 1;
+            transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+            border-color: rgba(56, 189, 248, 0.38);
+        }
+        .deck-card.is-mid {
+            z-index: 2;
+            opacity: 0.92;
+            filter: brightness(0.84);
+            transform: translate3d(13px, -11px, 0) rotate(2.6deg) scale(0.97);
+        }
+        .deck-card.is-back {
+            z-index: 1;
+            opacity: 0.78;
+            filter: brightness(0.7);
+            transform: translate3d(24px, -20px, 0) rotate(5deg) scale(0.94);
+        }
+        .deck-card.is-leaving {
+            z-index: 4;
+            opacity: 0;
+            transform: translate3d(-44px, 14px, 0) rotate(-6deg) scale(0.92);
+        }
+
+        /* Hover Fan-Out Motion */
+        .hero-deck:hover .deck-card.is-front {
+            transform: translate3d(-4px, -4px, 0) rotate(-1deg) scale(1.01);
+            border-color: var(--primary-light);
+            box-shadow: 0 26px 52px -10px rgba(2, 132, 199, 0.3);
+        }
+        .hero-deck:hover .deck-card.is-mid {
+            transform: translate3d(18px, -14px, 0) rotate(3.8deg) scale(0.98);
+        }
+        .hero-deck:hover .deck-card.is-back {
+            transform: translate3d(32px, -24px, 0) rotate(6.8deg) scale(0.95);
+        }
+        [dir="rtl"] .deck-card.is-mid { transform: translate3d(-13px, -11px, 0) rotate(-2.6deg) scale(0.97); }
+        [dir="rtl"] .deck-card.is-back { transform: translate3d(-24px, -20px, 0) rotate(-5deg) scale(0.94); }
+        [dir="rtl"] .deck-card.is-leaving { transform: translate3d(44px, 14px, 0) rotate(6deg) scale(0.92); }
+        [dir="rtl"] .hero-deck:hover .deck-card.is-front {
+            transform: translate3d(4px, -4px, 0) rotate(1deg) scale(1.01);
+            border-color: var(--primary-light);
+            box-shadow: 0 26px 52px -10px rgba(2, 132, 199, 0.3);
+        }
+        [dir="rtl"] .hero-deck:hover .deck-card.is-mid { transform: translate3d(-18px, -14px, 0) rotate(-3.8deg) scale(0.98); }
+        [dir="rtl"] .hero-deck:hover .deck-card.is-back { transform: translate3d(-32px, -24px, 0) rotate(-6.8deg) scale(0.95); }
+
+        .deck-top-bar {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            right: 14px;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .deck-card:not(.is-front) .deck-top-bar { opacity: 0; }
+        .deck-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            background: rgba(15, 23, 42, 0.74);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #F8FAFC;
+            font-family: var(--font-heading);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+        .deck-next-btn {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            background: rgba(15, 23, 42, 0.74);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #38BDF8;
+            font-family: var(--font-heading);
+            font-size: 0.72rem;
+            font-weight: 600;
+            transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+        }
+        .deck-next-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.04);
+        }
+        [dir="rtl"] .deck-next-btn i { transform: scaleX(-1); }
+
         .h1-hero-float {
+            position: relative;
+            z-index: 5;
             position: absolute;
             bottom: -18px;
-            left: 20px;
-            right: 20px;
+            left: 16px;
+            right: 40px;
             background: var(--bg-glass);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -85,7 +227,15 @@
             justify-content: space-between;
             gap: 12px;
             box-shadow: var(--shadow-lg);
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
         }
+        [dir="rtl"] .h1-hero-float { left: 40px; right: 16px; }
+        .h1-hero-media:hover .h1-hero-float {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+        .h1-hero-float-stat { transition: opacity 0.22s var(--ease); }
+        .h1-hero-float-stat.is-switching { opacity: 0.35; }
         .h1-hero-float-stat strong {
             display: block;
             font-family: var(--font-heading);
@@ -122,6 +272,8 @@
             background: var(--primary);
             border-color: var(--primary);
             color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
         }
         html.dark .finder-tab.active,
         html.dark .finder-tab:hover { color: #060B14; }
@@ -135,15 +287,29 @@
             box-shadow: var(--shadow-card);
             grid-template-columns: 0.95fr 1.05fr;
             gap: 32px;
-            align-items: center;
+            align-items: stretch;
+            transition: box-shadow var(--transition-base), border-color var(--transition-base);
         }
-        .finder-panel.active { display: grid; }
+        .finder-panel > div {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .finder-panel:hover { border-color: var(--primary); box-shadow: var(--shadow-card-hover); }
+        .finder-panel.active {
+            display: grid;
+            animation: panelReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+        }
         .finder-panel-img {
             width: 100%;
-            aspect-ratio: 16 / 11;
+            height: 100%;
+            min-height: 360px;
             object-fit: cover;
             border-radius: var(--radius-lg);
+            transition: transform 0.55s var(--ease);
         }
+        .finder-panel:hover .finder-panel-img { transform: scale(1.025); }
         .finder-list {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -162,6 +328,7 @@
         /* ─── 3. CORE DEPARTMENTS (4-COL GRID) ──────────────────── */
         .dept-card { display: flex; flex-direction: column; height: 100%; }
         .dept-card .card-body { display: flex; flex-direction: column; flex: 1; }
+        .dept-card .badge { align-self: flex-start; margin-bottom: 10px; }
         .dept-card .card-text { flex: 1; margin-bottom: 18px; }
         .dept-link {
             display: inline-flex;
@@ -171,22 +338,30 @@
             font-weight: 600;
             font-size: 0.9rem;
             color: var(--primary);
+            transition: gap var(--transition-fast), color var(--transition-fast);
         }
+        .dept-card:hover .dept-link { gap: 10px; }
 
         /* ─── 4. CLINICAL PHILOSOPHY & COUNTERS ─────────────────── */
         .about-split {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 44px;
-            align-items: center;
+            align-items: stretch;
+        }
+        .about-split > .slide-left {
+            display: flex;
         }
         .about-photo {
             width: 100%;
-            aspect-ratio: 5 / 4;
+            height: 100%;
+            min-height: 520px;
             object-fit: cover;
             border-radius: var(--radius-xl);
             border: 1px solid var(--border-card);
+            transition: transform 0.55s var(--ease), box-shadow var(--transition-base);
         }
+        .about-photo:hover { transform: scale(1.02); box-shadow: var(--shadow-lg); }
         .stats-grid-2x2 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -198,6 +373,12 @@
             border: 1px solid var(--border-card);
             border-radius: var(--radius-md);
             padding: 18px;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+        .stat-box:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
         }
         .stat-val {
             font-family: var(--font-heading);
@@ -228,7 +409,18 @@
             display: grid;
             grid-template-columns: 1fr 1.05fr;
             gap: 40px;
-            align-items: center;
+            align-items: stretch;
+        }
+        .tech-grid > .scale-in {
+            display: flex;
+        }
+        .tech-photo {
+            width: 100%;
+            height: 100%;
+            min-height: 430px;
+            object-fit: cover;
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
         .tech-item {
             background: rgba(255, 255, 255, 0.05);
@@ -239,6 +431,12 @@
             display: flex;
             gap: 14px;
             align-items: flex-start;
+            transition: transform var(--transition-base), background var(--transition-base), border-color var(--transition-base);
+        }
+        .tech-item:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(56, 189, 248, 0.45);
         }
         .tech-icon-box {
             width: 42px;
@@ -252,6 +450,12 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            transition: transform var(--transition-base), background var(--transition-base), border-color var(--transition-base);
+        }
+        .tech-item:hover .tech-icon-box {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.08);
         }
 
         /* ─── 6. TREATMENT PATHWAY (4-STEP TIMELINE) ────────────── */
@@ -267,6 +471,12 @@
             padding: 24px 20px;
             text-align: center;
             position: relative;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+        .pathway-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
         }
         .pathway-num {
             width: 42px;
@@ -280,7 +490,14 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 14px;
+            transition: background var(--transition-base), color var(--transition-base), transform var(--transition-base);
         }
+        .pathway-card:hover .pathway-num {
+            background: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.08);
+        }
+        html.dark .pathway-card:hover .pathway-num { color: #060B14; }
 
         /* ─── 7. DOCTORS SPOTLIGHT ──────────────────────────────── */
         .doc-preview-card { text-align: center; display: flex; flex-direction: column; height: 100%; }
@@ -288,78 +505,383 @@
         .doc-preview-card .card-body { display: flex; flex-direction: column; flex: 1; align-items: center; }
         .doc-preview-card .card-text { flex: 1; margin-bottom: 16px; }
 
-        /* ─── 8. URGENT CARE BANNER ─────────────────────────────── */
-        .urgent-banner {
-            background: linear-gradient(125deg, var(--primary-dark), var(--secondary));
+        /* ─── 8. URGENT CARE BANNER (FINAL SPLIT CTA) ─────────────── */
+        .urgent-shell {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.16) 0%, transparent 55%),
+                linear-gradient(135deg, #071121 0%, #0F172A 100%);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: var(--radius-xl);
+            padding: 44px 42px;
+            color: #F8FAFC;
+            box-shadow: var(--shadow-xl);
+        }
+        .urgent-shell::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+        .urgent-shell-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 36px;
+            align-items: center;
+        }
+        .urgent-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #38BDF8;
+            font-family: var(--font-heading);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .urgent-kicker i { color: #F8FAFC; }
+        .urgent-shell h2 {
+            color: #F8FAFC;
+            font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+            margin-bottom: 12px;
+        }
+        .urgent-shell p {
+            color: #CBD5E1;
+            max-width: 540px;
+            margin-bottom: 24px;
+        }
+        .urgent-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .urgent-call-btn {
+            color: #F8FAFC;
+            border-color: rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .urgent-call-btn:hover {
+            border-color: #38BDF8;
+            background: rgba(56, 189, 248, 0.14);
             color: #FFFFFF;
-            padding: 58px 0;
-            text-align: center;
         }
-        .urgent-banner h2,
-        .urgent-banner p { color: #FFFFFF; }
-        .urgent-banner p { opacity: 0.9; max-width: 620px; margin: 0 auto 26px; }
-        .urgent-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
-        .urgent-btn-light {
-            background: #FFFFFF;
-            color: var(--secondary);
-            border-color: #FFFFFF;
+        .urgent-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
-        .urgent-btn-light:hover {
-            background: #F1F5F9;
-            color: var(--secondary);
+        .urgent-stat-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: transform var(--transition-base), border-color var(--transition-base), background var(--transition-base);
+        }
+        .urgent-stat-row:hover {
+            transform: translateX(4px);
+            border-color: rgba(56, 189, 248, 0.45);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        [dir="rtl"] .urgent-stat-row:hover { transform: translateX(-4px); }
+        .urgent-row-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #F8FAFC;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .urgent-stat-row strong {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #F8FAFC;
+        }
+        .urgent-stat-row > div span {
+            display: block;
+            font-size: 0.85rem;
+            color: #CBD5E1;
         }
 
-        /* ─── 10. NEWSLETTER / PRE-VISIT PREP CTA ──────────────── */
-        .prep-cta-card {
+        /* ─── 7B. ROUTINE VS PRIORITY ENT TRIAGE GUIDE ──────────── */
+        .triage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .triage-card {
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-md);
+            border-radius: var(--radius-xl);
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .triage-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .triage-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: var(--radius-full);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+            transition: transform var(--transition-base), background var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+        }
+        .triage-card:hover .triage-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.06);
+        }
+        html.dark .triage-card:hover .triage-icon { color: #060B14; }
+        .triage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 16px 0 24px;
+            flex: 1;
+        }
+        .triage-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+        }
+        .triage-list i {
+            color: var(--text-primary);
+            margin-top: 4px;
+            font-size: 0.88rem;
+            flex-shrink: 0;
+        }
+        .triage-card .btn {
+            align-self: center;
+            min-width: 240px;
+        }
+
+        /* ─── 9B. INSURANCE & TRANSPARENT BILLING ───────────────── */
+        .coverage-card {
             background: var(--bg-card);
             border: 1px solid var(--border-card);
-            border-radius: var(--radius-xl);
-            padding: 46px 32px;
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
             text-align: center;
-            max-width: 820px;
-            margin: 0 auto;
-            box-shadow: var(--shadow-md);
-        }
-        .prep-form {
             display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .coverage-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-full);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            font-size: 1.15rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            transition: transform var(--transition-base), background var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+        }
+        .coverage-card:hover .coverage-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.08);
+        }
+        html.dark .coverage-card:hover .coverage-icon { color: #060B14; }
+        .coverage-card p { flex: 1; font-size: 0.94rem; }
+        .insurer-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 10px;
-            max-width: 480px;
-            margin: 24px auto 0;
+            margin-top: 28px;
+        }
+        .insurer-chip {
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            font-family: var(--font-heading);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: border-color var(--transition-fast), color var(--transition-fast);
+        }
+        .insurer-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
         }
 
         @media (max-width: 1024px) {
-            .h1-hero-grid,
-            .finder-panel,
-            .about-split,
-            .tech-grid { grid-template-columns: 1fr; }
-            .pathway-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 768px) {
-            .h1-hero { padding: 40px 0 54px; text-align: center; }
+            .h1-hero { text-align: center; }
             .h1-hero-desc { margin-left: auto; margin-right: auto; }
             .h1-hero-ctas,
             .h1-hero-trust { justify-content: center; }
-            .h1-hero-float { position: static; margin-top: 14px; padding: 14px 20px; }
-            .finder-panel { padding: 24px 20px; }
-            .prep-cta-card { padding: 34px 20px; }
+            .h1-hero-media { max-width: 600px; width: 100%; margin: 0 auto; }
+            .h1-hero-grid,
+            .triage-grid,
+            .urgent-shell-grid { grid-template-columns: 1fr; }
+            .urgent-shell {
+                padding: 36px 28px;
+                text-align: center;
+            }
+            .urgent-shell p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .urgent-actions { justify-content: center; }
+            .urgent-panel {
+                max-width: 560px;
+                width: 100%;
+                margin: 0 auto;
+            }
+            .urgent-stat-row { text-align: left; }
+            [dir="rtl"] .urgent-stat-row { text-align: right; }
+            .triage-card {
+                max-width: 600px;
+                width: 100%;
+                margin: 0 auto;
+                text-align: center;
+            }
+            .triage-head {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .triage-card p {
+                max-width: 500px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .triage-list {
+                width: fit-content;
+                max-width: 100%;
+                margin: 16px auto 24px;
+                text-align: left;
+            }
+            [dir="rtl"] .triage-list { text-align: right; }
+            .finder-panel { padding: 24px; gap: 24px; grid-template-columns: 0.9fr 1.1fr; }
+            .finder-list { gap: 8px 12px; }
+            .about-split { gap: 28px; grid-template-columns: 0.92fr 1.08fr; }
+            .about-photo { min-height: 0; height: 100%; }
+            .tech-grid { gap: 28px; }
+            .urgent-shell-grid { gap: 28px; }
+            .dept-card .card-img { height: 270px; object-position: center 35%; }
+            .pathway-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .h1-hero { padding: 40px 0 54px; }
+            .hero-deck { margin: 14px 16px 0 0; }
+            [dir="rtl"] .hero-deck { margin: 14px 0 0 16px; }
+            .deck-card.is-mid { transform: translate3d(9px, -8px, 0) rotate(2deg) scale(0.97); }
+            .deck-card.is-back { transform: translate3d(16px, -14px, 0) rotate(3.6deg) scale(0.94); }
+            [dir="rtl"] .deck-card.is-mid { transform: translate3d(-9px, -8px, 0) rotate(-2deg) scale(0.97); }
+            [dir="rtl"] .deck-card.is-back { transform: translate3d(-16px, -14px, 0) rotate(-3.6deg) scale(0.94); }
+            .h1-hero-float { position: static; margin-top: 14px; padding: 14px 20px; left: auto; right: auto; }
+            .finder-panel,
+            .about-split,
+            .tech-grid { grid-template-columns: 1fr; }
             .finder-panel,
             .about-split,
             .tech-grid { text-align: center; }
+            .finder-panel { padding: 24px 20px; }
+            .triage-card { padding: 24px 20px; }
+            .coverage-card { padding: 24px 20px; }
+            .urgent-shell { padding: 32px 22px; }
             .finder-panel .btn,
             .about-split .btn { margin: 0 auto; }
-            .tech-item { text-align: start; }
-            .finder-list { grid-template-columns: 1fr; text-align: start; }
+            .tech-item,
+            .finder-list { text-align: left; }
+            [dir="rtl"] .tech-item,
+            [dir="rtl"] .finder-list { text-align: right; }
+            .about-photo { height: auto; min-height: 0; max-width: 440px; margin: 0 auto; aspect-ratio: 600 / 620; }
+            .finder-panel > div { align-items: center; }
+            .dept-card .card-body { text-align: center; align-items: center; }
+            .dept-card .badge { align-self: center; }
+            .dept-card .card-img { height: 360px; }
+            .dept-card .card-text { max-width: 500px; margin-left: auto; margin-right: auto; }
+            .dept-link { justify-content: center; }
+            .doc-preview-card { max-width: 400px; width: 100%; margin: 0 auto; }
+            .doc-preview-card .card-img { height: 320px; }
+            .doc-preview-card .card-body { padding: 28px 24px; }
+            .finder-panel-img { height: auto; min-height: 0; aspect-ratio: 16 / 11; }
+            .tech-photo { height: auto; min-height: 0; max-width: 480px; margin: 0 auto; aspect-ratio: 1 / 1; }
+            .finder-list {
+                grid-template-columns: 1fr;
+                width: fit-content;
+                max-width: 100%;
+                margin: 18px auto 24px;
+            }
             .pathway-grid { grid-template-columns: 1fr; }
-            .prep-form { flex-direction: column; }
-            .prep-form .btn { width: 100%; }
+        }
+        @media (max-width: 480px) {
+            .h1-hero-pill {
+                font-size: 0.68rem;
+                letter-spacing: 0.55px;
+                padding: 6px 12px;
+                gap: 7px;
+                line-height: 1.35;
+                justify-content: center;
+            }
+            .h1-hero-ctas .btn,
+            .finder-panel .btn,
+            .about-split .btn,
+            .triage-card .btn,
+            .urgent-actions .btn { width: 100%; }
+            .doc-preview-card .card-img { height: 295px; }
+            .dept-card .card-img { height: 240px; }
+            .stats-grid-2x2 { grid-template-columns: 1fr; }
         }
         @media (max-width: 360px) {
-            .stats-grid-2x2 { grid-template-columns: 1fr; }
             .h1-hero-float { flex-direction: column; text-align: center; padding: 14px 16px; }
+            .hero-deck { margin: 12px 12px 0 0; }
+            [dir="rtl"] .hero-deck { margin: 12px 0 0 12px; }
+            .deck-badge, .deck-next-btn { font-size: 0.66rem; padding: 4px 9px; }
             .finder-panel { padding: 20px 16px; }
+            .triage-card { padding: 20px 16px; }
+            .coverage-card { padding: 20px 16px; }
             .pathway-card { padding: 20px 16px; }
             .tech-item { padding: 16px; }
-            .prep-cta-card { padding: 28px 16px; }
+            .urgent-shell { padding: 24px 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .deck-card, .h1-hero-float { transition: none !important; }
         }
     </style>
 </head>
@@ -369,6 +891,7 @@
     <main>
         <!-- 1. HERO SECTION -->
         <section class="h1-hero">
+            <div class="hero-orb" style="top:-90px;right:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(2,132,199,0.12),transparent 70%);"></div>
             <div class="container">
                 <div class="h1-hero-grid">
                     <div class="fade-up">
@@ -381,7 +904,7 @@
                             Comprehensive diagnostics and gentle treatments for hearing loss, chronic sinus congestion, tonsil inflammation, and voice disorders—delivered under one roof.
                         </p>
                         <div class="h1-hero-ctas">
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-lg">Book Appointment</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-lg">Book Appointment</a>
                             <a href="services.html" class="btn btn-secondary btn-lg">Explore Services</a>
                         </div>
                         <div class="h1-hero-trust">
@@ -400,16 +923,41 @@
                         </div>
                     </div>
 
-                    <div class="h1-hero-media scale-in">
-                        <img src="assets/images/ent-hero-clinic.jpg" alt="Modern ENT Clinic examination suite with diagnostic otoscope stand" class="h1-hero-photo">
+                    <div class="h1-hero-media scale-in" id="ent-hero-stage">
+                        <div class="hero-deck" id="hero-deck" aria-label="ENT Clinic Interactive Suite Deck">
+                            <article class="deck-card is-front" data-val="30 Min" data-lbl="Full Audiometry Test">
+                                <img src="assets/images/ent-hero-clinic.jpg" alt="Modern ENT Clinic examination suite with diagnostic otoscope stand">
+                                <div class="deck-top-bar">
+                                    <span class="deck-badge">01 / 03 &bull; Exam Suite</span>
+                                    <span class="deck-next-btn">Next Suite <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                                </div>
+                            </article>
+
+                            <article class="deck-card is-mid" data-val="15 Min" data-lbl="Soundproof Booth Check">
+                                <img src="assets/images/ent-hearing-test.jpg" alt="Soundproof clinical audiometry hearing booth">
+                                <div class="deck-top-bar">
+                                    <span class="deck-badge">02 / 03 &bull; Hearing Booth</span>
+                                    <span class="deck-next-btn">Next Suite <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                                </div>
+                            </article>
+
+                            <article class="deck-card is-back" data-val="< 5 Min" data-lbl="4K Nasal Endoscopy">
+                                <img src="assets/images/ent-sinus-care.jpg" alt="Endoscopic sinus and nasal airway evaluation unit">
+                                <div class="deck-top-bar">
+                                    <span class="deck-badge">03 / 03 &bull; Sinus Care</span>
+                                    <span class="deck-next-btn">Next Suite <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                                </div>
+                            </article>
+                        </div>
+
                         <div class="h1-hero-float">
                             <div class="h1-hero-float-stat">
                                 <strong>4.9 / 5.0</strong>
                                 <span>Patient Care Rating</span>
                             </div>
-                            <div class="h1-hero-float-stat">
-                                <strong>30 Min</strong>
-                                <span>Full Audiometry Test</span>
+                            <div class="h1-hero-float-stat" id="hero-deck-stat">
+                                <strong id="hero-deck-val">30 Min</strong>
+                                <span id="hero-deck-lbl">Full Audiometry Test</span>
                             </div>
                             <div class="h1-hero-float-stat">
                                 <strong>Mon–Sat</strong>
@@ -430,13 +978,13 @@
                     <p class="section-desc">Select an anatomical area below to review common symptoms we evaluate and diagnostic steps available on your first visit.</p>
                 </div>
 
-                <div class="finder-tabs" role="tablist" aria-label="ENT Care Categories">
+                <div class="finder-tabs fade-up" role="tablist" aria-label="ENT Care Categories">
                     <button type="button" class="finder-tab active" data-care-tab="ear" role="tab" aria-selected="true">Ear &amp; Hearing</button>
                     <button type="button" class="finder-tab" data-care-tab="nose" role="tab" aria-selected="false">Nose &amp; Sinuses</button>
                     <button type="button" class="finder-tab" data-care-tab="throat" role="tab" aria-selected="false">Throat &amp; Tonsils</button>
                 </div>
 
-                <div class="finder-panel active" data-care-panel="ear">
+                <div class="finder-panel active fade-up" data-care-panel="ear">
                     <img src="assets/images/ent-hearing-test.jpg" alt="Soundproof clinical audiometry booth hearing evaluation" class="finder-panel-img">
                     <div>
                         <span class="badge">OTOLOGY &amp; AUDIOLOGY</span>
@@ -499,7 +1047,7 @@
                     <article class="card dept-card fade-up">
                         <img src="assets/images/placeholders/home1-dept-audiology.svg" alt="Soundproof hearing assessment room" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Audiology</span>
+                            <span class="badge">Audiology</span>
                             <h3 class="card-title">Hearing Tests</h3>
                             <p class="card-text">Pure-tone audiometry, tympanometry, and personalized digital hearing aid trials.</p>
                             <a href="services.html" class="dept-link">Explore Hearing Care &rarr;</a>
@@ -509,7 +1057,7 @@
                     <article class="card dept-card fade-up">
                         <img src="assets/images/ent-sinus-care.jpg" alt="Sinus endoscopy monitor examination" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Rhinology</span>
+                            <span class="badge">Rhinology</span>
                             <h3 class="card-title">Sinus Care</h3>
                             <p class="card-text">Endoscopic sinus relief, balloon sinuplasty, allergy testing, and nasal breathing repair.</p>
                             <a href="services.html" class="dept-link">Explore Sinus Care &rarr;</a>
@@ -519,7 +1067,7 @@
                     <article class="card dept-card fade-up">
                         <img src="assets/images/ent-tonsil-care.jpg" alt="Gentle throat and tonsil clinical check" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Laryngology</span>
+                            <span class="badge">Laryngology</span>
                             <h3 class="card-title">Tonsil Treatment</h3>
                             <p class="card-text">Targeted antibiotic stewardship, sleep airway grading, and gentle coblation tonsil care.</p>
                             <a href="services.html" class="dept-link">Explore Tonsil Care &rarr;</a>
@@ -529,7 +1077,7 @@
                     <article class="card dept-card fade-up">
                         <img src="assets/images/img/ent-pediatric-care.jpg" alt="Pediatric ENT doctor checking child ear calmly" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Pediatrics</span>
+                            <span class="badge">Pediatrics</span>
                             <h3 class="card-title">Children's ENT</h3>
                             <p class="card-text">Calm, child-friendly ear tube care, pediatric hearing checks, and adenoid evaluations.</p>
                             <a href="services.html" class="dept-link">Explore Pediatric ENT &rarr;</a>
@@ -554,20 +1102,20 @@
                             ENT Clinic unites otologists, rhinologists, audiologists, and pediatric throat specialists so patients never bounce between disconnected labs and surgical offices.
                         </p>
 
-                        <div class="stats-grid-2x2">
-                            <div class="stat-box">
+                        <div class="stats-grid-2x2 stagger">
+                            <div class="stat-box fade-up">
                                 <div class="stat-val" data-count="18" data-suffix="+">18+</div>
                                 <div class="stat-lbl">Years Clinical Experience</div>
                             </div>
-                            <div class="stat-box">
+                            <div class="stat-box fade-up">
                                 <div class="stat-val" data-count="25000" data-suffix="+">25,000+</div>
                                 <div class="stat-lbl">Patients Treated</div>
                             </div>
-                            <div class="stat-box">
+                            <div class="stat-box fade-up">
                                 <div class="stat-val" data-count="98" data-suffix="%">98%</div>
                                 <div class="stat-lbl">Same-Day Diagnosis Rate</div>
                             </div>
-                            <div class="stat-box">
+                            <div class="stat-box fade-up">
                                 <div class="stat-val" data-count="4">4</div>
                                 <div class="stat-lbl">Acoustic Sound Booths</div>
                             </div>
@@ -583,46 +1131,40 @@
         <section class="section tech-band">
             <div class="container">
                 <div class="tech-grid">
-                    <div class="fade-up">
-                        <span class="section-label">DIAGNOSTIC PRECISION</span>
-                        <h2 class="section-title">Clear Visual Answers On Your First Appointment</h2>
-                        <p style="margin-bottom:24px;">
-                            High-definition imaging and calibrated acoustic suites let you see what your specialist sees—removing guesswork from sinus, ear, and vocal cord care.
-                        </p>
-
-                        <div class="tech-item">
-                            <div class="tech-icon-box">
-                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <h4 style="margin-bottom:4px;">4K Flexible Nasal Endoscopy</h4>
-                                <p style="font-size:0.92rem;">Ultra-thin topical-numbed scopes reveal sinus ostia clearly in under five minutes.</p>
-                            </div>
+                    <div>
+                        <div class="fade-up">
+                            <span class="section-label">DIAGNOSTIC PRECISION</span>
+                            <h2 class="section-title">Clear Visual Answers On Your First Appointment</h2>
+                            <p style="margin-bottom:24px;">
+                                High-definition imaging and calibrated acoustic suites let you see what your specialist sees—removing guesswork from sinus, ear, and vocal cord care.
+                            </p>
                         </div>
 
-                        <div class="tech-item">
-                            <div class="tech-icon-box">
-                                <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
+                        <div class="stagger">
+                            <div class="tech-item fade-up">
+                                <div class="tech-icon-box">
+                                    <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h4 style="margin-bottom:4px;">ISO-Certified Audiometry Suites</h4>
+                                    <p style="font-size:0.92rem;">Double-walled acoustic booths measure air, bone, and speech thresholds down to 250 Hz.</p>
+                                </div>
                             </div>
-                            <div>
-                                <h4 style="margin-bottom:4px;">ISO-Certified Audiometry Suites</h4>
-                                <p style="font-size:0.92rem;">Double-walled acoustic booths measure air, bone, and speech thresholds down to 250 Hz.</p>
-                            </div>
-                        </div>
 
-                        <div class="tech-item" style="margin-bottom:0;">
-                            <div class="tech-icon-box">
-                                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <h4 style="margin-bottom:4px;">Gentle Coblation Throat Care</h4>
-                                <p style="font-size:0.92rem;">Low-temperature radiofrequency preserves surrounding mucosa for smoother tonsil recovery.</p>
+                            <div class="tech-item fade-up" style="margin-bottom:0;">
+                                <div class="tech-icon-box">
+                                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h4 style="margin-bottom:4px;">Gentle Coblation Throat Care</h4>
+                                    <p style="font-size:0.92rem;">Low-temperature radiofrequency preserves surrounding mucosa for smoother tonsil recovery.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="scale-in">
-                        <img src="assets/images/placeholders/home1-tech-endoscopy.svg" alt="High-definition ENT endoscopic imaging display" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-xl);border:1px solid rgba(255,255,255,0.14);">
+                        <img src="assets/images/placeholders/home1-tech-endoscopy.svg" alt="High-definition ENT endoscopic imaging display" class="tech-photo hover-zoom">
                     </div>
                 </div>
             </div>
@@ -634,7 +1176,6 @@
                 <div class="section-header-center fade-up">
                     <span class="section-label">HOW VISITS WORK</span>
                     <h2 class="section-title">Streamlined Path From Assessment to Relief</h2>
-                    <p class="section-desc">Every visit follows a transparent four-step clinical workflow designed around patient comfort and clarity.</p>
                 </div>
 
                 <div class="pathway-grid stagger">
@@ -677,7 +1218,7 @@
                         <div class="card-body">
                             <span class="badge" style="margin-bottom:10px;">Otology &amp; Hearing</span>
                             <h3 class="card-title">Dr. Samuel Reid, MD</h3>
-                            <p class="card-text">Specializes in adult hearing restoration, middle ear microsurgery, and chronic dizziness disorders.</p>
+                            <p class="card-text">Specializes in adult hearing restoration, middle ear care, and vertigo relief.</p>
                             <a href="doctors.html" class="btn btn-secondary btn-sm">View Profile</a>
                         </div>
                     </article>
@@ -687,7 +1228,7 @@
                         <div class="card-body">
                             <span class="badge" style="margin-bottom:10px;">Sinus &amp; Allergy</span>
                             <h3 class="card-title">Dr. Priya Nair, MD</h3>
-                            <p class="card-text">Focuses on office balloon sinuplasty, nasal polyp care, and targeted allergy desensitization.</p>
+                            <p class="card-text">Focuses on balloon sinuplasty, nasal polyp relief, and targeted allergy care.</p>
                             <a href="doctors.html" class="btn btn-secondary btn-sm">View Profile</a>
                         </div>
                     </article>
@@ -697,37 +1238,69 @@
                         <div class="card-body">
                             <span class="badge" style="margin-bottom:10px;">Throat &amp; Pediatric</span>
                             <h3 class="card-title">Dr. Hannah Brooks, MD</h3>
-                            <p class="card-text">Dedicated to pediatric tonsil &amp; adenoid management, airway evaluations, and voice health.</p>
+                            <p class="card-text">Dedicated to pediatric tonsil care, gentle airway checks, and voice health.</p>
                             <a href="doctors.html" class="btn btn-secondary btn-sm">View Profile</a>
                         </div>
                     </article>
                 </div>
 
-                <div style="text-align:center;margin-top:36px;">
+                <div class="fade-up" style="text-align:center;margin-top:36px;">
                     <a href="doctors.html" class="btn btn-primary btn-lg">Meet All ENT Specialists</a>
                 </div>
             </div>
         </section>
 
-        <!-- 8. SAME-DAY CONSULTATION BANNER -->
-        <section class="urgent-banner">
+        <!-- NEW SECTION 1: WHEN TO VISIT AN ENT -->
+        <section class="section">
             <div class="container">
-                <div class="fade-up">
-                    <span class="badge" style="background:rgba(255,255,255,0.16);color:#FFFFFF;margin-bottom:16px;">URGENT ENT SLOTS AVAILABLE</span>
-                    <h2 style="margin-bottom:14px;">Sudden Hearing Drop, Earache, or Acute Sinusitis?</h2>
-                    <p>
-                        We reserve daily triage slots Monday through Saturday for acute ear infections, sudden hearing changes, nosebleeds, and painful tonsillitis.
-                    </p>
-                    <div class="urgent-actions">
-                        <a href="contact.html#appointment-form" class="btn urgent-btn-light btn-lg">Request Same-Day Visit</a>
-                        <a href="tel:+15550194820" class="btn btn-secondary btn-lg" style="color:#FFFFFF;border-color:rgba(255,255,255,0.4);">Call (555) 019-4820</a>
-                    </div>
+                <div class="section-header-center fade-up">
+                    <span class="section-label">SYMPTOM TRIAGE GUIDE</span>
+                    <h2 class="section-title">When to Schedule Routine Care vs. Same-Day Triage</h2>
+                    <p class="section-desc">Know whether your ear, sinus, or throat concern fits a standard evaluation or our priority daily walk-in schedule.</p>
+                </div>
+
+                <div class="triage-grid stagger">
+                    <article class="triage-card hover-lift fade-up">
+                        <div class="triage-head">
+                            <span class="triage-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="badge" style="margin-bottom:4px;">Standard Visit</span>
+                                <h3>Routine Outpatient Evaluation</h3>
+                            </div>
+                        </div>
+                        <p>Recommended for gradual symptoms, annual hearing baselines, and ongoing sinus or allergy management.</p>
+                        <ul class="triage-list">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Gradual muffled speech or asking others to repeat</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Seasonal post-nasal drip, dust allergies, or mild congestion</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Recurrent enlarged pediatric tonsils or night snoring</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Routine earwax buildup or hearing aid checkups</li>
+                        </ul>
+                        <a href="book-visit.html" class="btn btn-primary">Schedule Standard Visit</a>
+                    </article>
+
+                    <article class="triage-card is-priority hover-lift fade-up">
+                        <div class="triage-head">
+                            <span class="triage-icon"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="badge" style="margin-bottom:4px;">Priority Window</span>
+                                <h3>Same-Day ENT Assessment</h3>
+                            </div>
+                        </div>
+                        <p>Prompt assessment inside our daily reserved triage slots helps protect inner-ear hearing and ease acute pain.</p>
+                        <ul class="triage-list">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Sudden single-ear hearing drop over 24–72 hours</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Sharp ear canal pain, fluid drainage, or spinning vertigo</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Severe acute sinus facial pressure with high fever</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Persistent hoarseness lasting beyond two weeks</li>
+                        </ul>
+                        <a href="book-visit.html" class="btn btn-primary">Request Priority Slot</a>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- 9. PATIENT STORIES SLIDER -->
-        <section class="section">
+        <section class="section section-alt">
             <div class="container">
                 <div class="section-header-center fade-up">
                     <span class="section-label">PATIENT EXPERIENCES</span>
@@ -746,7 +1319,7 @@
                             <p class="testimonial-quote">"After years of asking family to repeat themselves, the 30-minute booth test pinpointed my high-frequency loss right away. My new fitting feels invisible and crisp."</p>
                             <div class="testimonial-author">
                                 <img src="assets/images/placeholders/home1-patient-1.svg" alt="Arthur Jenkins" class="testimonial-avatar">
-                                <div style="text-align:start;">
+                                <div>
                                     <strong style="display:block;font-size:0.96rem;">Arthur Jenkins</strong>
                                     <span style="font-size:0.84rem;color:var(--text-muted);">Audiology &amp; Hearing Fitting</span>
                                 </div>
@@ -758,7 +1331,7 @@
                             <p class="testimonial-quote">"Three winters of recurring sinus headaches ended within days of my office balloon sinuplasty. Dr. Nair explained every endoscopic image before starting."</p>
                             <div class="testimonial-author">
                                 <img src="assets/images/placeholders/home1-patient-2.svg" alt="Maya Patel" class="testimonial-avatar">
-                                <div style="text-align:start;">
+                                <div>
                                     <strong style="display:block;font-size:0.96rem;">Maya Patel</strong>
                                     <span style="font-size:0.84rem;color:var(--text-muted);">Sinus Care Patient</span>
                                 </div>
@@ -770,7 +1343,7 @@
                             <p class="testimonial-quote">"Our six-year-old was terrified of doctors, yet Dr. Brooks made the throat and ear exam feel gentle and calm. Sleeping through the night again changed everything."</p>
                             <div class="testimonial-author">
                                 <img src="assets/images/placeholders/home1-patient-3.svg" alt="Daniel &amp; Clara Ortiz" class="testimonial-avatar">
-                                <div style="text-align:start;">
+                                <div>
                                     <strong style="display:block;font-size:0.96rem;">Daniel &amp; Clara Ortiz</strong>
                                     <span style="font-size:0.84rem;color:var(--text-muted);">Pediatric Tonsil &amp; Adenoid Care</span>
                                 </div>
@@ -791,22 +1364,139 @@
             </div>
         </section>
 
-        <!-- 10. PATIENT CARE GUIDE & NEWSLETTER CTA -->
+        <!-- NEW SECTION 2: INSURANCE & TRANSPARENT BILLING -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">BILLING &amp; COVERAGE</span>
+                    <h2 class="section-title">Insurance Accepted &amp; Clear Visit Pricing</h2>
+                    <p class="section-desc">Verify coverage or choose straightforward self-pay diagnostic bundles with zero surprise facility fees.</p>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <article class="coverage-card hover-lift fade-up">
+                        <span class="coverage-icon"><i class="fa-solid fa-file-shield" aria-hidden="true"></i></span>
+                        <h3 class="card-title">Major PPO &amp; Medicare</h3>
+                        <p>We verify benefits prior to check-in across major national insurers—most PPO plans require no outside referral for an ENT consult.</p>
+                    </article>
+
+                    <article class="coverage-card hover-lift fade-up">
+                        <span class="coverage-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span>
+                        <h3 class="card-title">Self-Pay Diagnostic Bundles</h3>
+                        <p>Direct-pay packages start at $95 for baseline booth screening, $165 for a complete ENT exam, and $240 for nasal endoscopy.</p>
+                    </article>
+
+                    <article class="coverage-card hover-lift fade-up">
+                        <span class="coverage-icon"><i class="fa-regular fa-credit-card" aria-hidden="true"></i></span>
+                        <h3 class="card-title">HSA, FSA &amp; Itemized Receipts</h3>
+                        <p>Use pre-tax health savings cards directly at reception and receive coded digital statements for hearing aids and allergy care.</p>
+                    </article>
+                </div>
+
+                <div class="insurer-strip fade-up">
+                    <span class="insurer-chip">Medicare Part B</span>
+                    <span class="insurer-chip">BlueCross BlueShield</span>
+                    <span class="insurer-chip">Aetna &amp; Cigna</span>
+                    <span class="insurer-chip">UnitedHealthcare</span>
+                    <span class="insurer-chip">Direct HSA / FSA</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION 3: FIRST-VISIT ANSWERS FAQ -->
         <section class="section section-alt">
             <div class="container">
-                <div class="prep-cta-card fade-up">
-                    <span class="section-label" style="justify-content:center;">STAY INFORMED</span>
-                    <h2 class="section-title">Seasonal ENT Health Alerts &amp; Visit Guides</h2>
-                    <p class="section-desc">
-                        Receive concise physician-reviewed advisories on allergy surges, ear safety, and clinic news—or proceed directly to schedule an in-clinic appointment.
-                    </p>
-                    <form class="prep-form" id="home1-prep-form">
-                        <input type="email" class="form-input" placeholder="Enter your email address" aria-label="Email address" required>
-                        <button type="submit" class="btn btn-primary">Subscribe</button>
-                    </form>
-                    <p id="home1-prep-status" style="display:none;margin-top:12px;color:var(--primary);font-weight:500;font-size:0.9rem;">
-                        Subscribed! You will receive our monthly ENT clinic health briefing.
-                    </p>
+                <div class="section-header-center fade-up">
+                    <span class="section-label">FIRST-VISIT ESSENTIALS</span>
+                    <h2 class="section-title">Quick Answers Before You Arrive</h2>
+                    <p class="section-desc">Practical guidance about referrals, pediatric visits, and what happens during your first appointment.</p>
+                </div>
+
+                <div class="faq-list stagger">
+                    <div class="faq-item active fade-up">
+                        <button class="faq-question" type="button" aria-expanded="true">
+                            <span>Do I need a primary care referral to book an ENT visit?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Most patients self-refer directly online or by phone. Only specific HMO plans require an authorization form from your primary clinic.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item fade-up">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>What ages do your pediatric ENT specialists treat?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We welcome infants, toddlers, school-age children, and teens in calm child-friendly suites tailored for gentle ear and throat exams.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item fade-up">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Are hearing tests done on the same day as my consultation?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes. Four soundproof booths sit directly beside our exam rooms, so audiometry and tympanometry usually happen during the same appointment.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item fade-up">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>How long should I plan for a first ENT consultation?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Most new patient evaluations—including booth testing or nasal video otoscopy—finish within 40 to 50 minutes total.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL SECTION: REDESIGNED SAME-DAY URGENT ENT CTA -->
+        <section class="section" aria-label="Urgent ENT Consultation Slots">
+            <div class="container">
+                <div class="urgent-shell fade-up">
+                    <div class="urgent-shell-grid">
+                        <div>
+                            <span class="urgent-kicker"><i class="fa-solid fa-bolt" aria-hidden="true"></i> URGENT ENT SLOTS AVAILABLE</span>
+                            <h2>Sudden Hearing Drop, Earache, or Acute Sinusitis?</h2>
+                            <p>
+                                We reserve daily triage slots Monday through Saturday for acute ear infections, sudden hearing changes, nosebleeds, and painful tonsillitis.
+                            </p>
+                            <div class="urgent-actions">
+                                <a href="book-visit.html" class="btn btn-primary btn-lg">Request Same-Day Visit</a>
+                                <a href="tel:+15550194820" class="btn btn-secondary btn-lg urgent-call-btn"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call (555) 019-4820</a>
+                            </div>
+                        </div>
+
+                        <div class="urgent-panel stagger">
+                            <div class="urgent-stat-row fade-up">
+                                <span class="urgent-row-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+                                <div>
+                                    <strong>Same-Day Walk-In Desk</strong>
+                                    <span>Mon–Sat &middot; 08:30 AM – 06:30 PM</span>
+                                </div>
+                            </div>
+                            <div class="urgent-stat-row fade-up">
+                                <span class="urgent-row-icon"><i class="fa-solid fa-ear-listen" aria-hidden="true"></i></span>
+                                <div>
+                                    <strong>72-Hour Hearing Window</strong>
+                                    <span>Priority booth testing for sudden drop</span>
+                                </div>
+                            </div>
+                            <div class="urgent-stat-row fade-up">
+                                <span class="urgent-row-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+                                <div>
+                                    <strong>Direct Specialist Triage</strong>
+                                    <span>15-minute median wait before exam</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -832,14 +1522,73 @@
                 });
             });
 
-            const prepForm = document.getElementById('home1-prep-form');
-            const prepStatus = document.getElementById('home1-prep-status');
-            if (prepForm && prepStatus) {
-                prepForm.addEventListener('submit', e => {
-                    e.preventDefault();
-                    prepStatus.style.display = 'block';
-                    prepForm.reset();
+            /* Interactive 3D Fanned ENT Clinic Suite Card Deck */
+            const deck = document.getElementById('hero-deck');
+            const deckStat = document.getElementById('hero-deck-stat');
+            const deckVal = document.getElementById('hero-deck-val');
+            const deckLbl = document.getElementById('hero-deck-lbl');
+            if (deck) {
+                const cards = Array.from(deck.querySelectorAll('.deck-card'));
+                let orderIdx = 0;
+                let busy = false;
+                let autoDeckTimer = null;
+
+                function applyDeckClasses() {
+                    const n = cards.length;
+                    cards.forEach((card, i) => {
+                        card.classList.remove('is-front', 'is-mid', 'is-back', 'is-leaving');
+                        const pos = (i - orderIdx + n) % n;
+                        if (pos === 0) card.classList.add('is-front');
+                        else if (pos === 1) card.classList.add('is-mid');
+                        else card.classList.add('is-back');
+                    });
+                    const activeCard = cards[orderIdx];
+                    if (deckStat && deckVal && deckLbl && activeCard) {
+                        deckStat.classList.add('is-switching');
+                        setTimeout(() => {
+                            deckVal.textContent = activeCard.getAttribute('data-val') || '';
+                            deckLbl.textContent = activeCard.getAttribute('data-lbl') || '';
+                            deckStat.classList.remove('is-switching');
+                        }, 140);
+                    }
+                }
+
+                function cycleDeck() {
+                    if (busy) return;
+                    busy = true;
+                    const frontCard = cards[orderIdx];
+                    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (!reduceMotion && frontCard) {
+                        frontCard.classList.add('is-leaving');
+                        setTimeout(() => {
+                            orderIdx = (orderIdx + 1) % cards.length;
+                            applyDeckClasses();
+                            busy = false;
+                        }, 240);
+                    } else {
+                        orderIdx = (orderIdx + 1) % cards.length;
+                        applyDeckClasses();
+                        busy = false;
+                    }
+                }
+
+                function startAutoDeck() {
+                    stopAutoDeck();
+                    autoDeckTimer = setInterval(cycleDeck, 5000);
+                }
+                function stopAutoDeck() {
+                    if (autoDeckTimer) { clearInterval(autoDeckTimer); autoDeckTimer = null; }
+                }
+
+                deck.addEventListener('click', () => {
+                    cycleDeck();
+                    startAutoDeck();
                 });
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden) stopAutoDeck();
+                    else startAutoDeck();
+                });
+                startAutoDeck();
             }
         })();
     </script>

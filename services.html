@@ -10,14 +10,12 @@
         /* ─── SERVICES PAGE (7 DISTINCT SECTIONS) ──────────────── */
         .svc-hero {
             position: relative;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(2, 132, 199, 0.78)),
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.64), rgba(2, 132, 199, 0.38)),
                         url('assets/images/banner/ent-banner-services.jpg') center/cover no-repeat;
             color: #F8FAFC;
             text-align: center;
         }
         .svc-hero h1, .svc-hero p { color: #F8FAFC; }
-        .svc-hero .section-label { color: #38BDF8; }
-        .svc-hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
         /* 2. Filter Bar */
         .filter-bar {
@@ -43,6 +41,8 @@
             background: var(--primary);
             border-color: var(--primary);
             color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
         }
         html.dark .filter-tab.active,
         html.dark .filter-tab:hover { color: #060B14; }
@@ -50,6 +50,7 @@
         /* 3. Services Cards */
         .svc-card { display: flex; flex-direction: column; height: 100%; }
         .svc-card .card-body { display: flex; flex-direction: column; flex: 1; }
+        .svc-card .badge { align-self: flex-start; margin-bottom: 10px; }
         .svc-card .card-text { flex: 1; margin-bottom: 16px; }
         .svc-meta {
             display: flex;
@@ -71,8 +72,17 @@
             display: grid;
             grid-template-columns: 1fr 1.08fr;
             box-shadow: var(--shadow-md);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base);
         }
-        .deep-dive-card img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+        .deep-dive-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); }
+        .deep-dive-card img {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            object-fit: cover;
+            transition: transform 0.55s var(--ease);
+        }
+        .deep-dive-card:hover img { transform: scale(1.03); }
         .deep-dive-body { padding: 38px 34px; }
         .check-grid {
             display: grid;
@@ -101,6 +111,7 @@
             box-shadow: var(--shadow-lg);
         }
         .plan-card .card-body { display: flex; flex-direction: column; flex: 1; padding: 30px 24px; }
+        .plan-card .badge { align-self: flex-start; }
         .plan-price {
             font-family: var(--font-heading);
             font-size: 2.1rem;
@@ -131,6 +142,12 @@
             border-radius: var(--radius-lg);
             padding: 24px;
             text-align: center;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+        .prep-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
         }
         .prep-icon {
             width: 48px;
@@ -144,19 +161,206 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 14px;
+            transition: transform var(--transition-base), background var(--transition-base), color var(--transition-base), border-color var(--transition-base);
         }
+        .prep-card:hover .prep-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.08);
+        }
+        html.dark .prep-card:hover .prep-icon { color: #060B14; }
+
+        /* 9. Guided Clinical Pathway CTA Banner */
+        .svc-cta-banner {
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1.5px solid rgba(2, 132, 199, 0.28);
+            border-radius: var(--radius-xl);
+            padding: 40px 38px 30px;
+            box-shadow: var(--shadow-lg);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base);
+        }
+        html.dark .svc-cta-banner {
+            border-color: rgba(56, 189, 248, 0.34);
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.96) 0%, #0F172A 100%);
+        }
+        .svc-cta-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0284C7 0%, #38BDF8 55%, #0EA5E9 100%);
+        }
+        .svc-cta-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 28px;
+            padding-bottom: 26px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .svc-cta-copy { max-width: 610px; }
+        .svc-cta-copy h2 {
+            font-size: clamp(1.5rem, 2.7vw, 2rem);
+            margin-bottom: 10px;
+        }
+        .svc-cta-actions {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .svc-cta-actions .btn { white-space: nowrap; }
+        .svc-cta-paths {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 24px 0 22px;
+        }
+        .svc-cta-path {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 18px 20px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+        }
+        .svc-cta-path:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+        .svc-cta-path-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .svc-cta-path-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
+        .svc-cta-path strong {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .svc-cta-path p {
+            flex: 1;
+            font-size: 0.87rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        .svc-cta-path-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        [dir="rtl"] .svc-cta-path-link i { transform: scaleX(-1); }
+        .svc-cta-foot {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px 24px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-light);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+        .svc-cta-foot span,
+        .svc-cta-foot a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+        .svc-cta-foot a:hover { color: var(--primary); }
+        .svc-cta-foot i { color: var(--text-primary); font-size: 0.88rem; }
 
         @media (max-width: 1024px) {
-            .deep-dive-card { grid-template-columns: 1fr; }
+            .svc-card .card-img { height: 270px; }
+            .svc-cta-banner { padding: 34px 26px 26px; }
+            .svc-cta-head {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+            .svc-cta-copy { margin: 0 auto; }
+            .svc-cta-foot { justify-content: center; }
+            .deep-dive-card { grid-template-columns: 1fr 1fr; }
+            .deep-dive-card img { min-height: 320px; }
+            .deep-dive-body { padding: 30px 26px; }
+            .check-grid { gap: 10px 14px; }
+            .check-grid li { font-size: 0.88rem; }
+        }
+        @media (max-width: 900px) and (min-width: 769px) {
+            .check-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
-            .check-grid { grid-template-columns: 1fr; text-align: start; }
+            .svc-card .card-img { height: 360px; }
+            .svc-card .card-body { text-align: center; align-items: center; }
+            .svc-card .badge { align-self: center; }
+            .svc-card .card-text { max-width: 500px; margin-left: auto; margin-right: auto; }
+            .svc-meta { width: 100%; justify-content: center; flex-wrap: wrap; gap: 6px 20px; }
+            .svc-cta-banner { padding: 28px 20px 24px; }
+            .svc-cta-actions { justify-content: center; flex-wrap: wrap; }
+            .svc-cta-paths { grid-template-columns: 1fr; }
+            .svc-cta-path { text-align: center; align-items: center; }
+            .svc-cta-path-top { justify-content: center; }
+            .deep-dive-card { grid-template-columns: 1fr; }
+            .deep-dive-card img { min-height: 0; height: 340px; }
             .deep-dive-body { padding: 26px 20px; text-align: center; }
-            .plan-card .card-body { padding: 24px 20px; }
+            .check-grid {
+                grid-template-columns: 1fr;
+                width: fit-content;
+                max-width: 100%;
+                margin: 20px auto 26px;
+                text-align: left;
+            }
+            [dir="rtl"] .check-grid { text-align: right; }
+            .plan-card .card-body { padding: 24px 20px; text-align: center; align-items: center; }
+            .plan-card .badge { align-self: center; }
+            .plan-list {
+                width: fit-content;
+                max-width: 100%;
+                margin: 18px auto 24px;
+                text-align: left;
+            }
+            [dir="rtl"] .plan-list { text-align: right; }
             .prep-card { padding: 20px; }
             .deep-dive-body .btn { width: 100%; }
         }
+        @media (max-width: 480px) {
+            .svc-card .card-img { height: 240px; }
+            .deep-dive-card img { height: 220px; }
+            .svc-cta-actions { width: 100%; }
+            .svc-cta-actions .btn { width: 100%; white-space: normal; }
+            .svc-cta-foot { font-size: 0.81rem; gap: 8px 16px; }
+        }
         @media (max-width: 360px) {
+            .svc-card .card-img { height: 220px; }
+            .svc-cta-banner { padding: 22px 16px 20px; }
             .deep-dive-body { padding: 22px 16px; }
             .plan-card .card-body { padding: 20px 16px; }
             .prep-card { padding: 16px; }
@@ -170,16 +374,12 @@
         <!-- 1. SERVICES HERO -->
         <section class="svc-hero">
             <div class="container">
-                <div class="fade-up" style="max-width:740px;margin:0 auto;">
+                <div class="inner-hero-content fade-up">
                     <span class="section-label" style="justify-content:center;">SPECIALIST ENT CARE</span>
-                    <h1 style="margin-bottom:14px;">Hearing Tests, Sinus Care &amp; Tonsil Treatment</h1>
-                    <p style="font-size:1.08rem;">
+                    <h1>Hearing Tests, Sinus Care &amp; Tonsil Treatment</h1>
+                    <p class="inner-hero-desc">
                         Every evaluation is performed inside calm, dedicated suites equipped with diagnostic audiology booths, 4K endoscopy, and gentle coblation instruments.
                     </p>
-                    <div class="svc-hero-actions">
-                        <a href="#services-catalog" class="btn btn-primary btn-lg">Browse All Services</a>
-                        <a href="#care-packages" class="btn btn-secondary btn-lg" style="color:#F8FAFC;border-color:rgba(255,255,255,0.35);">View Screening Plans</a>
-                    </div>
                 </div>
             </div>
         </section>
@@ -205,11 +405,11 @@
                     <article class="card svc-card fade-up" data-filter-item="services" data-category="hearing">
                         <img src="assets/images/placeholders/svc-puretone-audiometry.svg" alt="Pure-tone clinical audiometry hearing booth test" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Hearing Tests</span>
+                            <span class="badge">Hearing Tests</span>
                             <h3 class="card-title">Comprehensive Audiometry</h3>
-                            <p class="card-text">Double-walled soundproof booth evaluation measuring air conduction, bone conduction, and speech clarity thresholds.</p>
+                            <p class="card-text">Double-walled booth checks for air conduction, bone thresholds, and speech clarity.</p>
                             <div class="svc-meta"><span>30 Min &bull; Non-Invasive</span><span>All Ages</span></div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Hearing Test</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Book Hearing Test</a>
                         </div>
                     </article>
 
@@ -217,11 +417,11 @@
                     <article class="card svc-card fade-up" data-filter-item="services" data-category="hearing">
                         <img src="assets/images/placeholders/svc-microsuction.svg" alt="Binocular ear microsuction cleaning procedure" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Ear Care</span>
+                            <span class="badge">Ear Care</span>
                             <h3 class="card-title">Ear Microsuction &amp; Wax Care</h3>
-                            <p class="card-text">Gentle water-free removal under illuminated binocular magnification—ideal for sensitive ear canals.</p>
+                            <p class="card-text">Gentle water-free wax removal using illuminated lenses for sensitive ear canals.</p>
                             <div class="svc-meta"><span>20 Min &bull; Pain-Free</span><span>Same-Day</span></div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Microsuction</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Book Microsuction</a>
                         </div>
                     </article>
 
@@ -229,11 +429,11 @@
                     <article class="card svc-card fade-up" data-filter-item="services" data-category="hearing">
                         <img src="assets/images/placeholders/svc-tinnitus-balance.svg" alt="Tinnitus masking and inner-ear vertigo assessment" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Hearing &amp; Balance</span>
+                            <span class="badge">Hearing &amp; Balance</span>
                             <h3 class="card-title">Tinnitus &amp; Vertigo Relief</h3>
-                            <p class="card-text">Targeted acoustic habituation therapy, tympanometry, and BPPV canalith repositioning maneuvers.</p>
+                            <p class="card-text">Targeted acoustic sound therapy, tympanometry, and gentle BPPV balance maneuvers.</p>
                             <div class="svc-meta"><span>45 Min &bull; Diagnostic</span><span>Adults</span></div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule Assessment</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Schedule Assessment</a>
                         </div>
                     </article>
 
@@ -241,11 +441,11 @@
                     <article class="card svc-card fade-up" data-filter-item="services" data-category="sinus">
                         <img src="assets/images/placeholders/svc-balloon-sinuplasty.svg" alt="Office balloon sinuplasty sinus dilation" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Sinus Care</span>
+                            <span class="badge">Sinus Care</span>
                             <h3 class="card-title">Balloon Sinuplasty</h3>
-                            <p class="card-text">Minimally invasive dilation of blocked sinus pathways under local numbing with quick 48-hour recovery.</p>
+                            <p class="card-text">Minimally invasive sinus dilation under local numbing with quick 48-hour recovery.</p>
                             <div class="svc-meta"><span>45 Min &bull; Office Care</span><span>Minimal Downtime</span></div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Sinus Consult</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Book Sinus Consult</a>
                         </div>
                     </article>
 
@@ -253,11 +453,11 @@
                     <article class="card svc-card fade-up" data-filter-item="services" data-category="sinus">
                         <img src="assets/images/placeholders/svc-nasal-endoscopy.svg" alt="4K flexible nasal endoscopy screening" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Sinus Diagnostics</span>
+                            <span class="badge">Sinus Diagnostics</span>
                             <h3 class="card-title">HD Nasal Endoscopy</h3>
-                            <p class="card-text">High-definition camera inspection of nasal passages and sinus drainage ports to detect polyps or inflammation.</p>
+                            <p class="card-text">High-definition nasal camera check of sinus passages to detect polyps or swelling.</p>
                             <div class="svc-meta"><span>15 Min &bull; Topical Spray</span><span>Immediate View</span></div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Schedule Endoscopy</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Schedule Endoscopy</a>
                         </div>
                     </article>
 
@@ -265,11 +465,11 @@
                     <article class="card svc-card fade-up" data-filter-item="services" data-category="sinus">
                         <img src="assets/images/placeholders/svc-allergy-rhinitis.svg" alt="Allergy testing and immunotherapy vials" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Allergy &amp; Breathing</span>
+                            <span class="badge">Allergy &amp; Breathing</span>
                             <h3 class="card-title">Allergic Rhinitis Therapy</h3>
-                            <p class="card-text">Targeted seasonal and dust allergen skin panels paired with needle-free sublingual allergy drops.</p>
+                            <p class="card-text">Seasonal and dust allergen skin panels paired with needle-free sublingual drops.</p>
                             <div class="svc-meta"><span>35 Min &bull; Panel Test</span><span>Adult &amp; Child</span></div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Allergy Panel</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Book Allergy Panel</a>
                         </div>
                     </article>
 
@@ -277,11 +477,11 @@
                     <article class="card svc-card fade-up" data-filter-item="services" data-category="tonsil">
                         <img src="assets/images/placeholders/svc-coblation-tonsil.svg" alt="Gentle coblation tonsil reduction care" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Tonsil Treatment</span>
+                            <span class="badge">Tonsil Treatment</span>
                             <h3 class="card-title">Coblation Tonsil Care</h3>
-                            <p class="card-text">Low-temperature plasma reduction for recurrent tonsillitis or airway enlargement, easing throat healing.</p>
+                            <p class="card-text">Low-temperature plasma reduction for recurrent tonsillitis and easier throat healing.</p>
                             <div class="svc-meta"><span>Outpatient &bull; Gentle</span><span>Pediatric &amp; Adult</span></div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Tonsil Consult</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Book Tonsil Consult</a>
                         </div>
                     </article>
 
@@ -289,11 +489,11 @@
                     <article class="card svc-card fade-up" data-filter-item="services" data-category="tonsil">
                         <img src="assets/images/placeholders/svc-pediatric-adenoid.svg" alt="Pediatric adenoid and sore throat assessment" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Pediatric Throat</span>
+                            <span class="badge">Pediatric Throat</span>
                             <h3 class="card-title">Tonsillitis &amp; Adenoid Care</h3>
-                            <p class="card-text">Evidence-based medical management, rapid strep evaluation, and airway sleep grading for children.</p>
+                            <p class="card-text">Evidence-based medical care, rapid strep checks, and airway sleep grading for kids.</p>
                             <div class="svc-meta"><span>25 Min &bull; Gentle Exam</span><span>Ages 2–17</span></div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Pediatric Visit</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Book Pediatric Visit</a>
                         </div>
                     </article>
 
@@ -301,11 +501,11 @@
                     <article class="card svc-card fade-up" data-filter-item="services" data-category="tonsil">
                         <img src="assets/images/placeholders/svc-voice-laryngoscopy.svg" alt="Vocal cord stroboscopy voice clinic" class="card-img">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Voice &amp; Airway</span>
+                            <span class="badge">Voice &amp; Airway</span>
                             <h3 class="card-title">Voice &amp; Swallowing Clinic</h3>
-                            <p class="card-text">Digital laryngeal stroboscopy for chronic hoarseness, reflux throat irritation, and vocal cord nodules.</p>
+                            <p class="card-text">Digital laryngeal stroboscopy for chronic hoarseness, reflux throat, and vocal strain.</p>
                             <div class="svc-meta"><span>40 Min &bull; HD Video</span><span>All Ages</span></div>
-                            <a href="contact.html#appointment-form" class="btn btn-primary btn-sm w-full">Book Voice Exam</a>
+                            <a href="book-visit.html" class="btn btn-primary btn-sm w-full">Book Voice Exam</a>
                         </div>
                     </article>
                 </div>
@@ -329,7 +529,7 @@
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>Speech-in-Noise Clarity Test</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>Eardrum Tympanometry</li>
                         </ul>
-                        <a href="contact.html#appointment-form" class="btn btn-primary">Schedule Hearing Evaluation</a>
+                        <a href="book-visit.html" class="btn btn-primary">Schedule Hearing Evaluation</a>
                     </div>
                 </div>
             </div>
@@ -348,48 +548,48 @@
                     <!-- Plan 1: Secondary CTA -->
                     <article class="card plan-card fade-up">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;">Hearing Focus</span>
+                            <span class="badge">Hearing Focus</span>
                             <h3 style="margin-top:12px;">Hearing Screening</h3>
                             <div class="plan-price">$95</div>
-                            <p style="font-size:0.9rem;">Baseline audiology test &amp; earwax visual inspection.</p>
+                            <p style="font-size:0.9rem;">Baseline hearing check &amp; ear canal review.</p>
                             <ul class="plan-list">
                                 <li><i class="fa-solid fa-check" aria-hidden="true"></i>30-minute pure-tone audiometry</li>
                                 <li><i class="fa-solid fa-check" aria-hidden="true"></i>Video otoscopy ear canal check</li>
                                 <li><i class="fa-solid fa-check" aria-hidden="true"></i>Printed audiogram report</li>
                             </ul>
-                            <a href="contact.html#appointment-form" class="btn btn-secondary w-full">Select Hearing Plan</a>
+                            <a href="book-visit.html" class="btn btn-secondary w-full">Select Hearing Plan</a>
                         </div>
                     </article>
 
                     <!-- Plan 2: Popular Plan — Primary CTA -->
                     <article class="card plan-card is-popular fade-up">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;">Most Popular</span>
+                            <span class="badge">Most Popular</span>
                             <h3 style="margin-top:12px;">Complete ENT Visit</h3>
                             <div class="plan-price">$165</div>
-                            <p style="font-size:0.9rem;">Full specialist exam for ear, sinus, or tonsil symptoms.</p>
+                            <p style="font-size:0.9rem;">Full specialist ear, sinus &amp; throat exam.</p>
                             <ul class="plan-list">
                                 <li><i class="fa-solid fa-check" aria-hidden="true"></i>Board-certified ENT consultation</li>
-                                <li><i class="fa-solid fa-check" aria-hidden="true"></i>Tympanometry or gentle microsuction</li>
+                                <li><i class="fa-solid fa-check" aria-hidden="true"></i>Tympanometry or gentle suction</li>
                                 <li><i class="fa-solid fa-check" aria-hidden="true"></i>Written care &amp; prescription plan</li>
                             </ul>
-                            <a href="contact.html#appointment-form" class="btn btn-primary w-full">Book Complete ENT Visit</a>
+                            <a href="book-visit.html" class="btn btn-primary w-full">Book Complete ENT Visit</a>
                         </div>
                     </article>
 
                     <!-- Plan 3: Secondary CTA -->
                     <article class="card plan-card fade-up">
                         <div class="card-body">
-                            <span class="badge" style="align-self:flex-start;">Sinus &amp; Airway</span>
-                            <h3 style="margin-top:12px;">Sinus Endoscopy Bundle</h3>
+                            <span class="badge">Sinus &amp; Airway</span>
+                            <h3 style="margin-top:12px;">Sinus Endoscopy</h3>
                             <div class="plan-price">$240</div>
-                            <p style="font-size:0.9rem;">In-depth nasal endoscopy with allergy &amp; tonsil review.</p>
+                            <p style="font-size:0.9rem;">Detailed nasal endoscopy &amp; allergy check.</p>
                             <ul class="plan-list">
                                 <li><i class="fa-solid fa-check" aria-hidden="true"></i>4K flexible nasal endoscopy</li>
                                 <li><i class="fa-solid fa-check" aria-hidden="true"></i>Targeted sinus &amp; tonsil grading</li>
                                 <li><i class="fa-solid fa-check" aria-hidden="true"></i>Personalized treatment roadmap</li>
                             </ul>
-                            <a href="contact.html#appointment-form" class="btn btn-secondary w-full">Select Sinus Bundle</a>
+                            <a href="book-visit.html" class="btn btn-secondary w-full">Select Sinus Bundle</a>
                         </div>
                     </article>
                 </div>
@@ -407,9 +607,9 @@
                             Children experience recurrent ear fluid, enlarged adenoids, and tonsillitis differently from adults. Our pediatric specialists use distraction otoscopy, play audiometry, and low-pain protocols so young patients feel safe.
                         </p>
                         <ul class="check-grid">
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Play-Based Child Hearing Checks</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Play-Based Hearing Checks</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>Ear Tube Monitoring</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Pediatric Sleep &amp; Adenoid Grading</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Pediatric Sleep &amp; Adenoids</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>Needle-Free Allergy Drops</li>
                         </ul>
                         <a href="doctors.html" class="btn btn-secondary">Meet Pediatric Specialists</a>
@@ -462,8 +662,8 @@
                     <p class="section-desc">Straightforward clinical answers regarding hearing booths, sinus care, and tonsil treatments.</p>
                 </div>
 
-                <div class="faq-list">
-                    <div class="faq-item active">
+                <div class="faq-list stagger">
+                    <div class="faq-item active fade-up">
                         <button class="faq-question" type="button" aria-expanded="true">
                             <span>Is a pure-tone hearing test uncomfortable or loud?</span>
                             <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
@@ -473,7 +673,7 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item fade-up">
                         <button class="faq-question" type="button" aria-expanded="false">
                             <span>How fast is recovery after office balloon sinuplasty?</span>
                             <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
@@ -483,7 +683,7 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item fade-up">
                         <button class="faq-question" type="button" aria-expanded="false">
                             <span>When is tonsil treatment recommended instead of watchful waiting?</span>
                             <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
@@ -493,7 +693,7 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item fade-up">
                         <button class="faq-question" type="button" aria-expanded="false">
                             <span>Do I need a referral before scheduling a sinus or ear check?</span>
                             <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
@@ -501,6 +701,69 @@
                         <div class="faq-answer">
                             <p>Patients can book directly with our clinic without a primary care referral unless required specifically by an HMO insurance plan.</p>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. SERVICES PATHWAY CTA -->
+        <section class="section" aria-label="Schedule Your ENT Service">
+            <div class="container">
+                <div class="svc-cta-banner fade-up">
+                    <div class="svc-cta-head">
+                        <div class="svc-cta-copy">
+                            <span class="section-label">DIAGNOSTIC TRIAGE DESK</span>
+                            <h2>Not Sure Which ENT Test Fits Your Symptoms?</h2>
+                            <p style="margin:0;">Match your ear, sinus, or throat concern directly to the right outpatient suite—or confirm insurance benefits before your visit.</p>
+                        </div>
+                        <div class="svc-cta-actions">
+                            <a href="book-visit.html" class="btn btn-primary btn-lg">
+                                <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                                <span>Book Diagnostic Visit</span>
+                            </a>
+                            <a href="contact.html" class="btn btn-secondary btn-lg">
+                                <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+                                <span>Ask Intake Nurse</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="svc-cta-paths stagger">
+                        <a href="book-visit.html" class="svc-cta-path fade-up">
+                            <div class="svc-cta-path-top">
+                                <span class="svc-cta-path-icon"><i class="fa-solid fa-ear-listen" aria-hidden="true"></i></span>
+                                <span class="badge">30 Min</span>
+                            </div>
+                            <strong>Hearing &amp; Vertigo Booth</strong>
+                            <p>Soundproof audiometry, earwax microsuction, and balance checks.</p>
+                            <span class="svc-cta-path-link"><span>Schedule Test</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </a>
+
+                        <a href="book-visit.html" class="svc-cta-path fade-up">
+                            <div class="svc-cta-path-top">
+                                <span class="svc-cta-path-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+                                <span class="badge">15–45 Min</span>
+                            </div>
+                            <strong>4K Sinus &amp; Allergy Care</strong>
+                            <p>Office endoscopy, allergy testing, and balloon sinus relief.</p>
+                            <span class="svc-cta-path-link"><span>Request Slot</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </a>
+
+                        <a href="#care-packages" class="svc-cta-path fade-up">
+                            <div class="svc-cta-path-top">
+                                <span class="svc-cta-path-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span>
+                                <span class="badge">From $95</span>
+                            </div>
+                            <strong>Compare Self-Pay Plans</strong>
+                            <p>Review clear diagnostic screening packages with zero surprise fees.</p>
+                            <span class="svc-cta-path-link"><span>View Packages</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </a>
+                    </div>
+
+                    <div class="svc-cta-foot">
+                        <span><i class="fa-regular fa-clock" aria-hidden="true"></i>Mon–Sat &bull; 08:30 AM – 06:30 PM</span>
+                        <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Most Major PPO Plans Require No Referral</span>
+                        <a href="tel:+15550194820"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Desk: <span dir="ltr">(555) 019-4820</span></span></a>
                     </div>
                 </div>
             </div>

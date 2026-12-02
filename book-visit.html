@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Visit — ENT Clinic | Simple Appointment Request</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── SIMPLE BOOK VISIT PAGE ────────────────────────────── */
+        .book-hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.64), rgba(2, 132, 199, 0.38)),
+                        url('assets/images/ent-hero-clinic.jpg') center/cover no-repeat;
+            color: #F8FAFC;
+            text-align: center;
+        }
+        .book-hero h1, .book-hero p { color: #F8FAFC; }
+
+        .book-info-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .book-info-pill {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            transition: transform var(--transition-base), border-color var(--transition-base);
+        }
+        .book-info-pill:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+        .book-info-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-full);
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .book-info-title {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.25;
+        }
+        .book-info-sub {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .book-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 38px 34px;
+            box-shadow: var(--shadow-md);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base);
+        }
+        .book-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .book-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .book-status {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            background: var(--primary-tint);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.94rem;
+        }
+        .book-status.visible { display: flex; }
+
+        @media (hover: none) {
+            .book-info-pill:hover { transform: none; }
+        }
+        @media (max-width: 768px) {
+            .book-info-strip,
+            .book-row-2 { grid-template-columns: 1fr; }
+            .book-info-pill {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+            .book-card { padding: 26px 20px; }
+        }
+        @media (max-width: 360px) {
+            .book-card { padding: 22px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- 1. HERO -->
+        <section class="book-hero">
+            <div class="container">
+                <div class="inner-hero-content fade-up">
+                    <span class="section-label" style="justify-content:center;">APPOINTMENT BOOKING</span>
+                    <h1>Book Your ENT Clinic Visit</h1>
+                    <p class="inner-hero-desc">
+                        Choose your service, specialist, and preferred time window below. Our patient desk confirms your slot promptly.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SIMPLE BOOKING FORM -->
+        <section class="section">
+            <div class="container-narrow">
+                <div class="book-card fade-up">
+                    <div class="book-info-strip stagger">
+                        <div class="book-info-pill fade-up">
+                            <span class="book-info-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="book-info-title">Mon–Sat Triage</span>
+                                <span class="book-info-sub">Same-week evaluations</span>
+                            </div>
+                        </div>
+                        <div class="book-info-pill fade-up">
+                            <span class="book-info-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="book-info-title">30-Min Booths</span>
+                                <span class="book-info-sub">Diagnostic audiometry</span>
+                            </div>
+                        </div>
+                        <div class="book-info-pill fade-up">
+                            <span class="book-info-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="book-info-title" dir="ltr">(555) 019-4820</span>
+                                <span class="book-info-sub">Urgent ENT triage</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:24px;">
+                        <span class="section-label">SIMPLE VISIT REQUEST</span>
+                        <h2 style="margin-bottom:6px;">Schedule an Appointment</h2>
+                        <p>Fill out the details below—no referral required for most outpatient ENT consultations.</p>
+                    </div>
+
+                    <form id="simple-book-form">
+                        <div class="book-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="bv-name">Patient Full Name</label>
+                                <input type="text" id="bv-name" class="form-input" placeholder="Full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="bv-phone">Phone Number</label>
+                                <input type="tel" id="bv-phone" class="form-input" placeholder="+1 (555) 000-0000" required>
+                            </div>
+                        </div>
+
+                        <div class="book-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="bv-email">Email Address</label>
+                                <input type="email" id="bv-email" class="form-input" placeholder="patient@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="bv-service">Reason / Service</label>
+                                <select id="bv-service" class="form-input" required>
+                                    <option value="Hearing Test &amp; Audiometry">Hearing Test &amp; Audiometry</option>
+                                    <option value="Sinus Care &amp; Endoscopy">Sinus Care &amp; Endoscopy</option>
+                                    <option value="Tonsil &amp; Throat Evaluation">Tonsil &amp; Throat Evaluation</option>
+                                    <option value="Pediatric ENT Visit">Pediatric ENT Visit</option>
+                                    <option value="Earwax Microsuction">Earwax Microsuction</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="book-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="bv-doctor">Preferred Specialist</label>
+                                <select id="bv-doctor" class="form-input">
+                                    <option value="First Available Specialist">First Available Specialist</option>
+                                    <option value="Dr. Samuel Reid (Otology)">Dr. Samuel Reid (Otology)</option>
+                                    <option value="Dr. Elena Vance (Audiology)">Dr. Elena Vance (Audiology)</option>
+                                    <option value="Dr. Priya Nair (Sinus Care)">Dr. Priya Nair (Sinus Care)</option>
+                                    <option value="Dr. Hannah Brooks (Pediatric ENT)">Dr. Hannah Brooks (Pediatric ENT)</option>
+                                    <option value="Dr. David Kim (Nasal Airway)">Dr. David Kim (Nasal Airway)</option>
+                                    <option value="Dr. Amara Okafor (Voice)">Dr. Amara Okafor (Voice)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="bv-date">Preferred Date</label>
+                                <input type="date" id="bv-date" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="book-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="bv-window">Preferred Time Window</label>
+                                <select id="bv-window" class="form-input">
+                                    <option value="Morning (9:00 AM – 12:00 PM)">Morning (9:00 AM – 12:00 PM)</option>
+                                    <option value="Midday (12:00 PM – 3:00 PM)">Midday (12:00 PM – 3:00 PM)</option>
+                                    <option value="Afternoon (3:00 PM – 6:00 PM)">Afternoon (3:00 PM – 6:00 PM)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="bv-visit-type">Patient Type</label>
+                                <select id="bv-visit-type" class="form-input">
+                                    <option value="New Patient">New Patient</option>
+                                    <option value="Returning Patient">Returning Patient</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="bv-notes">Symptom Notes (Optional)</label>
+                            <textarea id="bv-notes" class="form-input form-textarea" placeholder="Briefly describe ear, sinus, or throat concerns..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-full">Request Visit Slot</button>
+                    </form>
+
+                    <div class="book-status" id="bv-status" role="status" aria-live="polite">
+                        <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                        <span id="bv-status-text"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+    <script>
+        (function () {
+            const dateInput = document.getElementById('bv-date');
+            if (dateInput) {
+                const iso = new Date().toISOString().split('T')[0];
+                dateInput.min = iso;
+                dateInput.value = iso;
+            }
+
+            const form = document.getElementById('simple-book-form');
+            const status = document.getElementById('bv-status');
+            const statusText = document.getElementById('bv-status-text');
+            if (form && status && statusText) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const name = document.getElementById('bv-name').value.trim();
+                    const svc = document.getElementById('bv-service').value;
+                    const dt = document.getElementById('bv-date').value;
+                    const win = document.getElementById('bv-window').value;
+                    const ref = 'VISIT-' + Math.floor(1000 + Math.random() * 9000);
+                    statusText.textContent = `Request confirmed (${ref}) for ${name} — ${svc} on ${dt} (${win}).`;
+                    status.classList.add('visible');
+                    form.reset();
+                    if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

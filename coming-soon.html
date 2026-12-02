@@ -7,11 +7,179 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
     <style>
-        .cs-eyebrow {
-            justify-content: center;
-            margin-bottom: 14px;
-            color: var(--text-primary);
+        /* Full-canvas Tele-Audiology ambient backdrop */
+        .cs-bg-stage {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
         }
+        .cs-bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(2, 132, 199, 0.16) 1.1px, transparent 1.1px);
+            background-size: 32px 32px;
+            mask-image: radial-gradient(ellipse 78% 72% at 50% 48%, #000 20%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 48%, #000 20%, transparent 100%);
+            animation: csGridPan 24s linear infinite;
+        }
+        html.dark .cs-bg-grid {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.22) 1.1px, transparent 1.1px);
+        }
+
+        .cs-orb-a,
+        .cs-orb-b {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(28px);
+        }
+        .cs-orb-a {
+            top: 8%;
+            left: 12%;
+            width: clamp(260px, 34vw, 440px);
+            height: clamp(260px, 34vw, 440px);
+            background: radial-gradient(circle, rgba(2, 132, 199, 0.22), transparent 68%);
+            animation: csOrbDriftA 14s ease-in-out infinite;
+        }
+        .cs-orb-b {
+            bottom: 8%;
+            right: 10%;
+            width: clamp(240px, 32vw, 400px);
+            height: clamp(240px, 32vw, 400px);
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.20), transparent 68%);
+            animation: csOrbDriftB 17s ease-in-out infinite;
+        }
+        html.dark .cs-orb-a { background: radial-gradient(circle, rgba(2, 132, 199, 0.30), transparent 68%); }
+        html.dark .cs-orb-b { background: radial-gradient(circle, rgba(56, 189, 248, 0.24), transparent 68%); }
+
+        /* Slowly rotating orbital calibration rings around portal center */
+        .cs-orbit-wrap {
+            position: absolute;
+            top: 47%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: clamp(320px, 68vw, 660px);
+            height: clamp(320px, 68vw, 660px);
+        }
+        .cs-orbit-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px dashed rgba(2, 132, 199, 0.22);
+            animation: csOrbitSpin 34s linear infinite;
+        }
+        .cs-orbit-ring::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            margin-left: -4px;
+            border-radius: 50%;
+            background: #0284C7;
+            box-shadow: 0 0 12px rgba(2, 132, 199, 0.55);
+        }
+        .cs-orbit-ring.is-inner {
+            inset: 14%;
+            border-style: dotted;
+            border-color: rgba(2, 132, 199, 0.26);
+            animation: csOrbitSpinReverse 24s linear infinite;
+        }
+        .cs-orbit-ring.is-inner::before {
+            top: auto;
+            bottom: -3px;
+            width: 6px;
+            height: 6px;
+            margin-left: -3px;
+        }
+        html.dark .cs-orbit-ring { border-color: rgba(56, 189, 248, 0.22); }
+        html.dark .cs-orbit-ring.is-inner { border-color: rgba(56, 189, 248, 0.28); }
+        html.dark .cs-orbit-ring::before {
+            background: #38BDF8;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+        }
+
+        /* Animated dual-phase acoustic sine ribbons spanning horizon */
+        .cs-wave-band {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 48%;
+            height: 150px;
+            transform: translateY(-50%);
+            overflow: hidden;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+        }
+        .cs-wave-track {
+            display: flex;
+            width: 200%;
+            height: 100%;
+            animation: csWaveScroll 16s linear infinite;
+        }
+        .cs-wave-track.is-slow {
+            position: absolute;
+            inset: 0;
+            animation: csWaveScrollReverse 22s linear infinite;
+            opacity: 0.65;
+        }
+        .cs-wave-track svg {
+            width: 50%;
+            height: 100%;
+            flex-shrink: 0;
+        }
+        .cs-wave-stroke-1 {
+            fill: none;
+            stroke: rgba(2, 132, 199, 0.22);
+            stroke-width: 1.75;
+        }
+        .cs-wave-stroke-2 {
+            fill: none;
+            stroke: rgba(56, 189, 248, 0.28);
+            stroke-width: 1.5;
+            stroke-dasharray: 6 6;
+        }
+        html.dark .cs-wave-stroke-1 { stroke: rgba(56, 189, 248, 0.28); }
+        html.dark .cs-wave-stroke-2 { stroke: rgba(125, 211, 252, 0.24); }
+
+        @keyframes csOrbDriftA {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(36px, 28px) scale(1.08); }
+        }
+        @keyframes csOrbDriftB {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-34px, -24px) scale(1.07); }
+        }
+        @keyframes csOrbitSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes csOrbitSpinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes csGridPan {
+            from { background-position: 0 0; }
+            to { background-position: 32px 32px; }
+        }
+        @keyframes csWaveScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes csWaveScrollReverse {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .countdown-grid .countdown-item {
+            animation: fullscreenEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .countdown-grid .countdown-item:nth-child(1) { animation-delay: 0.08s; }
+        .countdown-grid .countdown-item:nth-child(2) { animation-delay: 0.14s; }
+        .countdown-grid .countdown-item:nth-child(3) { animation-delay: 0.2s; }
+        .countdown-grid .countdown-item:nth-child(4) { animation-delay: 0.26s; }
         .coming-title {
             color: var(--text-primary);
             font-size: clamp(2rem, 5vw, 3rem);
@@ -74,10 +242,22 @@
         .coming-social-link:hover {
             border-color: var(--primary);
             background: var(--primary-tint);
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-sm);
         }
         @media (max-width: 480px) {
+            .cs-orbit-wrap { width: 470px; height: 470px; }
             .subscribe-form { flex-direction: column; }
             .subscribe-form .btn { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .countdown-grid .countdown-item,
+            .cs-bg-grid,
+            .cs-orb-a,
+            .cs-orb-b,
+            .cs-orbit-ring,
+            .cs-wave-track { animation: none !important; }
         }
     </style>
 </head>
@@ -85,7 +265,7 @@
     <div class="fullscreen-topbar">
         <a href="index.html" class="nav-logo" aria-label="ENT Clinic Home">
             <span id="cs-logo-svg" style="display:inline-flex;line-height:0;"></span>
-            <div class="nav-logo-text" style="text-align:start;">
+            <div class="nav-logo-text">
                 <span class="brand-top">ENT</span>
                 <span class="brand-bottom">Clinic</span>
             </div>
@@ -101,14 +281,36 @@
     </div>
 
     <main class="fullscreen-content">
-        <div style="position:relative;max-width:540px;width:100%;margin:0 auto;">
-            <div style="position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);width:min(450px,90vw);height:min(450px,90vw);background:radial-gradient(circle,rgba(2,132,199,0.10),transparent 65%);border-radius:50%;pointer-events:none;"></div>
-
-            <div style="position:relative;z-index:2;" class="scale-in">
-                <div class="section-label cs-eyebrow">
-                    <i class="fa-solid fa-rocket" aria-hidden="true"></i>
-                    <span>Tele-Audiology Portal</span>
+        <div class="cs-bg-stage" aria-hidden="true">
+            <div class="cs-bg-grid"></div>
+            <div class="cs-orb-a"></div>
+            <div class="cs-orb-b"></div>
+            <div class="cs-orbit-wrap">
+                <div class="cs-orbit-ring"></div>
+                <div class="cs-orbit-ring is-inner"></div>
+            </div>
+            <div class="cs-wave-band">
+                <div class="cs-wave-track">
+                    <svg viewBox="0 0 600 150" preserveAspectRatio="none">
+                        <path class="cs-wave-stroke-1" d="M 0 75 Q 75 18, 150 75 T 300 75 T 450 75 T 600 75"/>
+                    </svg>
+                    <svg viewBox="0 0 600 150" preserveAspectRatio="none">
+                        <path class="cs-wave-stroke-1" d="M 0 75 Q 75 18, 150 75 T 300 75 T 450 75 T 600 75"/>
+                    </svg>
                 </div>
+                <div class="cs-wave-track is-slow">
+                    <svg viewBox="0 0 600 150" preserveAspectRatio="none">
+                        <path class="cs-wave-stroke-2" d="M 0 75 Q 75 130, 150 75 T 300 75 T 450 75 T 600 75"/>
+                    </svg>
+                    <svg viewBox="0 0 600 150" preserveAspectRatio="none">
+                        <path class="cs-wave-stroke-2" d="M 0 75 Q 75 130, 150 75 T 300 75 T 450 75 T 600 75"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div style="position:relative;max-width:540px;width:100%;margin:0 auto;">
+            <div style="position:relative;z-index:2;" class="fullscreen-enter">
                 <h1 class="coming-title">Coming Soon</h1>
                 <p class="coming-desc">
                     We are preparing remote hearing check-ins, downloadable care plans, and specialist follow-up tools for our ENT patients.

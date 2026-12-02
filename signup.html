@@ -10,7 +10,6 @@
         .auth-card { max-width: 480px; }
         .auth-header-center { text-align: center; }
         .auth-logo-svg { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
-        .auth-logo .nav-logo-text { text-align: start; }
         .auth-row { justify-content: flex-start; margin-top: 2px; margin-bottom: 22px; }
         .auth-remember { align-items: flex-start; gap: 10px; line-height: 1.45; }
         .auth-remember input[type="checkbox"] { margin-top: 3px; }
@@ -47,8 +46,10 @@
         </div>
     </div>
 
-    <main class="auth-main">
-        <div class="auth-card scale-in" aria-labelledby="signup-heading">
+    <main class="auth-main" style="position:relative;overflow:hidden;">
+        <div class="hero-orb" style="top:10%;right:8%;width:320px;height:320px;background:radial-gradient(circle,rgba(2,132,199,0.12),transparent 70%);"></div>
+        <div class="hero-orb" style="bottom:6%;left:6%;width:280px;height:280px;background:radial-gradient(circle,rgba(56,189,248,0.10),transparent 70%);animation-delay:-4.5s;"></div>
+        <div class="auth-card" style="z-index:1;" aria-labelledby="signup-heading">
             <a href="index.html" class="auth-logo" aria-label="ENT Clinic Home">
                 <span class="auth-logo-svg" id="signup-logo-svg"></span>
                 <div class="nav-logo-text">

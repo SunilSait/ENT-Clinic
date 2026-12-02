@@ -9,53 +9,195 @@
     <style>
         /* ─── HOME 2 (PREMIUM FLAGSHIP EDITION) ────────────────── */
         .h2-hero {
-            background: var(--secondary);
+            background:
+                radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.18) 0%, transparent 55%),
+                linear-gradient(180deg, #060B14 0%, #0F172A 100%);
             color: #F8FAFC;
-            padding: 72px 0 84px;
+            padding: 38px 0 44px;
+            border-bottom: 1px solid var(--border-card);
             position: relative;
             overflow: hidden;
         }
+        .h2-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            background-size: 52px 52px;
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+            pointer-events: none;
+        }
+        .h2-hero .container { position: relative; z-index: 1; }
         .h2-hero h1,
         .h2-hero h3 { color: #F8FAFC; }
         .h2-hero p { color: #CBD5E1; }
-        .h2-hero .section-label { color: #38BDF8; }
-        .h2-hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.05fr;
-            gap: 44px;
-            align-items: center;
+        .h2-hero .section-label { color: #38BDF8; justify-content: center; }
+
+        .h2-hero-head {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 24px;
         }
-        .h2-hero-collage {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 16px;
-            align-items: stretch;
+        .h2-hero-head h1 {
+            margin-bottom: 10px;
+            font-size: clamp(1.95rem, 3.8vw, 2.75rem);
         }
-        .h2-hero-collage img {
+        .h2-hero-head p {
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 18px;
+        }
+        .h2-hero-ctas {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Compact Interactive Expanding Panorama Gallery */
+        .h2-gallery {
+            display: flex;
+            gap: 12px;
+            height: 210px;
+            max-width: 920px;
+            margin: 0 auto 20px;
+        }
+        .gallery-panel {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: #0B1220;
+            cursor: pointer;
+            transition: flex 0.55s cubic-bezier(0.16, 1, 0.3, 1), height 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color var(--transition-base), box-shadow var(--transition-base);
+        }
+        .gallery-panel.is-active {
+            flex: 1.95;
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 18px 40px -10px rgba(2, 132, 199, 0.35);
+        }
+        .gallery-panel img {
             width: 100%;
             height: 100%;
-            min-height: 290px;
             object-fit: cover;
-            border-radius: var(--radius-lg);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            object-position: center 55%;
+            display: block;
+            filter: brightness(0.72);
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s var(--ease);
         }
-        .h2-hero-stack { display: flex; flex-direction: column; gap: 16px; }
-        .h2-hero-stack img { min-height: 170px; }
-        .h2-triage-card {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: var(--radius-lg);
-            padding: 18px;
+        .gallery-panel:nth-child(2) img {
+            object-position: center 22%;
         }
-        .h2-triage-card strong { display: block; color: #38BDF8; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; }
-        .h2-triage-card span { font-size: 0.86rem; color: #CBD5E1; }
+        .gallery-panel.is-active img {
+            filter: brightness(0.95);
+            transform: scale(1.03);
+        }
+        .gallery-panel::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6, 11, 20, 0.12) 20%, rgba(6, 11, 20, 0.9) 100%);
+            pointer-events: none;
+        }
+        .gallery-overlay {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 12px;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .gallery-overlay > div { min-width: 0; flex: 1; }
+        .gallery-kicker {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.85px;
+            color: #38BDF8;
+            margin-bottom: 2px;
+        }
+        .gallery-title {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #F8FAFC;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .gallery-sub {
+            display: block;
+            font-size: 0.8rem;
+            color: #CBD5E1;
+            margin-top: 3px;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: opacity 0.35s var(--ease), max-height 0.35s var(--ease);
+        }
+        .gallery-panel.is-active .gallery-sub {
+            max-height: 40px;
+            opacity: 1;
+        }
+        .gallery-pill {
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #38BDF8;
+            font-family: var(--font-heading);
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+        }
+        .gallery-panel.is-active .gallery-pill {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .h2-metrics-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            max-width: 920px;
+            margin: 0 auto;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .h2-metric-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: #CBD5E1;
+        }
+        .h2-metric-chip i {
+            color: #38BDF8;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
 
         /* 2. Editorial Specialty Switcher */
         .spec-switcher {
             display: grid;
             grid-template-columns: 280px 1fr;
             gap: 28px;
-            align-items: start;
+            align-items: center;
         }
         .spec-nav { display: flex; flex-direction: column; gap: 10px; }
         .spec-nav-btn {
@@ -64,9 +206,15 @@
             border-radius: var(--radius-md);
             background: var(--bg-card);
             border: 1px solid var(--border-card);
-            transition: all var(--transition-fast);
+            transition: all var(--transition-base);
+        }
+        .spec-nav-btn:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+            box-shadow: var(--shadow-sm);
         }
         [dir="rtl"] .spec-nav-btn { text-align: right; }
+        [dir="rtl"] .spec-nav-btn:hover { transform: translateX(-4px); }
         .spec-nav-btn strong {
             display: block;
             font-family: var(--font-heading);
@@ -89,52 +237,45 @@
             border-radius: var(--radius-xl);
             overflow: hidden;
             grid-template-columns: 1.15fr 0.85fr;
+            transition: box-shadow var(--transition-base), border-color var(--transition-base);
         }
-        .spec-stage.active { display: grid; }
-        .spec-stage img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
-        .spec-stage-body { padding: 32px; display: flex; flex-direction: column; justify-content: center; }
-
-        /* 3. Clinical Architecture Overlay Story */
-        .arch-story {
-            position: relative;
-            padding: 96px 0;
-            background: var(--secondary);
-            overflow: hidden;
+        .spec-stage:hover { border-color: var(--primary); box-shadow: var(--shadow-card-hover); }
+        .spec-stage.active {
+            display: grid;
+            animation: panelReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .arch-story-bg {
-            position: absolute;
-            inset: 0;
+        .spec-stage img {
             width: 100%;
             height: 100%;
+            min-height: 360px;
             object-fit: cover;
-            opacity: 0.28;
+            transition: transform 0.55s var(--ease);
         }
-        .arch-story-card {
-            position: relative;
-            z-index: 2;
-            max-width: 720px;
-            margin: 0 auto;
-            background: var(--bg-glass);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border-card);
-            border-radius: var(--radius-xl);
-            padding: 44px 36px;
-            text-align: center;
-            box-shadow: var(--shadow-xl);
-        }
+        .spec-stage:hover img { transform: scale(1.03); }
+        .spec-stage-body { padding: 32px; display: flex; flex-direction: column; justify-content: center; }
 
         /* 4. Staggered Advanced Procedures */
         .proc-stagger-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
-            align-items: start;
+            align-items: stretch;
         }
-        .proc-card { padding: 0; }
-        .proc-card.is-elevated { margin-top: 28px; }
+        .proc-card {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .proc-card .card-body { flex: 1; }
         .proc-img-wrap { position: relative; height: 240px; overflow: hidden; }
-        .proc-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .proc-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s var(--ease);
+        }
+        .proc-card:hover .proc-img-wrap img { transform: scale(1.055); }
         .proc-num-tag {
             position: absolute;
             top: 14px;
@@ -146,7 +287,10 @@
             font-family: var(--font-heading);
             font-weight: 600;
             font-size: 0.8rem;
+            transition: background var(--transition-fast), color var(--transition-fast);
         }
+        .proc-card:hover .proc-num-tag { background: var(--primary); color: #FFFFFF; }
+        html.dark .proc-card:hover .proc-num-tag { color: #060B14; }
         [dir="rtl"] .proc-num-tag { left: auto; right: 14px; }
 
         /* 5. Diagonal Sensory Lab Split */
@@ -164,28 +308,6 @@
             clip-path: polygon(0 0, 100% 4%, 96% 100%, 2% 96%);
         }
 
-        /* 6. Horizontal Telemetry Metrics Ribbon */
-        .telemetry-ribbon {
-            background: var(--primary);
-            color: #FFFFFF;
-            padding: 46px 0;
-        }
-        html.dark .telemetry-ribbon { color: #060B14; }
-        .telemetry-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-            text-align: center;
-        }
-        .telemetry-val {
-            font-family: var(--font-heading);
-            font-size: clamp(1.9rem, 3.5vw, 2.5rem);
-            font-weight: 600;
-            line-height: 1.1;
-            margin-bottom: 6px;
-        }
-        .telemetry-lbl { font-size: 0.92rem; font-weight: 500; opacity: 0.92; }
-
         /* 7. Symptom-to-Specialist Index (2-Col Typographic Rows) */
         .index-grid {
             display: grid;
@@ -200,6 +322,12 @@
             background: var(--bg-card);
             border: 1px solid var(--border-card);
             border-radius: var(--radius-md);
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+        .index-row:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
         }
         .index-thumb {
             width: 64px;
@@ -208,7 +336,9 @@
             object-fit: cover;
             flex-shrink: 0;
             border: 2px solid var(--primary-tint);
+            transition: transform var(--transition-base), border-color var(--transition-fast);
         }
+        .index-row:hover .index-thumb { transform: scale(1.06); border-color: var(--primary); }
         .index-meta { flex: 1; }
         .index-top {
             display: flex;
@@ -229,22 +359,35 @@
         /* 8. Tele-ENT & Trial Floating Cards */
         .tele-grid {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
+            grid-template-columns: 1.05fr 0.95fr;
             gap: 36px;
-            align-items: center;
+            align-items: stretch;
         }
+        .tele-grid > .scale-in { display: flex; }
         .tele-img {
             width: 100%;
-            aspect-ratio: 16 / 10;
+            height: 100%;
+            min-height: 360px;
             object-fit: cover;
             border-radius: var(--radius-xl);
         }
         .tele-cards { display: flex; flex-direction: column; gap: 16px; }
         .tele-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             background: var(--bg-card);
             border: 1px solid var(--border-card);
             border-radius: var(--radius-lg);
-            padding: 22px;
+            padding: 24px;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+        .tele-card .badge { align-self: flex-start; }
+        .tele-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
         }
 
         /* 9. Patient Outcomes Mosaic */
@@ -262,10 +405,28 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 16px;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+        .mosaic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--primary);
         }
         .mosaic-photo-card { padding: 0; overflow: hidden; }
-        .mosaic-photo-card img { width: 100%; height: 190px; object-fit: cover; }
-        .mosaic-photo-card .mosaic-inner { padding: 20px 24px 24px; }
+        .mosaic-photo-card img {
+            width: 100%;
+            height: 215px;
+            object-fit: cover;
+            transition: transform 0.55s var(--ease);
+        }
+        .mosaic-photo-card:hover img { transform: scale(1.045); }
+        .mosaic-photo-card .mosaic-inner {
+            padding: 20px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .mosaic-photo-card .mosaic-inner p { flex: 1; }
 
         /* 10. Instant Slot Booking Bar */
         .slot-box {
@@ -276,8 +437,17 @@
             display: grid;
             grid-template-columns: 0.88fr 1.12fr;
             box-shadow: var(--shadow-lg);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base);
         }
-        .slot-box img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+        .slot-box:hover { border-color: var(--primary); box-shadow: var(--shadow-xl); }
+        .slot-box img {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            object-fit: cover;
+            transition: transform 0.55s var(--ease);
+        }
+        .slot-box:hover img { transform: scale(1.025); }
         .slot-form-area { padding: 38px 34px; }
         .slot-fields {
             display: grid;
@@ -286,18 +456,190 @@
             margin: 22px 0;
         }
 
+        /* ─── NEW 1: INTERACTIVE ACOUSTIC DECIBEL GAUGE ─────────── */
+        .db-panel {
+            max-width: 880px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 36px 32px;
+            box-shadow: var(--shadow-md);
+        }
+        .db-presets {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .db-btn {
+            padding: 10px 18px;
+            border-radius: var(--radius-full);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-secondary);
+            font-family: var(--font-heading);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all var(--transition-fast);
+        }
+        .db-btn.active,
+        .db-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        html.dark .db-btn.active,
+        html.dark .db-btn:hover { color: #060B14; }
+        .db-meter-box {
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+        .db-meter-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .db-reading {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .db-track {
+            width: 100%;
+            height: 12px;
+            border-radius: var(--radius-full);
+            background: var(--border-card);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .db-fill {
+            height: 100%;
+            width: 35%;
+            border-radius: var(--radius-full);
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ─── NEW 2: SENSORY HARDWARE SUITE ─────────────────────── */
+        .hardware-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .hardware-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 16px;
+            transition: transform var(--transition-base), background var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+        }
+        .hardware-card:hover .hardware-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.06);
+        }
+        html.dark .hardware-card:hover .hardware-icon { color: #060B14; }
+        .hardware-card p { flex: 1; font-size: 0.94rem; margin-bottom: 18px; }
+        .hardware-spec {
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+            font-family: var(--font-heading);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* ─── NEW 3: OUTPATIENT RECOVERY ROADMAP ────────────────── */
+        .recovery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .recovery-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .recovery-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .recovery-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            background: var(--bg-section-alt);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.98rem;
+            transition: transform var(--transition-base), background var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+        }
+        .recovery-card:hover .recovery-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            transform: scale(1.08);
+        }
+        html.dark .recovery-card:hover .recovery-icon { color: #060B14; }
+
         @media (max-width: 1024px) {
-            .h2-hero-grid,
-            .spec-switcher,
-            .spec-stage.active,
+            .spec-switcher { grid-template-columns: 1fr; gap: 20px; }
+            .spec-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+            .spec-nav-btn { padding: 14px 16px; }
+            .spec-stage.active { grid-template-columns: 1.02fr 0.98fr; }
+            .spec-stage img { min-height: 320px; }
+            .spec-stage-body { padding: 26px; }
             .lab-split,
-            .tele-grid,
-            .slot-box { grid-template-columns: 1fr; }
+            .tele-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+            .slot-box { grid-template-columns: 0.8fr 1.2fr; }
+            .slot-box img { min-height: 330px; }
+            .slot-form-area { padding: 28px 24px; }
+            .slot-fields { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .slot-fields > .form-group:last-child { grid-column: 1 / -1; }
+            .h2-gallery { height: 195px; max-width: 100%; }
             .proc-stagger-grid,
             .mosaic-grid { grid-template-columns: repeat(2, 1fr); }
-            .proc-card.is-elevated { margin-top: 0; }
-            .telemetry-grid { grid-template-columns: repeat(2, 1fr); }
+            .mosaic-photo-card img { height: 245px; }
+            .recovery-grid { grid-template-columns: repeat(2, 1fr); }
             .index-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 900px) and (min-width: 769px) {
+            .spec-stage img { min-height: 290px; }
         }
         @media (max-width: 1024px) and (min-width: 769px) {
             .proc-stagger-grid > *:last-child:nth-child(odd),
@@ -309,14 +651,24 @@
             }
         }
         @media (max-width: 768px) {
-            .h2-hero { padding: 48px 0 56px; text-align: center; }
-            .h2-hero [style*="display:flex"] { justify-content: center; }
-            .h2-hero-collage,
+            .h2-hero { padding: 34px 0 42px; text-align: center; }
+            .h2-hero-ctas,
+            .h2-metrics-bar { justify-content: center; }
+            .h2-gallery { flex-direction: column; height: auto; max-width: 540px; margin: 0 auto 18px; gap: 10px; text-align: left; }
+            [dir="rtl"] .h2-gallery { text-align: right; }
+            .gallery-panel,
+            .gallery-panel.is-active { flex: none; height: 96px; }
+            .gallery-panel.is-active { height: 168px; }
+            .gallery-panel.is-active .gallery-title { white-space: normal; }
+            .spec-nav,
+            .spec-stage.active,
+            .lab-split,
+            .tele-grid,
+            .slot-box,
             .proc-stagger-grid,
             .mosaic-grid,
-            .telemetry-grid,
+            .recovery-grid,
             .slot-fields { grid-template-columns: 1fr; }
-            .spec-stage-body { padding: 26px 20px; }
             .spec-stage-body,
             .lab-split,
             .slot-form-area { text-align: center; }
@@ -324,21 +676,39 @@
             .spec-stage-body .btn { align-self: center !important; }
             .lab-split [style*="display:flex"],
             .slot-form-area [style*="display:flex"] { justify-content: center; }
-            .arch-story-card { padding: 30px 20px; }
+            .spec-stage img,
+            .slot-box img { min-height: 0; height: 340px; }
+            .tele-img { height: auto; min-height: 0; max-width: 520px; margin: 0 auto; aspect-ratio: 640 / 540; }
+            .spec-stage-body { padding: 26px 20px; }
             .slot-form-area { padding: 28px 20px; }
             .mosaic-card { padding: 20px; }
             .mosaic-photo-card { padding: 0; }
+            .mosaic-photo-card img { height: 360px; }
             .mosaic-photo-card .mosaic-inner { padding: 18px 20px 20px; }
             .tele-card { padding: 20px; }
+            .db-panel { padding: 24px 20px; }
+            .db-meter-box { padding: 18px; }
+            .hardware-card, .recovery-card { padding: 24px 20px; }
+        }
+        @media (max-width: 480px) {
+            .h2-hero-ctas .btn { width: 100%; }
+            .gallery-panel { height: 90px; }
+            .gallery-panel.is-active { height: 156px; }
+            .gallery-pill { display: none; }
+            .spec-stage img,
+            .slot-box img,
+            .mosaic-photo-card img { height: 220px; }
         }
         @media (max-width: 360px) {
             .spec-stage-body { padding: 22px 16px; }
-            .arch-story-card { padding: 26px 16px; }
             .slot-form-area { padding: 24px 16px; }
             .mosaic-card { padding: 16px; }
             .mosaic-photo-card { padding: 0; }
             .mosaic-photo-card .mosaic-inner { padding: 16px; }
             .tele-card { padding: 16px; }
+            .db-panel { padding: 20px 16px; }
+            .db-meter-box { padding: 16px; }
+            .hardware-card, .recovery-card { padding: 20px 16px; }
             .index-row { flex-direction: column; text-align: center; padding: 16px; }
             .index-top { flex-direction: column; align-items: center; }
         }
@@ -350,35 +720,77 @@
     <main>
         <!-- 1. HERO 2: CINEMATIC CLINICAL FLAGSHIP -->
         <section class="h2-hero">
+            <div class="hero-orb" style="top:-90px;right:-60px;width:440px;height:440px;background:radial-gradient(circle,rgba(56,189,248,0.18),transparent 70%);"></div>
+            <div class="hero-orb" style="bottom:-120px;left:-80px;width:360px;height:360px;background:radial-gradient(circle,rgba(2,132,199,0.22),transparent 70%);animation-delay:-4s;"></div>
             <div class="container">
-                <div class="h2-hero-grid">
-                    <div class="fade-up">
-                        <span class="section-label">FLAGSHIP SENSORY MEDICINE</span>
-                        <h1 style="margin-bottom:16px;">Integrated ENT Diagnostics &amp; Micro-Surgical Excellence</h1>
-                        <p style="font-size:1.08rem;margin-bottom:28px;">
-                            From acoustic-isolated hearing aid programming to office-based sinus and tonsil interventions, experience hospital-grade diagnostics in a calm outpatient center.
-                        </p>
-                        <div style="display:flex;flex-wrap:wrap;gap:12px;">
-                            <a href="#instant-slot" class="btn btn-primary btn-lg">Reserve Priority Slot</a>
-                            <a href="services.html" class="btn btn-secondary btn-lg" style="color:#F8FAFC;border-color:rgba(255,255,255,0.28);">View Procedures</a>
+                <div class="h2-hero-head fade-up">
+                    <span class="section-label">FLAGSHIP SENSORY MEDICINE</span>
+                    <h1>Integrated ENT Diagnostics &amp; Micro-Surgical Excellence</h1>
+                    <p>
+                        From acoustic-isolated hearing aid programming to office-based sinus and tonsil interventions, experience hospital-grade diagnostics in a calm outpatient center.
+                    </p>
+                    <div class="h2-hero-ctas">
+                        <a href="#instant-slot" class="btn btn-primary btn-lg">Reserve Priority Slot</a>
+                        <a href="services.html" class="btn btn-secondary btn-lg" style="color:#F8FAFC;border-color:rgba(255,255,255,0.28);">View Procedures</a>
+                    </div>
+                </div>
+
+                <div class="h2-gallery scale-in" id="h2-gallery">
+                    <div class="gallery-panel is-active" role="button" tabindex="0" aria-pressed="true">
+                        <img src="assets/images/img/ent-hearing-aid.jpg" alt="Miniature rechargeable digital hearing aids beside sleek charging case">
+                        <div class="gallery-overlay">
+                            <div>
+                                <span class="gallery-kicker">Audiology Tech</span>
+                                <span class="gallery-title">Digital Hearing Fitting</span>
+                                <span class="gallery-sub">Real-ear acoustic verification with 30-day clinic trial</span>
+                            </div>
+                            <span class="gallery-pill">30 Min Booth</span>
                         </div>
                     </div>
 
-                    <div class="h2-hero-collage scale-in">
-                        <img src="assets/images/img/ent-hearing-aid.jpg" alt="Modern miniature digital hearing aids beside sleek charging case">
-                        <div class="h2-hero-stack">
-                            <img src="assets/images/placeholders/home2-hero-microscope.svg" alt="Clinical ENT surgical microscopy unit">
-                            <div class="h2-triage-card">
-                                <strong>Zero Hospital Delays</strong>
-                                <span>On-site audiometry, allergy labs &amp; 4K endoscopy completed during one appointment.</span>
+                    <div class="gallery-panel" role="button" tabindex="0" aria-pressed="false">
+                        <img src="assets/images/ent-sinus-care.jpg" alt="4K endoscopic sinus monitor suite inside ENT Clinic">
+                        <div class="gallery-overlay">
+                            <div>
+                                <span class="gallery-kicker">Rhinology Bay</span>
+                                <span class="gallery-title">4K Sinus Endoscopy</span>
+                                <span class="gallery-sub">Office-based balloon dilation with 48-hour recovery</span>
                             </div>
+                            <span class="gallery-pill">HD Optics</span>
                         </div>
                     </div>
+
+                    <div class="gallery-panel" role="button" tabindex="0" aria-pressed="false">
+                        <img src="assets/images/img/ent-sleep-voice.jpg" alt="Clinical vocal stroboscopy and sleep airway evaluation suite">
+                        <div class="gallery-overlay">
+                            <div>
+                                <span class="gallery-kicker">Voice &amp; Airway</span>
+                                <span class="gallery-title">Sleep &amp; Throat Lab</span>
+                                <span class="gallery-sub">Vocal stroboscopy and gentle coblation airway therapy</span>
+                            </div>
+                            <span class="gallery-pill">Same-Day Care</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="h2-metrics-bar fade-up">
+                    <span class="h2-metric-chip">
+                        <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
+                        ISO S3.1 Sound Booths
+                    </span>
+                    <span class="h2-metric-chip">
+                        <i class="fa-solid fa-display" aria-hidden="true"></i>
+                        4K Endoscopic Suite
+                    </span>
+                    <span class="h2-metric-chip">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        Zero Hospital Delays
+                    </span>
                 </div>
             </div>
         </section>
 
-        <!-- 2. EDITORIAL SPECIALTY SWITCHER -->
+        <!-- 3. EDITORIAL SPECIALTY SWITCHER -->
         <section class="section">
             <div class="container">
                 <div class="section-header-center fade-up">
@@ -388,22 +800,22 @@
                 </div>
 
                 <div class="spec-switcher">
-                    <div class="spec-nav" role="tablist" aria-label="Specialty Pathways">
-                        <button type="button" class="spec-nav-btn active" data-spec-tab="tinnitus" role="tab" aria-selected="true">
+                    <div class="spec-nav stagger" role="tablist" aria-label="Specialty Pathways">
+                        <button type="button" class="spec-nav-btn active fade-up" data-spec-tab="tinnitus" role="tab" aria-selected="true">
                             <strong>Hearing Loss &amp; Tinnitus</strong>
                             <span>Real-ear measurement &amp; ringing relief</span>
                         </button>
-                        <button type="button" class="spec-nav-btn" data-spec-tab="sinusitis" role="tab" aria-selected="false">
+                        <button type="button" class="spec-nav-btn fade-up" data-spec-tab="sinusitis" role="tab" aria-selected="false">
                             <strong>Chronic Sinusitis</strong>
                             <span>Balloon dilation &amp; polyp treatment</span>
                         </button>
-                        <button type="button" class="spec-nav-btn" data-spec-tab="tonsils" role="tab" aria-selected="false">
+                        <button type="button" class="spec-nav-btn fade-up" data-spec-tab="tonsils" role="tab" aria-selected="false">
                             <strong>Sleep Apnea &amp; Tonsils</strong>
                             <span>Airway grading &amp; coblation therapy</span>
                         </button>
                     </div>
 
-                    <div>
+                    <div class="scale-in">
                         <div class="spec-stage active" data-spec-panel="tinnitus">
                             <img src="assets/images/placeholders/home2-spec-hearing.svg" alt="Audiologist calibrating digital hearing aid frequencies">
                             <div class="spec-stage-body">
@@ -444,26 +856,8 @@
             </div>
         </section>
 
-        <!-- 3. CLINICAL ARCHITECTURE OVERLAY STORY -->
-        <section class="arch-story">
-            <img src="assets/images/placeholders/home2-clinic-architecture.svg" alt="Modern daylight glass medical center corridor" class="arch-story-bg">
-            <div class="container">
-                <div class="arch-story-card fade-up">
-                    <span class="section-label" style="justify-content:center;">DESIGNED FOR SENSORY CALM</span>
-                    <h2 class="section-title">Acoustically Quiet Suites. Zero Rushed Visits.</h2>
-                    <p style="margin-bottom:24px;">
-                        Hearing loss, vertigo, and chronic sinus pressure make noisy hospital lobbies exhausting. Every corridor and exam room at ENT Clinic is engineered with sound-absorbing materials, gentle daylighting, and direct diagnostic access.
-                    </p>
-                    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
-                        <a href="about.html" class="btn btn-primary">Tour Our Standards</a>
-                        <a href="doctors.html" class="btn btn-secondary">Meet The Physicians</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- 4. STAGGERED ADVANCED PROCEDURES -->
-        <section class="section">
+        <section class="section section-alt">
             <div class="container">
                 <div class="section-header-center fade-up">
                     <span class="section-label">MINIMALLY INVASIVE</span>
@@ -483,7 +877,7 @@
                         </div>
                     </article>
 
-                    <article class="card proc-card is-elevated fade-up">
+                    <article class="card proc-card fade-up">
                         <div class="proc-img-wrap">
                             <img src="assets/images/placeholders/home2-proc-otology.svg" alt="Microsurgical ear canal and eardrum restoration">
                             <span class="proc-num-tag">02 &bull; Otology</span>
@@ -509,11 +903,11 @@
         </section>
 
         <!-- 5. DIAGONAL SENSORY LAB SPLIT -->
-        <section class="section section-alt">
+        <section class="section">
             <div class="container">
                 <div class="lab-split">
                     <div class="slide-left">
-                        <img src="assets/images/img/ent-sleep-voice.jpg" alt="Dedicated clinical voice and sleep assessment consultation suite" class="lab-clip-img">
+                        <img src="assets/images/img/ent-sleep-voice.jpg" alt="Dedicated clinical voice and sleep assessment consultation suite" class="lab-clip-img hover-zoom">
                     </div>
 
                     <div class="slide-right">
@@ -524,32 +918,45 @@
                         </p>
                         <div style="display:flex;flex-wrap:wrap;gap:12px;">
                             <a href="services.html" class="btn btn-primary">Explore Voice &amp; Sleep Care</a>
-                            <a href="contact.html#appointment-form" class="btn btn-secondary">Book Lab Evaluation</a>
+                            <a href="book-visit.html" class="btn btn-secondary">Book Lab Evaluation</a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6. TELEMETRY METRICS RIBBON -->
-        <section class="telemetry-ribbon" aria-label="Clinic Performance Metrics">
+        <!-- NEW SECTION 1: INTERACTIVE ACOUSTIC SAFETY & DECIBEL GUIDE -->
+        <section class="section section-alt" id="decibel-guide">
             <div class="container">
-                <div class="telemetry-grid">
-                    <div>
-                        <div class="telemetry-val" data-count="14" data-suffix=" min">14 min</div>
-                        <div class="telemetry-lbl">Median Check-In Wait</div>
+                <div class="section-header-center fade-up">
+                    <span class="section-label">ACOUSTIC AWARENESS</span>
+                    <h2 class="section-title">Daily Sound Levels &amp; Hearing Preservation</h2>
+                    <p class="section-desc">Select an everyday listening environment to preview decibel exposure guidance from our audiology team.</p>
+                </div>
+
+                <div class="db-panel fade-up">
+                    <div class="db-presets" role="tablist" aria-label="Decibel Exposure Presets">
+                        <button type="button" class="db-btn active" data-db="35" data-pct="32" data-limit="Safe Unlimited Exposure" data-note="Matches a quiet exam room or calm bedroom. Ideal baseline listening level with zero inner-ear fatigue." role="tab" aria-selected="true">Quiet Suite &middot; 35 dB</button>
+                        <button type="button" class="db-btn" data-db="65" data-pct="56" data-limit="Comfortable Full-Day Listening" data-note="Typical clear conversation or clinic lobby level. Speech clarity checks help keep 2–4 kHz tones sharp." role="tab" aria-selected="false">Conversation &middot; 65 dB</button>
+                        <button type="button" class="db-btn" data-db="85" data-pct="76" data-limit="Up to 8 Hours Daily Limit" data-note="Subway commute or dense highway noise. Filtered ear protection is advised if commuting daily." role="tab" aria-selected="false">City Transit &middot; 85 dB</button>
+                        <button type="button" class="db-btn" data-db="102" data-pct="94" data-limit="Under 15 Minutes Without Protection" data-note="Live concert or high-volume earbuds. Schedule an annual audiogram if ringing follows exposure." role="tab" aria-selected="false">Earbuds Max &middot; 102 dB</button>
                     </div>
-                    <div>
-                        <div class="telemetry-val" data-count="40" data-suffix=" dB">40 dB</div>
-                        <div class="telemetry-lbl">Soundproof Booth Isolation</div>
-                    </div>
-                    <div>
-                        <div class="telemetry-val" data-count="99.1" data-decimals="1" data-suffix="%">99.1%</div>
-                        <div class="telemetry-lbl">Patient Comfort Score</div>
-                    </div>
-                    <div>
-                        <div class="telemetry-val" data-count="7" data-suffix=" Days">7 Days</div>
-                        <div class="telemetry-lbl">Post-Care Nurse Check-In</div>
+
+                    <div class="db-meter-box">
+                        <div class="db-meter-top">
+                            <span class="db-reading">
+                                <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                                <span id="db-val-display">35 dB SPL</span>
+                            </span>
+                            <span class="badge" id="db-limit-badge">Safe Unlimited Exposure</span>
+                        </div>
+                        <div class="db-track" aria-hidden="true">
+                            <div class="db-fill" id="db-meter-fill" style="width:32%;"></div>
+                        </div>
+                        <p id="db-note-text" style="margin-bottom:18px;font-size:0.95rem;">
+                            Matches a quiet exam room or calm bedroom. Ideal baseline listening level with zero inner-ear fatigue.
+                        </p>
+                        <a href="book-visit.html" class="btn btn-secondary btn-sm">Book 30-Min Audiogram</a>
                     </div>
                 </div>
             </div>
@@ -634,15 +1041,49 @@
             </div>
         </section>
 
-        <!-- 8. TELE-ENT & HEARING AID TRIAL CALLOUT -->
+        <!-- NEW SECTION 2: NEXT-GEN DIAGNOSTIC HARDWARE SUITE -->
         <section class="section section-alt">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">INSTRUMENTATION SUITE</span>
+                    <h2 class="section-title">Clinical Systems Behind Every Exam</h2>
+                    <p class="section-desc">Calibrated hardware built for comfort during pediatric checks, sinus imaging, and fine-grain acoustic fittings.</p>
+                </div>
+
+                <div class="grid-3 stagger">
+                    <article class="hardware-card hover-lift fade-up">
+                        <span class="hardware-icon"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></span>
+                        <h3 class="card-title">Probe-Mic Real-Ear Mapping</h3>
+                        <p>Live microphone probe measurements calibrate output curves inside your unique ear canal shape for crisp voice intelligibility.</p>
+                        <div class="hardware-spec">250 Hz – 8 kHz Full Acoustic Sweep</div>
+                    </article>
+
+                    <article class="hardware-card hover-lift fade-up">
+                        <span class="hardware-icon"><i class="fa-solid fa-display" aria-hidden="true"></i></span>
+                        <h3 class="card-title">HD Chip-on-Tip Endoscopy</h3>
+                        <p>Flexible 2.4 mm digital scopes display sharp high-contrast sinus and vocal-cord imagery directly on the patient monitor.</p>
+                        <div class="hardware-spec">Zero Sedation &bull; Topical Comfort</div>
+                    </article>
+
+                    <article class="hardware-card hover-lift fade-up">
+                        <span class="hardware-icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+                        <h3 class="card-title">Rechargeable Dual-Mic Aids</h3>
+                        <p>Featherweight behind-the-ear processors isolate table conversation from dining-room clutter with 24-hour dock power.</p>
+                        <div class="hardware-spec">30-Day Real-World Clinic Trial</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. TELE-ENT & HEARING AID TRIAL CALLOUT -->
+        <section class="section">
             <div class="container">
                 <div class="tele-grid">
                     <div class="scale-in">
-                        <img src="assets/images/placeholders/home2-tele-hearing.svg" alt="Patient reviewing digital audiogram results with ENT specialist" class="tele-img">
+                        <img src="assets/images/placeholders/home2-tele-hearing.svg" alt="Patient reviewing digital audiogram results with ENT specialist" class="tele-img hover-zoom">
                     </div>
 
-                    <div class="tele-cards">
+                    <div class="tele-cards stagger">
                         <div class="tele-card fade-up">
                             <span class="badge" style="margin-bottom:8px;">Risk-Free Program</span>
                             <h3 style="margin-bottom:8px;">30-Day Real-World Hearing Aid Trial</h3>
@@ -660,7 +1101,7 @@
         </section>
 
         <!-- 9. VERIFIED OUTCOMES MOSAIC -->
-        <section class="section">
+        <section class="section section-alt">
             <div class="container">
                 <div class="section-header-center fade-up">
                     <span class="section-label">OUTCOME STORIES</span>
@@ -678,14 +1119,12 @@
                         </div>
                     </article>
 
-                    <article class="mosaic-card fade-up">
-                        <div>
-                            <div class="stars" style="margin-bottom:10px;"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div>
-                            <p style="font-size:1.02rem;color:var(--text-primary);line-height:1.7;">"No nasal packing, minimal soreness, and I finally breathe effortlessly through both sides on morning runs."</p>
-                        </div>
-                        <div style="padding-top:14px;border-top:1px solid var(--border-card);">
-                            <strong style="display:block;font-size:0.94rem;">Marcus Chen</strong>
-                            <span style="font-size:0.84rem;color:var(--text-muted);">Balloon Sinuplasty Patient</span>
+                    <article class="mosaic-card mosaic-photo-card fade-up">
+                        <img src="assets/images/placeholders/home2-mosaic-3.svg" alt="Patient breathing effortlessly after gentle balloon sinuplasty">
+                        <div class="mosaic-inner">
+                            <div class="stars" style="margin-bottom:8px;"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+                            <p style="font-size:0.94rem;margin-bottom:12px;">"No nasal packing, minimal soreness, and I finally breathe effortlessly through both sides on morning runs."</p>
+                            <strong style="font-size:0.9rem;">Marcus Chen &bull; Sinus Relief</strong>
                         </div>
                     </article>
 
@@ -697,6 +1136,59 @@
                             <strong style="font-size:0.9rem;">Rachel Morales &bull; Voice Clinic</strong>
                         </div>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION 3: OUTPATIENT RECOVERY ROADMAP -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-center fade-up">
+                    <span class="section-label">PREDICTABLE RECOVERY</span>
+                    <h2 class="section-title">What Recovery Looks Like After Office Procedures</h2>
+                    <p class="section-desc">From local-numbing sinus dilation to coblation tonsil reduction, milestones stay structured and calm.</p>
+                </div>
+
+                <div class="recovery-grid stagger">
+                    <div class="recovery-card hover-lift fade-up">
+                        <div class="recovery-top">
+                            <span class="badge">Visit Day</span>
+                            <span class="recovery-icon"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></span>
+                        </div>
+                        <h4 style="margin-bottom:8px;">In-Clinic Treatment</h4>
+                        <p style="font-size:0.92rem;">Most sinus and ear interventions conclude within 45 minutes with walk-out discharge.</p>
+                    </div>
+
+                    <div class="recovery-card hover-lift fade-up">
+                        <div class="recovery-top">
+                            <span class="badge">24–48 Hrs</span>
+                            <span class="recovery-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+                        </div>
+                        <h4 style="margin-bottom:8px;">Calm Home Rest</h4>
+                        <p style="font-size:0.92rem;">Clear saline rinses and cool hydration support steady breathing comfort without nasal packing.</p>
+                    </div>
+
+                    <div class="recovery-card hover-lift fade-up">
+                        <div class="recovery-top">
+                            <span class="badge">Day 7</span>
+                            <span class="recovery-icon"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></span>
+                        </div>
+                        <h4 style="margin-bottom:8px;">Nurse &amp; Video Review</h4>
+                        <p style="font-size:0.92rem;">Proactive check-in confirms sleep quality, swallowing ease, or real-ear device comfort.</p>
+                    </div>
+
+                    <div class="recovery-card hover-lift fade-up">
+                        <div class="recovery-top">
+                            <span class="badge">Week 4</span>
+                            <span class="recovery-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                        </div>
+                        <h4 style="margin-bottom:8px;">Clear Verification</h4>
+                        <p style="font-size:0.92rem;">Final repeat endoscopy or booth tone check locks in your long-term care plan.</p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="text-align:center;margin-top:34px;">
+                    <a href="book-visit.html" class="btn btn-primary btn-lg">Book Consultation or Second Opinion</a>
                 </div>
             </div>
         </section>
@@ -738,7 +1230,7 @@
 
                             <div style="display:flex;flex-wrap:wrap;gap:12px;">
                                 <button type="submit" class="btn btn-primary btn-lg">Hold Slot</button>
-                                <a href="contact.html#appointment-form" class="btn btn-secondary btn-lg">Full Intake Form</a>
+                                <a href="book-visit.html" class="btn btn-secondary btn-lg">Full Intake Form</a>
                             </div>
                         </form>
 
@@ -789,6 +1281,49 @@
                     status.style.display = 'block';
                 });
             }
+
+            const dbBtns = document.querySelectorAll('.db-btn[data-db]');
+            const dbValEl = document.getElementById('db-val-display');
+            const dbLimEl = document.getElementById('db-limit-badge');
+            const dbFillEl = document.getElementById('db-meter-fill');
+            const dbNoteEl = document.getElementById('db-note-text');
+            dbBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    dbBtns.forEach(b => {
+                        const match = b === btn;
+                        b.classList.toggle('active', match);
+                        b.setAttribute('aria-selected', match ? 'true' : 'false');
+                    });
+                    if (dbValEl) dbValEl.textContent = btn.getAttribute('data-db') + ' dB SPL';
+                    if (dbLimEl) dbLimEl.textContent = btn.getAttribute('data-limit');
+                    if (dbFillEl) dbFillEl.style.width = btn.getAttribute('data-pct') + '%';
+                    if (dbNoteEl) dbNoteEl.textContent = btn.getAttribute('data-note');
+                });
+            });
+
+            /* Interactive Expanding Flagship Hero Gallery */
+            const galleryPanels = document.querySelectorAll('#h2-gallery .gallery-panel');
+            function activateGalleryPanel(target) {
+                galleryPanels.forEach(p => {
+                    const active = p === target;
+                    p.classList.toggle('is-active', active);
+                    p.setAttribute('aria-pressed', active ? 'true' : 'false');
+                });
+            }
+            galleryPanels.forEach(panel => {
+                panel.addEventListener('mouseenter', () => {
+                    if (window.matchMedia('(hover: hover)').matches && window.innerWidth > 768) {
+                        activateGalleryPanel(panel);
+                    }
+                });
+                panel.addEventListener('click', () => activateGalleryPanel(panel));
+                panel.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        activateGalleryPanel(panel);
+                    }
+                });
+            });
         })();
     </script>
 </body>

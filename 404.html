@@ -7,20 +7,135 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
     <style>
+        /* Subtle masked clinical calibration grid on fullscreen canvas */
+        .fullscreen-content::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(2, 132, 199, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(2, 132, 199, 0.07) 1px, transparent 1px);
+            background-size: 46px 46px;
+            mask-image: radial-gradient(ellipse 68% 62% at 50% 48%, #000 15%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 48%, #000 15%, transparent 100%);
+            pointer-events: none;
+        }
+        html.dark .fullscreen-content::before {
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+        }
+
         .error-illustration {
             position: relative;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             margin-bottom: 24px;
+            padding: 18px 42px;
         }
-        .error-bg-icon {
+        .error-code {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Acoustic halo & concentric audiometry pulse rings behind 404 */
+        .error-bg-halo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: clamp(260px, 52vw, 420px);
+            height: clamp(190px, 34vw, 270px);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(2, 132, 199, 0.22) 0%, rgba(56, 189, 248, 0.10) 48%, transparent 74%);
+            filter: blur(8px);
+            pointer-events: none;
+            z-index: 0;
+            animation: errHaloBreath 5.5s ease-in-out infinite;
+        }
+        html.dark .error-bg-halo {
+            background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.28) 0%, rgba(2, 132, 199, 0.14) 48%, transparent 74%);
+        }
+
+        .error-sonar {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 6.5rem;
-            color: var(--text-primary);
-            opacity: 0.08;
+            width: clamp(210px, 46vw, 350px);
+            height: clamp(210px, 46vw, 350px);
             pointer-events: none;
+            z-index: 0;
+        }
+        .error-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1.5px solid rgba(2, 132, 199, 0.24);
+            animation: errSonarRipple 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        .error-ring:nth-child(2) {
+            border-style: dashed;
+            border-color: rgba(2, 132, 199, 0.20);
+            animation-delay: -1.4s;
+        }
+        .error-ring:nth-child(3) {
+            animation-delay: -2.8s;
+        }
+        html.dark .error-ring { border-color: rgba(56, 189, 248, 0.30); }
+        html.dark .error-ring:nth-child(2) { border-color: rgba(56, 189, 248, 0.24); }
+
+        /* Horizontal clinical acoustic wave sweeping behind 404 */
+        .error-wave-svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: clamp(300px, 76vw, 540px);
+            height: 110px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.75;
+        }
+        .error-wave-path {
+            fill: none;
+            stroke: rgba(2, 132, 199, 0.30);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-dasharray: 12 8;
+            animation: errWaveFlow 10s linear infinite;
+        }
+        .error-wave-path.is-secondary {
+            stroke: rgba(56, 189, 248, 0.36);
+            stroke-width: 1.5;
+            stroke-dasharray: none;
+            animation: errWaveDrift 6s ease-in-out infinite;
+        }
+        html.dark .error-wave-path { stroke: rgba(56, 189, 248, 0.36); }
+        html.dark .error-wave-path.is-secondary { stroke: rgba(125, 211, 252, 0.28); }
+
+        @keyframes errSonarRipple {
+            0% { transform: scale(0.45); opacity: 0.85; }
+            100% { transform: scale(1.16); opacity: 0; }
+        }
+        @keyframes errHaloBreath {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.85; }
+            50% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+        }
+        @keyframes errWaveFlow {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -120; }
+        }
+        @keyframes errWaveDrift {
+            0%, 100% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(-4px); opacity: 0.95; }
+        }
+
+        .err-actions .btn-primary i { transition: transform var(--transition-fast); }
+        .err-actions .btn-primary:hover i { transform: scale(1.12); }
+        @media (prefers-reduced-motion: reduce) {
+            .error-bg-halo, .error-ring, .error-wave-path { animation: none !important; }
         }
         .error-subtitle {
             font-family: var(--font-heading);
@@ -43,6 +158,7 @@
             gap: 12px;
         }
         @media (max-width: 480px) {
+            .error-illustration { padding: 14px 16px; }
             .err-actions { flex-direction: column; }
             .err-actions .btn { width: 100%; }
         }
@@ -52,7 +168,7 @@
     <div class="fullscreen-topbar">
         <a href="index.html" class="nav-logo" aria-label="ENT Clinic Home">
             <span id="err-logo-svg" style="display:inline-flex;line-height:0;"></span>
-            <div class="nav-logo-text" style="text-align:start;">
+            <div class="nav-logo-text">
                 <span class="brand-top">ENT</span>
                 <span class="brand-bottom">Clinic</span>
             </div>
@@ -68,9 +184,20 @@
     </div>
 
     <main class="fullscreen-content">
-        <div style="position:relative;max-width:540px;width:100%;margin:0 auto;" class="scale-in">
+        <div class="hero-orb" style="top:18%;left:14%;width:320px;height:320px;background:radial-gradient(circle,rgba(2,132,199,0.10),transparent 70%);"></div>
+        <div class="hero-orb" style="bottom:14%;right:12%;width:280px;height:280px;background:radial-gradient(circle,rgba(56,189,248,0.09),transparent 70%);animation-delay:-4s;"></div>
+        <div style="position:relative;z-index:1;max-width:540px;width:100%;margin:0 auto;" class="fullscreen-enter">
             <div class="error-illustration">
-                <i class="fa-solid fa-wave-square error-bg-icon" aria-hidden="true"></i>
+                <div class="error-bg-halo" aria-hidden="true"></div>
+                <div class="error-sonar" aria-hidden="true">
+                    <span class="error-ring"></span>
+                    <span class="error-ring"></span>
+                    <span class="error-ring"></span>
+                </div>
+                <svg class="error-wave-svg" viewBox="0 0 540 110" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="error-wave-path" d="M 0 55 Q 45 15, 90 55 T 180 55 T 270 55 T 360 55 T 450 55 T 540 55"/>
+                    <path class="error-wave-path is-secondary" d="M 0 55 Q 68 90, 135 55 T 270 55 T 405 55 T 540 55"/>
+                </svg>
                 <div class="error-code" aria-hidden="true">404</div>
             </div>
             <h1 class="error-subtitle">Page Not Found</h1>

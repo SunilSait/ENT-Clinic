@@ -160,7 +160,7 @@ function buildNavbar() {
                     <span class="theme-icon-wrap">${isDark ? ICONS.sun : ICONS.moon}</span>
                 </button>
                 <a href="login.html" class="btn btn-secondary btn-sm nav-signin-btn">Sign In</a>
-                <a href="contact.html#appointment-form" class="btn btn-primary btn-sm nav-cta-btn">
+                <a href="book-visit.html" class="btn btn-primary btn-sm nav-cta-btn">
                     ${ICONS.calendar}
                     <span>Book Visit</span>
                 </a>
@@ -175,7 +175,7 @@ function buildNavbar() {
         <div class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
             ${mobileLinksHTML}
             <div class="mob-actions">
-                <a href="contact.html#appointment-form" class="btn btn-primary w-full">
+                <a href="book-visit.html" class="btn btn-primary w-full">
                     ${ICONS.calendar} <span>Book Visit</span>
                 </a>
                 <a href="login.html" class="btn btn-secondary w-full">Sign In</a>
@@ -278,10 +278,10 @@ function buildFooter() {
                 <div class="footer-col">
                     <h4 class="footer-col-title">PATIENT RESOURCES</h4>
                     <ul class="footer-links">
+                        <li><a href="book-visit.html">Book a Visit</a></li>
                         <li><a href="login.html">Patient Sign In</a></li>
                         <li><a href="signup.html">Create Account</a></li>
                         <li><a href="coming-soon.html">Tele-Audiology Portal</a></li>
-                        <li><a href="coming-soon.html">Hearing Care Guides</a></li>
                         <li><a href="404.html">404 Error Page</a></li>
                         <li><a href="coming-soon.html">Coming Soon</a></li>
                     </ul>
@@ -334,18 +334,38 @@ function buildBackToTop() {
 
 /* ─── Scroll Animations ───────────────────────────────────── */
 function initScrollAnimations() {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
-                observer.unobserve(entry.target);
+    const targets = document.querySelectorAll('.fade-up, .fade-down, .fade-in, .scale-in, .slide-left, .slide-right');
+    if (!targets.length) return;
+
+    function revealVisible() {
+        const triggerBottom = window.innerHeight * 0.96;
+        targets.forEach(el => {
+            if (el.classList.contains('animate-in')) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= triggerBottom) {
+                el.classList.add('animate-in');
             }
         });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    }
 
-    document.querySelectorAll('.fade-up, .fade-in, .scale-in, .slide-left, .slide-right').forEach(el => {
-        observer.observe(el);
-    });
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.04, rootMargin: '0px 0px -24px 0px' });
+
+        targets.forEach(el => observer.observe(el));
+    } else {
+        targets.forEach(el => el.classList.add('animate-in'));
+    }
+
+    requestAnimationFrame(revealVisible);
+    window.addEventListener('scroll', revealVisible, { passive: true });
+    window.addEventListener('hashchange', () => requestAnimationFrame(revealVisible));
 }
 
 /* ─── Header Scroll State ─────────────────────────────────── */
@@ -386,10 +406,21 @@ function initFilterTabs() {
                 tab.classList.add('active');
                 tab.setAttribute('aria-selected', 'true');
                 const cat = tab.getAttribute('data-category');
+                let visibleIdx = 0;
                 items.forEach(item => {
+                    item.classList.remove('filter-entering');
+                    item.style.animationDelay = '';
                     if (cat === 'all' || item.getAttribute('data-category') === cat) {
                         item.style.display = '';
                         item.classList.add('animate-in');
+                        void item.offsetWidth;
+                        item.style.animationDelay = `${Math.min(visibleIdx * 45, 270)}ms`;
+                        item.classList.add('filter-entering');
+                        item.addEventListener('animationend', () => {
+                            item.classList.remove('filter-entering');
+                            item.style.animationDelay = '';
+                        }, { once: true });
+                        visibleIdx += 1;
                     } else {
                         item.style.display = 'none';
                     }
@@ -474,12 +505,27 @@ function initTestimonialSlider() {
         dots.forEach((d, i) => d.classList.toggle('active', i === current));
     }
 
-    if (prevBtn) prevBtn.addEventListener('click', () => showSlide(current - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => showSlide(current + 1));
-    dots.forEach((d, i) => d.addEventListener('click', () => showSlide(i)));
+    let timer = null;
+    function startAuto() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        stopAuto();
+        timer = setInterval(() => showSlide(current + 1), 6000);
+    }
+    function stopAuto() {
+        if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { showSlide(current - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { showSlide(current + 1); startAuto(); });
+    dots.forEach((d, i) => d.addEventListener('click', () => { showSlide(i); startAuto(); }));
+
+    if (wrap) {
+        wrap.addEventListener('mouseenter', stopAuto);
+        wrap.addEventListener('mouseleave', startAuto);
+    }
 
     showSlide(0);
-    setInterval(() => showSlide(current + 1), 6000);
+    startAuto();
 }
 
 /* ─── Animated Metrics Counters ───────────────────────────── */
@@ -487,31 +533,42 @@ function initCounterAnimation() {
     const counters = document.querySelectorAll('[data-count]');
     if (!counters.length) return;
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function animateEl(el) {
+        if (el.dataset.counted === '1') return;
+        el.dataset.counted = '1';
+        const rawTarget = parseFloat(el.dataset.count);
+        const decimals = (el.dataset.decimals ? parseInt(el.dataset.decimals, 10) : 0);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+        if (reduceMotion) {
+            el.textContent = prefix + (decimals ? rawTarget.toFixed(decimals) : rawTarget.toLocaleString()) + suffix;
+            return;
+        }
+        const steps = 42;
+        let step = 0;
+
+        const timer = setInterval(() => {
+            step += 1;
+            const progress = step / steps;
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const val = rawTarget * eased;
+            el.textContent = prefix + (decimals ? val.toFixed(decimals) : Math.round(val).toLocaleString()) + suffix;
+            if (step >= steps) {
+                el.textContent = prefix + (decimals ? rawTarget.toFixed(decimals) : rawTarget.toLocaleString()) + suffix;
+                clearInterval(timer);
+            }
+        }, 22);
+    }
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
-            const el = entry.target;
-            const rawTarget = parseFloat(el.dataset.count);
-            const decimals = (el.dataset.decimals ? parseInt(el.dataset.decimals, 10) : 0);
-            const suffix = el.dataset.suffix || '';
-            const prefix = el.dataset.prefix || '';
-            const steps = 48;
-            let step = 0;
-
-            const timer = setInterval(() => {
-                step += 1;
-                const progress = step / steps;
-                const eased = 1 - Math.pow(1 - progress, 3);
-                const val = rawTarget * eased;
-                el.textContent = prefix + (decimals ? val.toFixed(decimals) : Math.round(val).toLocaleString()) + suffix;
-                if (step >= steps) {
-                    el.textContent = prefix + (decimals ? rawTarget.toFixed(decimals) : rawTarget.toLocaleString()) + suffix;
-                    clearInterval(timer);
-                }
-            }, 24);
-            observer.unobserve(el);
+            animateEl(entry.target);
+            observer.unobserve(entry.target);
         });
-    }, { threshold: 0.35 });
+    }, { threshold: 0.2 });
 
     counters.forEach(el => observer.observe(el));
 }
