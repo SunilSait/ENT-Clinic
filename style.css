@@ -50,7 +50,7 @@
     --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
 
-    --header-height: 72px;
+    --header-height: 76px;
     --container-max: 1200px;
     --container-narrow: 920px;
     --radius-sm: 8px;
@@ -427,11 +427,11 @@ html.dark .btn-primary {
 .nav-logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex-shrink: 0;
 }
 
-.nav-logo svg { width: 42px; height: 42px; flex-shrink: 0; }
+.nav-logo svg { width: 52px; height: 52px; flex-shrink: 0; }
 
 .nav-logo-text {
     display: flex;
@@ -443,7 +443,7 @@ html.dark .btn-primary {
 
 .brand-top {
     font-family: var(--font-heading);
-    font-size: 1.05rem;
+    font-size: 1.24rem;
     font-weight: 600;
     color: var(--primary);
     letter-spacing: 1.5px;
@@ -451,10 +451,10 @@ html.dark .btn-primary {
 
 .brand-bottom {
     font-family: var(--font-heading);
-    font-size: 0.74rem;
+    font-size: 0.86rem;
     font-weight: 500;
     color: var(--text-muted);
-    letter-spacing: 1px;
+    letter-spacing: 1.1px;
     text-transform: uppercase;
 }
 
@@ -626,6 +626,9 @@ html.dark .footer {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.footer-logo svg { width: 58px; height: 58px; }
+.footer-logo .brand-top { font-size: 1.38rem; }
+.footer-logo .brand-bottom { font-size: 0.94rem; }
 .footer .brand-top { color: #38BDF8; }
 .footer .brand-bottom { color: #94A3B8; }
 
@@ -907,6 +910,31 @@ html.dark .back-to-top { color: #060B14; }
     outline: none;
     transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
+input.form-input:not([type="checkbox"]):not([type="radio"]),
+select.form-input {
+    height: 48px;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1.25;
+}
+input[type="date"].form-input {
+    position: relative;
+    padding-right: 42px;
+    display: flex;
+    align-items: center;
+}
+input[type="date"].form-input::-webkit-datetime-edit {
+    padding: 0;
+    line-height: 1.25;
+}
+input[type="date"].form-input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    cursor: pointer;
+}
 .form-input::placeholder { color: var(--text-muted); }
 .form-input:focus {
     border-color: var(--primary);
@@ -923,6 +951,7 @@ html.dark .back-to-top { color: #060B14; }
 [dir="rtl"] input[type="date"].form-input::-webkit-calendar-picker-indicator {
     position: absolute;
     left: 14px;
+    right: auto;
     top: 50%;
     transform: translateY(-50%);
     margin: 0;
@@ -1039,9 +1068,12 @@ html.dark .auth-page {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 14px;
     margin-bottom: 24px;
 }
+.auth-logo svg { width: 58px; height: 58px; flex-shrink: 0; }
+.auth-logo .brand-top { font-size: 1.38rem; }
+.auth-logo .brand-bottom { font-size: 0.94rem; }
 
 .auth-title {
     text-align: center;
@@ -1666,8 +1698,15 @@ html.dark .fullscreen-page {
 
 @media (max-width: 360px) {
     :root { --section-pad-x: 12px; }
-    .nav-logo svg { width: 36px; height: 36px; }
-    .brand-top { font-size: 0.96rem; }
+    .nav-logo svg { width: 44px; height: 44px; }
+    .brand-top { font-size: 1.08rem; }
+    .brand-bottom { font-size: 0.78rem; }
+    .footer-logo svg,
+    .auth-logo svg { width: 52px; height: 52px; }
+    .footer-logo .brand-top,
+    .auth-logo .brand-top { font-size: 1.24rem; }
+    .footer-logo .brand-bottom,
+    .auth-logo .brand-bottom { font-size: 0.86rem; }
     .btn { padding: 10px 18px; font-size: 0.86rem; }
     .btn-lg { padding: 12px 22px; font-size: 0.9rem; }
     .card-body { padding: 16px; }
